@@ -6,7 +6,7 @@ Spoolarchy is a stateless, strategy-driven filament inventory proxy. It reads on
 
 The initial use case is Bambu Cloud → HueForge. Neither system has a privileged role in the proposed architecture: Strategies expose a common inventory interface, and configuration assigns authority.
 
-**Development status** — Story 1.1 provides a package and CLI smoke test. Inventory access, reconciliation and the web service are still planned. The CLI rejects configuration checks until validation is implemented.
+**Development status** — The CLI validates offline configuration. Native access, reconciliation execution and the web service remain gated. See [architecture](docs/architecture.md) and [provider evidence](docs/provider-evidence.md).
 
 ## Build and verify
 

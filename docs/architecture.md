@@ -1,9 +1,35 @@
 # Architecture
 
-The installed entry point calls `spoolarchy.cli:main`. It reports the distribution version and exits with an error for unsupported configuration validation. Imports have no inventory or network side effects.
+## Offline activation
 
-## Planned boundaries
+Run `spoolarchy check-config --config PATH` to validate TOML and any supplied JSON catalogs. The command never connects, signs in, creates a library or tests write access. A valid file establishes the intended scope only. Native Strategies must independently establish the observed scope and safety at runtime.
 
-Configuration selects one Sovereign and zero or more Vassals. Each Realm exposes its native inventory through the same Strategy interface. The coordinator needs a verified complete source observation before it can plan scoped changes. The planner determines membership at the target granularity, preserves valid unknown-to-source properties on retained entries, and holds ambiguous matches. Safe execution requires fresh observations and verifiable write preconditions.
+```toml
+sovereign_id = "cloud"
 
-The planned REST API serves the web client and other authorized callers. Native systems retain inventory. The proxy keeps operation state and interactive credentials in memory. The production package excludes test Strategies. See [the design contract](spoolarchy-devspec.md) for the full rules.
+[[realms]]
+id = "personal"
+strategy = "hueforge"
+[realms.settings]
+filaments_dir = "/mnt/hueforge/Filaments"
+
+[[realms]]
+id = "cloud"
+strategy = "bambu_cloud"
+[realms.settings]
+expected_account_id = "example-account"
+```
+
+The schema defaults to version 1. It rejects unknown settings, repeated IDs, ambiguous scopes and invalid trigger intervals. The optional server, trigger and limit tables follow [§5.6](spoolarchy-devspec.md#56-configuration-and-packaging-choices). IDs are case sensitive. Account IDs and resolved absolute paths stay out of the effective settings view. Never supply credentials in TOML. The current registry validates both native schemas and refuses activation pending [provider evidence](provider-evidence.md). Tests inject a separate registry that is absent from the wheel.
+
+## Authority and knowledge
+
+Only `sovereign_id` chooses the Sovereign. A factory receives one immutable Realm definition without its role. Each Strategy implements the same asynchronous inventory port. Runtime capabilities declare properties, scope, granularity, completeness evidence and safe write mode. A disabled write mode, missing evidence or an unsupported operation prevents dispatch. All runs, preconditions and outcomes are transient.
+
+Product evidence uses a documented namespace and exact code, for example `maker:123`. A Realm's native locator cannot establish product identity. Optional `[[aliases]]` entries map `alias` to `canonical` keys in one step. Omit chains and conflicting mappings. Optional `[references]` accepts a list of `files` relative to the TOML directory. Each file contains an array of attributable product facts such as the following.
+
+```json
+[{"key":"maker:123","catalog":"sample-v1","fact":{"name":"td","kind":"known","value":2.0}}]
+```
+
+Native data owners retain their inventory. A known zero mass, missing mass, invalid measurement and explicit clear have different meanings. Local properties can survive on retained entries without becoming authority elsewhere. The planned coordinator must verify complete observations and current write preconditions before applying any change. See [the design contract](spoolarchy-devspec.md).
