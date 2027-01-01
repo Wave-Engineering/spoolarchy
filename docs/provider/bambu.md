@@ -37,6 +37,19 @@ The [client header](https://github.com/bambulab/BambuStudio/blob/7aff212e8ab491f
 
 The list reader in `strategies/bambu_cloud.py` stops on the first hits-only or oversized page. It returns diagnostic evidence, never an authoritative inventory. Only test doubles currently supply independent owner and revision evidence. The counted, stable multi-page case and HTTP error handling are synthetic IT-04 scenarios. The production factory, account verification, authentication lifecycle, native product correspondence and CRUD remain blocked.
 
+## Note-edit preflight · #16
+
+The signed-in MakerWorld list exposed a readable JSON document with no editor. The native Studio implementation provides two reasons to avoid testing a reversible note change on an incomplete record.
+
+- [Studio's request builder](https://github.com/bambulab/BambuStudio/blob/7aff212e8ab491fb29065973e65de5e5fe0918b8/src/slic3r/GUI/fila_manager/wgtFilaManagerCloudSync.cpp#L630-L655) includes `filamentName` on a note edit. If the series is blank it substitutes the material type. That changes the submitted name. Whether the server accepts the original empty value on restore remains unverified.
+- [Studio's dispatcher](https://github.com/bambulab/BambuStudio/blob/7aff212e8ab491fb29065973e65de5e5fe0918b8/src/slic3r/GUI/fila_manager/wgtFilaManagerCloudDispatcher.cpp#L463-L510) can fall back to creation on a 404. Spoolarchy must stop and reobserve instead. An update authorizes no creation.
+
+No write was sent. A future controlled test needs an authorized disposable record with an existing name, verified field and restore semantics, account binding and the preconditions below. Compare native IDs, record count and all unrelated fields before and after each operation. Never infer a safe partial write from the availability of a GET.
+
+### Read-only visibility check for Studio 2.9.2.65
+
+The [list filter](https://github.com/bambulab/BambuStudio/blob/7aff212e8ab491fb29065973e65de5e5fe0918b8/src/slic3r/GUI/DeviceWeb/device_page/src/features/filament-manager/FilamentManagerPage.tsx#L161-L183) explicitly hides archived rows. It has no corresponding exclusion for `info_needed`. Select **All**, clear filters and search, turn **Group** off and sort **Filament** descending. The [brand comparator and sort](https://github.com/bambulab/BambuStudio/blob/7aff212e8ab491fb29065973e65de5e5fe0918b8/src/slic3r/GUI/DeviceWeb/device_page/src/features/filament-manager/SpoolTable.tsx#L118-L195) put blank brands ahead of alphabetic brands in that order. A distinctive existing [note is searchable](https://github.com/bambulab/BambuStudio/blob/7aff212e8ab491fb29065973e65de5e5fe0918b8/src/slic3r/GUI/DeviceWeb/device_page/src/features/filament-manager/FilamentManagerPage.tsx#L26-L37). This checks visibility only. It cannot establish that Studio received the same set as MakerWorld.
+
 ## Client evidence and limits
 
 Bambu Studio [v02.09.02.65 cloud sync](https://github.com/bambulab/BambuStudio/blob/7aff212e8ab491fb29065973e65de5e5fe0918b8/src/slic3r/GUI/fila_manager/wgtFilaManagerCloudSync.cpp#L353-L376) describes a list with total and hits. Its [record mapping](https://github.com/bambulab/BambuStudio/blob/7aff212e8ab491fb29065973e65de5e5fe0918b8/src/slic3r/GUI/fila_manager/wgtFilaManagerCloudSync.cpp#L168-L240) distinguishes spool ID from preset ID and treats weights as nullable grams. The [cloud client](https://github.com/bambulab/BambuStudio/blob/7aff212e8ab491fb29065973e65de5e5fe0918b8/src/slic3r/GUI/fila_manager/wgtFilaManagerCloudClient.cpp#L53-L233) dispatches via NetworkAgent. Method names and request shapes below are client-side evidence only. NetworkAgent may use a different service contract from the web export.
