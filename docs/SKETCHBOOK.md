@@ -476,3 +476,15 @@ BJ ratified D-18–D-30, agreed to resolve Q-09/Q-10/Q-14/Q-16 through empirical
 **Trace:** AX-I, II, IV, V, VI, XII; P-13/P-14; S-13.
 
 **Current handoff:** Decisions ratified in conversation, documented in the Domain Model. PR #4 remains subject to repository merge approval and the formal /ddd accept handoff; no Dev Spec or implementation started. Remaining empirical gates: Q-09/Q-10/Q-14/Q-16. Detailed design: Q-11/Q-15. Q-13 no longer requires a separate technical spike.
+
+
+## Terminology and architectural amendment during Dev Spec review
+
+### D-32 — Realms, Sovereign, Vassals; initiation is not authority
+
+**Date:** 2027-01-01.  
+**Attribution:** BJ and ChatGPT; Designer affirmed terminology and proposed AX-XIII as a corollary of AX-IV, V and VI.  
+**Decision:** Adopt Realm for the configured inventory system instance, Sovereign for the single authoritative Realm, Vassal for each non-sovereign Realm, and Strategy for the role-neutral native adapter. Reserve endpoint for its conventional API meaning. Add AX-XIII: “The direction of a request is not the direction of authority.” An authorized Vassal may in principle initiate reconciliation without becoming an SoT, broadening jurisdiction, changing projection precedence, or disseminating its local knowledge. D-28's separation of initiation and execution remains controlling.  
+**Rationale:** A Realm is independent beyond the Sovereign's jurisdiction. Some integrations may require polling or be unable to receive unsolicited mutations; an integration mechanism must not determine inventory authority. Actual HueForge plugin capabilities remain unverified.  
+**Scope:** Terminology and architectural values only. No Vassal polling feature, API route, new requirements, runtime roles, events, commands, policies, implementation stories, or tests added to beta. Future integration design may choose Strategy-specific transport and/or an authorized application-level request affordance, subject to normal design review. Earlier discovery entries retain their original vocabulary for historical accuracy.  
+**Trace:** AX-I, III, IV, V, VI, IX, X, XIII; D-28; C-06/P-05/P-06/P-22 (existing admission and authorization boundaries).
