@@ -108,3 +108,15 @@ At the conclusion of the experiment, review and consolidate findings for handoff
 **Adaptation:** Record D-32 and the explicit constitutional principle “The direction of a request is not the direction of authority.” Update the live ubiquitous language and proposed contracts while preserving historical discovery text and trace IDs. Treat the scenario as a thought experiment, not a beta requirement or an assertion of HueForge SDK support.  
 **Effect:** The existing model can accommodate a future authorized request mechanism without changing the authority boundary or property/projection rules. This is conceptual evidence of abstraction fitness, not empirical proof of feasibility; transport, authentication/consent and trigger semantics would still require design and verification.  
 **Follow-up:** Retain existing beta scope and native evidence gates. If a future Strategy needs pull-style interaction, distinguish adapter transport from application-level reconciliation admission and preserve the same authorization, freshness and verification guarantees.
+
+## Entry 012 — Consolidated approval and reproducible checks
+
+**Date** 2027-01-01
+
+**Observed** BJ approved [v0.4](https://github.com/Wave-Engineering/spoolarchy/blob/4a76aa117c1d38b15c935781ea7d726a7df71997/docs/spoolarchy-devspec.md) after the D-33 review. One concrete example clarified the difference between retaining a local TD and retaining membership after retirement of the last available spool. The example now reaches S-01, IT-06–08, E2E-03 and Story 2.2.
+
+**Adaptation** The MCP service was unavailable. For this run the design partner used the Wave Engineering SDLC handler source at revision `39f68269827f92b6103ad14a1d3c141e190c007e` locally. Node supplied file I/O and fixed argument checks in place of Bun and Zod. The finalizer ran in validation-only mode. The approval and verification handlers wrote and read the metadata. GitHub handled commits. No handler or private workflow source was added to Spoolarchy.
+
+**Evidence** All seven §7.2 checks passed. The handler also reported an eighth passing result with the dependency check deferred until the graph exists. Its automatic Tier 2 check detected only the manual verification trigger. Separate inspection covered all four active triggers in DM-10 through DM-13. The 415 planned trace rows matched the requirement sources and verification assignments. The committed approved blob matched the locally generated file. Plan #5 records D-001 through D-089 and [approval D-090](https://github.com/Wave-Engineering/spoolarchy/issues/5#issuecomment-8280899790). With no repository agent identity file, the ledger identifies ChatGPT as recorder and BJ as approver.
+
+**Follow-up** Consolidated approval generated 90 individual comments. Consider a notification-friendly workflow that preserves machine-readable decision IDs and append-only history. Distinguish deferred checks from executed checks in the finalizer summary. Validate the graph after backlog creation. Provider behavior, safe writes and asset redistribution still require separate evidence.
