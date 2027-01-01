@@ -81,3 +81,12 @@ At the conclusion of the experiment, review and consolidate findings for handoff
 **Observed:** PR #4 merged; issue #3 closed; domain model and manifesto verified on main. Designer authorized autonomous Dev Spec drafting in four groups: §1–3 requirements, §4–5 design, §6–7 verification, §8 work, with cross-cutting §9. Designer independently reset their native HueForge configuration; not an application behavior.  
 **Adaptation:** Plan #5 anchors the walk with type::plan. Use GitHub connector in place of unavailable workflow MCPs; do not post accepted `[ledger D-NNN]` entries for merely drafted decisions. Preserve explicit approval and no Story generation before approval. Reconcile stale template Phase/Epic/Wave Master terminology with the authoritative skill taxonomy.  
 **Follow-up:** Validate all policy and requirement traces, manifest wave assignments, pre-close criteria and finalization checks; use consolidated review and ledger only after ratification.
+
+
+## Entry 009 — Draft Dev Spec completed in staged commits
+
+**Date:** 2027-01-01  
+**Observed:** Requirements, design, proof plan and work decomposition drafted autonomously in four checkpoint commits. Draft contains 39 EARS requirements covering all 22 policies; 16 IT, 6 E2E, 7 MV, 21 assigned deliverables, 4 phases/9 waves/12 stories and a planned VRTM with every requirement covered by test and Story AC. Provider evidence remains a mandatory live capability gate, not asserted as tested.  
+**Adaptation:** Mechanically checked policy/requirement IDs, test and Story AC coverage, wave dependencies and manifest assignments using connector-backed text checks. Seven finalization criteria inspected manually/structurally, not the unavailable devspec_finalize MCP. Documented all proposals in Appendix A; no accepted ledger entries or Story creation before Designer approval. No Plan/Wave Master issue hierarchy; Plan #5 only.  
+**Effect:** All nine substantive sections available together for consolidated review while preserving draft checkpoints and approval gate. A native technical spike may close with a documented negative finding, while mandatory Phase/beta capability gates remain blocked.  
+**Follow-up:** On actual consolidated approval, record individual ratified decisions in Plan ledger, revalidate and explicitly approve before backlog issue generation. No local native inventory modified.
