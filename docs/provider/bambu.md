@@ -1,6 +1,6 @@
 # Bambu Cloud investigation · Story 1.2
 
-**Blocked for live use (Q-09, Q-14, Q-16).** On 2027-01-01 we compared an operator-supplied MakerWorld inventory export with Bambu Studio 2.9.2.65 source. We did not access an account, obtain credentials, send requests to the service or create test records. No remote changes require cleanup. None of the findings authorizes dispatch by a production Strategy.
+**Interactive read verified. Production access and writes blocked (Q-09, Q-14, Q-16).** The original investigation compared an operator-supplied export with Bambu Studio 2.9.2.65 source. A subsequent read-only check used the operator's authenticated MakerWorld browser session. No credentials were extracted and no inventory changes were made.
 
 ## Read evidence
 
@@ -18,6 +18,24 @@ The operator previously obtained an authenticated inventory page using `GET /api
 | amsId, amsType | integer or null | No identity or ownership inference. |
 
 This describes a sample, without assuming field presence across versions. The tests use a deliberately narrow, synthetic subset. No provider error body was captured.
+
+## Follow-up for #16 · 2027-01-01
+
+After interactive Google sign-in through Bambu Lab, the browser displayed the authenticated JSON response for the same MakerWorld path. Comparing the parsed bodies gave the following results. We inspected no private headers or cookies.
+
+| Offset | Limit | Observation |
+| --- | --- | --- |
+| 0 | 100 | Distinct numeric row IDs. The only top-level field was `hits`. |
+| 0 | 20 | More rows than requested. Same ordered content as the first response. |
+| 20 | 20 | Same ordered content again, including the first row. |
+
+This contradicts the assumption that these parameters bound and advance pages on this route. A single full list is plausible. There is no evidence here of a guaranteed upper bound, completeness, owner binding or snapshot revision. Do not loop over offsets, infer a final page, or remove Vassal entries based on these responses. A browser login does not demonstrate independent Strategy authorization.
+
+The [Studio status mapping](https://github.com/bambulab/BambuStudio/blob/7aff212e8ab491fb29065973e65de5e5fe0918b8/src/slic3r/GUI/fila_manager/wgtFilaManagerCloudSync.cpp#L234-L244) distinguishes active (0) from info_needed (1). The web payload has a separate `depleted` flag. An active record may be depleted. An info_needed row may have preset information or lack it. Preserve unknown remaining mass independently. Neither status nor color establishes product correspondence.
+
+The [client header](https://github.com/bambulab/BambuStudio/blob/7aff212e8ab491fb29065973e65de5e5fe0918b8/src/slic3r/GUI/fila_manager/wgtFilaManagerCloudClient.h#L20-L30) and [implementation comment](https://github.com/bambulab/BambuStudio/blob/7aff212e8ab491fb29065973e65de5e5fe0918b8/src/slic3r/GUI/fila_manager/wgtFilaManagerCloudClient.cpp#L140-L153) disagree about the update path. Neither proves the NetworkAgent wire request. No mutation route was tried.
+
+The list reader in `strategies/bambu_cloud.py` stops on the first hits-only or oversized page. It returns diagnostic evidence, never an authoritative inventory. Only test doubles currently supply independent owner and revision evidence. The counted, stable multi-page case and HTTP error handling are synthetic IT-04 scenarios. The production factory, account verification, authentication lifecycle, native product correspondence and CRUD remain blocked.
 
 ## Client evidence and limits
 

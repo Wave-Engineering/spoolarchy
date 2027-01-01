@@ -149,3 +149,13 @@ At the conclusion of the experiment, review and consolidate findings for handoff
 **Evidence** Re-read all twelve open issues and matched bodies, titles and type labels. The actual graph initialized schema v3 in a disposable directory with nine pending waves and twelve qualified issues. All 18 dependencies resolve to earlier waves. The finalizer's deferred dependency check now passes. The five upstream round-trip cases passed under a local Python harness using temporary directories and unittest in place of unavailable pytest. As in Entry 012, the TypeScript handlers ran locally with Node adaptations.
 
 **Follow-up** Preserve stable IDs, type labels and raw test Markdown in the Section 8 parser contract. Add a round-trip fixture with out-of-order issue numbers and multiple Stories per wave. Verify that the generated graph retains the intended dependencies as well as loading successfully.
+
+## Entry 015 — Separating an investigation from a capability
+
+**Date** 2027-01-01
+
+**Observed** An investigation can satisfy its acceptance criteria by documenting why a capability remains blocked. Closing the investigation issue makes its downstream Stories look ready to a dependency-only scheduler. Here the first live read confirmed the response shape while contradicting our pagination assumption.
+
+**Adaptation** Kept the phase gate open, proceeded with the authorized offline work, and added a synthetic regression for the observed response. Left the native Strategy issue open. No private rows were needed to reproduce the discrepancy.
+
+**Follow-up** Track required evidence separately from issue closure. Test that a negative investigation unlocks an explicitly approved independent workstream while the dependent live release remains blocked.
