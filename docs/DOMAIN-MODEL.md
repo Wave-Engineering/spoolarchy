@@ -3,9 +3,9 @@
 **Method:** Event Storming (Domain-Driven Design)  
 **Date:** 2027-01-01  
 **Participants:** BJ (Designer, established design and delegated discovery), ChatGPT (facilitator)  
-**Status:** Draft — consolidated Designer review pending; not accepted or translated to Dev Spec.
+**Status:** Domain decisions ratified by Designer (2027-01-01); Q-13 resolved by D-31. Repository merge and formal /ddd accept handoff pending; not translated to Dev Spec.
 
-**Sources:** [Ratified manifesto](../MANIFESTO.md), [Discovery sketchbook](SKETCHBOOK.md), upstream [Domain Model template](https://github.com/Wave-Engineering/claudecode-workflow/blob/main/docs/Domain-Model-template.md) and [DDD→Dev Spec protocol](https://github.com/Wave-Engineering/claudecode-workflow/blob/main/docs/DDD-to-devspec-protocol.md). AX-I through AX-XII reference the corresponding Roman-numbered axioms. Draft IDs are stable within this review; do not confuse proposals with accepted decisions.
+**Sources:** [Ratified manifesto](../MANIFESTO.md), [Discovery sketchbook](SKETCHBOOK.md), upstream [Domain Model template](https://github.com/Wave-Engineering/claudecode-workflow/blob/main/docs/Domain-Model-template.md) and [DDD→Dev Spec protocol](https://github.com/Wave-Engineering/claudecode-workflow/blob/main/docs/DDD-to-devspec-protocol.md). AX-I through AX-XII reference the corresponding Roman-numbered axioms. Decision IDs remain stable across review; the append-only sketchbook records ratification and supersession.
 
 **Scope of validation:** Initial Bambu Cloud → HueForge beta. Role-neutral architecture is mandatory; actual reverse-direction E2E, additional strategies and automated remote enrichment are deferred. This is a domain model, not an implemented API/schema or assertion that native provider behavior has been verified.
 
@@ -51,11 +51,11 @@ The append-only [sketchbook](SKETCHBOOK.md#decisions) retains complete decision 
 | D-17 | Bound the MVP to Bambu → HueForge | The initial MVP/beta validates Bambu Studio's cloud Filament Manager as the source of truth and HueForge's personal inventory as a destination. The reverse direction, additional endpoint strategies, and automated remote metadata enrichment (e.g., community TD sources) are post-beta work. | Accepted |
 
 
-### 1.2 Proposed decisions — review requested
+### 1.2 Ratified discovery decisions
 
-For full proposed decision text and rationale, see the [sketchbook ledger](SKETCHBOOK.md#proposed-decisions-from-discovery-not-ratified). The corresponding policies and scenarios below establish the operational detail. Review every proposal explicitly; time and delivery pressure cannot override axioms.
+The Designer ratified D-18–D-30 on 2027-01-01, with the local-data trust portion of D-30 superseded by D-31. See the [ratification ledger](SKETCHBOOK.md#consolidated-designer-ratification). The corresponding policies and scenarios establish operational detail.
 
-| ID | Proposal | Addresses | Axiom trace |
+| ID | Ratified decision | Addresses | Axiom trace |
 | --- | --- | --- | --- |
 | D-18 | Distinguish product from physical inventory unit | Q-01 | AX-III, V, VI |
 | D-19 | Require defensible identity before mutation | Q-01, Q-04 | AX-II, IV, V, VIII |
@@ -69,7 +69,8 @@ For full proposed decision text and rationale, see the [sketchbook ledger](SKETC
 | D-27 | Use corrective convergence, not rollback or blind replay | Q-05 | AX-II, VII, VIII |
 | D-28 | Separate initiating authority from execution | Q-07 | AX-I, III, IX, X, XI |
 | D-29 | Expose transient status and outcomes; retain no implicit history | Q-05, Q-06 | AX-II, V, VII, X, XI |
-| D-30 | Keep the first beta realistic and trust explicit | Q-03, Q-08, Q-10 | AX-II, III, V, VI |
+| D-30 | Keep the first beta realistic; local-trust/bootstrap portion superseded by D-31 | Q-03, Q-08, Q-10 | AX-II, III, V, VI |
+| D-31 | Preserve structurally valid endpoint-local values without judging factual correctness; operator owns native data cleanup | Q-03, Q-13 | AX-I, II, IV, V, VI, XII |
 
 
 ## 2. Domain Context
@@ -86,7 +87,7 @@ Non-goals: durable application-owned inventory/history/secret store; bidirection
 
 | ID | Actor | Responsibility |
 | --- | --- | --- |
-| A-01 | Operator (human) | Chooses startup config and trust scope; initiates authorization, source CRUD, reconciliation and queries. Human review of design is not a runtime conflict-approval gate. |
+| A-01 | Operator (human) | Chooses startup config and managed scope; maintains native endpoint-local data outside Spoolarchy; initiates authorization, source CRUD, reconciliation and queries. Human review of design is not a runtime conflict-approval gate. |
 | A-02 | Authorized API client (script/agent/web UI) | Acts within granted operator permissions; same REST operations and validation, never accesses destination mutation or configuration changes directly. |
 | A-03 | Scheduler / lifecycle trigger (system) | Requests reconciliation when configured lifecycle/periodic or confirmed source-change policy fires; never edits inventory. |
 | A-04 | Proxy orchestrator (system) | Validates configuration, authorizes operations, serializes mutations, reads canonical observations, projects, computes changes, verifies outcomes and exposes diagnostics. |
@@ -103,7 +104,7 @@ A physical spool record is not synonymous with a product-level inventory entry. 
 - **SoT / sovereign endpoint:** exactly one configured authority for in-scope inventory membership and properties it knows. Its known value or explicit clear takes precedence; unknown is not a command.
 - **Endpoint / strategy:** native inventory system and the role-neutral adapter used to read and mutate it. Capability information expresses representation and safety limits, not hierarchy.
 - **Inventory membership:** availability asserted by authoritative records within scope. A product can have several physical units or product-level membership without unit data. A known exhausted/retired unit is unavailable; unknown mass is not evidence of exhaustion.
-- **Scoped projection:** eligible destination representation derived from a valid source snapshot, qualifying local knowledge and attributable supplied facts; never a new source.
+- **Scoped projection:** eligible destination representation derived from a valid source snapshot, structurally valid local knowledge and attributable supplied facts; never a new source. Local validity means present, structurally admissible and representable under native constraints, not verified factual accuracy or historical provenance. A plausible but inaccurate local value is preserved for unknown source fields.
 - **Reconciliation:** compare projection to observed managed membership; determine create, patch, remove, no-op and hold; apply and verify using current observations.
 - **Hold:** intentional non-mutation of uncertain/unusable scope or records, clearly reported as not fully reconciled. **Omission:** known inability to project an authoritative product validly; must not be advertised as available. A benign, documented omission can still conform to the eligible projection. A held unresolved entry cannot be claimed conforming.
 - **Conformity:** observed destination matches eligible scoped projection with no unresolved holds, unsafe outcomes or failed verification, not a promise the external endpoint never changes.
@@ -164,7 +165,7 @@ Past-tense facts; types, not a stored event log. The phases are domain operation
 | E-20 | Destination snapshot rejected | Target cannot be safely inspected or scope/completeness is not established. |
 | E-21 | Product correspondence established | Canonical identities and representations mapped without inference; can include proven independent unmatched records. |
 | E-22 | Product correspondence uncertain | Ambiguous or unsupported match; affected identities held, or whole destination if ambiguity unbounded. |
-| E-23 | Projection evaluated | Desired eligible scoped membership and property values established from source, target-local qualifying fields and supplied references. |
+| E-23 | Projection evaluated | Desired eligible scoped membership and property values established from source, target-local structurally valid fields and supplied references. |
 | E-24 | Projection omission identified | Source membership known but representation/required fields insufficient; reason recorded, no fabricated value. |
 | E-25 | Reconciliation plan calculated | Deterministic create/update/delete/no-op/hold decisions computed; no writes yet. |
 | E-26 | Plan invalidated | Source/target freshness or safe-write preconditions ceased to hold. |
@@ -174,7 +175,7 @@ Past-tense facts; types, not a stored event log. The phases are domain operation
 | # | Event | Notes |
 | --- | --- | --- |
 | E-27 | Destination record created | Create operation confirmed, within eligible managed scope. |
-| E-28 | Destination record updated | Update operation confirmed; qualifying local and unrelated values preserved. |
+| E-28 | Destination record updated | Update operation confirmed; structurally valid local and unrelated values preserved. |
 | E-29 | Destination record removed | Delete operation confirmed for provably surplus or confidently ineligible managed member. |
 | E-30 | Destination write rejected | Definitive target failure; remaining writes for that destination stopped. |
 | E-31 | Destination write outcome indeterminate | Possible mutation cannot be confirmed; remaining target writes stopped. |
@@ -264,7 +265,7 @@ Human-only: making deployment/configuration decisions and any provider interacti
 
 ## 6. Policies
 
-All proposed behavior traces to existing decisions and manifesto. P-01–P-22 are draft identifiers for future EARS derivation. Policy type describes the intent, not an event-bus implementation.
+Behavior traces to ratified decisions and manifesto. P-01–P-22 are stable identifiers for future EARS derivation. Policy type describes the intent, not an event-bus implementation.
 
 ### 6.1 Cascade policies
 
@@ -288,8 +289,8 @@ All proposed behavior traces to existing decisions and manifesto. P-01–P-22 ar
 | P-10 | E-19, E-21, E-22 | C-08 establishes identity by deterministic evidence; never equate native IDs across providers or fuzzy matching with identity. Uncertain candidates are held; unbounded uncertainty holds target; proven independent records can proceed. | AX-II, IV, V, VIII; D-19, D-23 | Preserves local knowledge on real correspondence and prevents destructive misidentification. |
 | P-11 | E-21, E-23 | C-08 applies representation capabilities: product-level membership aggregates available units; physical-unit representation retains native multiplicity where known. Known unavailable units excluded; unknown quantity/weight never manufactured. Product membership alone cannot invent physical spools. | AX-III, V; D-18, D-24 | Projection is not lossless identity or stock reconstruction. |
 | P-12 | E-23 | C-08 honors known authoritative values and explicit clears. Unknown/unsupported values do not clear destination; a known invalid authoritative value holds or excludes affected projection, never silently substituted. | AX-I, V, VI; D-21, D-22 | Truth and knowledge absence are distinct. |
-| P-13 | E-23, E-21 | C-08 preserves qualifying target-local values for unknown source fields on confidently matched records; no destination-local value becomes another target's input or a source mutation. | AX-I, VI; D-12, D-22 | Preserves specialized data without federation of authority. |
-| P-14 | E-23, E-24 | C-08 uses supplied attributable reference facts only for remaining unknowns, with explicit eligibility/trust. Invalid/missing required fields or unsupported representation produces E-24; no synthetic defaults or fabricated spools/TD. Existing known-ineligible in-scope entries are removed from active availability only when identity and exclusion are proven; uncertain identity is held per P-10. | AX-IV, V, VI; D-02, D-22, D-30 | Only defensible records appear as available for target usage. |
+| P-13 | E-23, E-21 | C-08 preserves present, structurally valid target-local values for unknown source fields on confidently matched records, regardless of provenance or disagreement with supplied references. Do not audit factual accuracy, create trust flags, or cleanse such values; no destination-local value becomes another target's input or a source mutation. | AX-I, VI, XII; D-12, D-22, D-31 | Preserves specialized data without federation of authority or cleansing responsibility. |
+| P-14 | E-23, E-24 | C-08 uses supplied attributable reference facts only for remaining unknowns; local values need no trust assessment. If a required property remains missing or structurally unusable, or representation is unsupported, produce E-24; no synthetic defaults or fabricated spools/TD. Existing known-ineligible in-scope entries are removed from active availability only when identity and exclusion are proven; uncertain identity is held per P-10. | AX-IV, V, VI; D-02, D-22, D-30, D-31 | Only structurally usable records appear as available; no assertion of factual accuracy of local knowledge. |
 | P-15 | E-23, E-24, E-22 | C-08 produces E-25 from canonical desired set vs observed scope: create absent eligible records, patch differing authoritative/projection fields, remove provably surplus or confidently ineligible entries, no-op equal records, hold uncertainty. Preserve stable native ID and unrelated properties. Sort operations deterministically, creates/updates before deletes when independent. | AX-I, IV, VI, VIII; D-23, D-24, D-27 | One generic reconciliation engine, representation-aware, no vendor-pair branching. |
 | P-16 | E-25, E-26 | C-08 verifies freshness/safe-write conditions before application and relevant mutations; if changed/unsafe E-26 → E-33, stop remaining writes. Native conditional writes preferred; no claim of atomicity from comparison alone. If source freshness lost, stop downstream writes for all remaining destinations. | AX-IV, VII, VIII; D-26 | External writers and unsafe destructive actions cannot be ignored. |
 | P-18 | E-25, E-27, E-28, E-29, E-30, E-31, E-26, E-24 | C-08 observes actual resulting state: E-32 only if projection conforms and no unresolved holds/failures. Otherwise E-33. Equal plan yields zero writes; benign documented omissions do not imply failure if target excludes them. Failed verification is incomplete, not a successful mutation claim. | AX-V, VII, VIII; D-14, D-27 | Conformity must be established by evidence, not assumed from status code. |
@@ -312,16 +313,16 @@ All proposed behavior traces to existing decisions and manifesto. P-01–P-22 ar
 
 ### 6.5 Property authority and projection decision table
 
-All rows assume the record's identity and scope are proven. Uncertainty is held under P-10; it is never interpreted as absence.
+All rows assume the record's identity and scope are proven. Uncertainty is held under P-10; it is never interpreted as absence. Local structural admissibility is not a provenance or factual trust test. An inaccurate but structurally valid existing local property remains the operator's responsibility. Supplied references fill gaps, not replace structurally valid local values.
 
 | Source property | Destination local property | Supplied reference | Result |
 | --- | --- | --- | --- |
 | Known valid | Any | Any | Apply authoritative value if representable; do not propagate a target-local override. |
 | Explicitly cleared | Any | Any | Clear; if target requires it then mark ineligible. Never replace an explicit clear with a reference. |
 | Known invalid/contradictory | Any | Any | Report invalid or hold affected projection. Do not silently fallback. |
-| Unknown/unsupported by source | Qualifying local value | Any | Preserve local value only in its endpoint, even if supplied reference differs. |
-| Unknown/unsupported by source | Missing or not qualifying | Defensible attributable value | Use reference for that destination; no claim source knows it. |
-| Unknown/unsupported by source | Missing or not qualifying | Missing/ambiguous | Omit if required; if optional leave absent (preserve unrelated native data). Report why. |
+| Unknown/unsupported by source | Structurally valid local value | Any | Preserve local value only in its endpoint, even if supplied reference differs. |
+| Unknown/unsupported by source | Missing or structurally unusable | Defensible attributable value | Use reference for that destination; no claim source knows it. |
+| Unknown/unsupported by source | Missing or structurally unusable | Missing/ambiguous | Omit if required; if optional leave absent (preserve unrelated native data). Report why. |
 
 
 ### 6.6 Membership/action table
@@ -348,7 +349,7 @@ The template calls for aggregate lifecycle and invariants. Here **three roots pl
 | ID | Boundary | Lifecycle / transitions | Invariants | Relationships / ownership |
 | --- | --- | --- | --- | --- |
 | AG-01 | Runtime Configuration (root) | Configuration supplied → valid/active (E-01/E-02) or rejected (E-03); replacement requires new activation, not runtime edit. | Exactly one SoT; roles/scope/strategy configuration immutable during activation; credentials excluded from effective view; no mutation unless valid. | Owns endpoint definitions, source designation, policy, strategy configuration as value objects; configuration external, active model transient. |
-| AG-02 | Endpoint Inventory (externally owned aggregate boundary) | Native record lifecycle observed as present/available, unavailable/retired when explicit; source C-03/C-04/C-05 and destination C-08 create/update/remove native records, E-09–E-11, E-27–E-29. External changes may occur independently; not controlled by proxy. | Native record identity local to endpoint; no invented physical stock; known/unknown fields retained with provenance; destination is only mutated through scoped reconciliation. | Endpoint contains external Native Inventory Records; each describes physical unit or product membership and references product identity. Proxy reads immutable snapshots; endpoint owns persistence. |
+| AG-02 | Endpoint Inventory (externally owned aggregate boundary) | Native record lifecycle observed as present/available, unavailable/retired when explicit; source C-03/C-04/C-05 and destination C-08 create/update/remove native records, E-09–E-11, E-27–E-29. External changes may occur independently; not controlled by proxy. | Native record identity local to endpoint; no invented physical stock; known/unknown fields retain observed origin for this run; no local historical provenance requirement; destination is only mutated through scoped reconciliation. | Endpoint contains external Native Inventory Records; each describes physical unit or product membership and references product identity. Proxy reads immutable snapshots; endpoint owns persistence. |
 | AG-03 | Reconciliation Run (transient root) | Requested E-13 → pending E-14 or admitted E-15 → source assessment E-16 → validated E-17 / blocked E-18/E-35 → per-target reconciliation → complete E-34 or incomplete E-36. Interruption terminates process-local state; subsequent run starts independently. | One mutating cycle admitted at a time; source snapshot valid before any target write; no current-authority reversal inside run; no persistent report/plan or replay; terminal status reflects observed outcomes. | Owns source snapshot, per-destination Work/Plan, target results, run result; references activated config and external endpoints. |
 | AG-04 | Destination Work (child of AG-03, not independent root) | Unassessed → assessed E-19 or blocked E-20 → matched/held E-21/E-22 → projected E-23/E-24 → planned E-25 → applying E-27–E-29 or invalidated E-26 / failed E-30 / unknown E-31 → verified E-32 or incomplete E-33. | No target writing without valid scope and source; hold uncertainty; no writes to unmatched ambiguous identity; finite operations, stop on unsafe/failure; inspect after mutation. | Owns target observation, identity assessment, desired projection, immutable plan and individual results. No durable map or history. |
 
@@ -366,7 +367,7 @@ The template calls for aggregate lifecycle and invariants. Here **three roots pl
 | ReferenceFact | Product identity, property, value, provenance and eligibility/trust evidence; external supplied input, not a second inventory SoT. |
 | InventorySnapshot | Immutable observation of one endpoint/scope including native records, completeness and freshness evidence, capability metadata, validation status and accountable omissions; no arbitrary empty on error. |
 | IdentityAssessment | Proven correspondence, proven independent membership or held uncertain candidate range; not a persisted mapping. |
-| Projection | Set of representable eligible inventory plus omission/hold reasons, preserving qualifying matched local knowledge. Not a second authority. |
+| Projection | Set of representable eligible inventory plus omission/hold reasons, preserving structurally valid matched local knowledge. Not a second authority. |
 | MutationPlan | Deterministic scoped desired operations with expected identity and freshness evidence; transient, cannot outlive run without fresh calculation. |
 | MutationOutcome | Confirmed applied, definitive rejection, or indeterminate; distinguish observed effects from intended actions. |
 | ReconciliationResult | Verified conformity vs held/failed/unknown, counts, evidence and reasons per target and overall; memory-only as application state. |
@@ -413,41 +414,41 @@ Read models describe observations and decisions, not physically materialized tab
 
 ## 9. Open Questions
 
-| ID | Disposition (proposed unless accepted previously) |
+| ID | Current disposition |
 | --- | --- |
-| Q-01 | Proposed resolution D-18,D-19,D-24; exact vendor mapping and alias/color semantics remain provider research (Q-10). |
-| Q-02 | Proposed D-20/P-07; validate actual cloud pagination and completeness contract in spike. |
-| Q-03 | Proposed D-21,D-22,D-30; precedence and trust bootstrapping highlighted for review. |
-| Q-04 | Proposed D-19,D-22,D-23; test same product, multiple units, collisions and uncertain matches. |
-| Q-05 | Proposed D-25–D-29; native conditional/atomic writes and external-app concurrency remain Q-10/Q-14. |
-| Q-06 | Proposed D-25,D-29; startup, periodic and source-change triggers are configurable, exact defaults belong in Dev Spec (Q-15). |
-| Q-07 | Proposed D-28; concrete auth mechanisms and policy config belong in Dev Spec. |
-| Q-08 | Proposed D-18,D-24,D-30; architecture is role-neutral, actual reverse-direction semantics and E2E post-beta (D-17). |
+| Q-01 | Resolved by D-18,D-19,D-24; exact vendor mapping and alias/color semantics remain provider research (Q-10). |
+| Q-02 | Resolved by D-20/P-07; validate actual cloud pagination and completeness contract in spike. |
+| Q-03 | Resolved by D-21,D-22,D-31; preserve structurally valid local values; no trust bootstrap. |
+| Q-04 | Resolved by D-19,D-22,D-23; test same product, multiple units, collisions and uncertain matches. |
+| Q-05 | Resolved by D-25–D-29; native conditional/atomic writes and external-app concurrency remain Q-10/Q-14. |
+| Q-06 | Resolved by D-25,D-29; startup, periodic and source-change triggers are configurable, exact defaults belong in Dev Spec (Q-15). |
+| Q-07 | Resolved by D-28; concrete auth mechanisms and policy config belong in Dev Spec. |
+| Q-08 | Resolved by D-18,D-24,D-30; architecture is role-neutral, actual reverse-direction semantics and E2E post-beta (D-17). |
 | Q-09 | OPEN technical feasibility: authorized Bambu auth including SSO, token expiry, supported create/update/delete and complete retrieval. No live mutations may be assumed verified. |
 | Q-10 | OPEN technical feasibility: HueForge version-specific personal library format, ownership scope, stable identity, applicable native write semantics and concurrency with a running application. Protect vendor/unowned libraries. |
 | Q-11 | OPEN detailed design: license, dependencies, UI technology, deployment and authentication defaults. No package or license selection assumed. |
 | Q-12 | Resolved by accepted D-17: one-way beta; reverse and remote enrichment later. |
-| Q-13 | OPEN implementation/trust evidence: how to recognize qualifying local TD in HueForge without provenance or history; propose documented vetted bootstrap or explicit allow/trust input. User's pre-existing untrusted library is not automatically cleared, overwritten, or adopted. Resolve prior to enabling real writeback. |
+| Q-13 | RESOLVED by D-31: preserve structurally valid endpoint-local values when source knowledge is absent, even if factually inaccurate; never audit or track local trust. Operator may correct/reset native library outside Spoolarchy. No startup purge, migration mode, or local trust configuration. |
 | Q-14 | OPEN technical safety: which revision, compare/conditional-write and file locking/cooperation guarantees are actually available. If a reliable destructive-write precondition cannot be established for a destination deployment, report hold; no promise of atomic compare-and-write. |
 | Q-15 | OPEN detailed design: default trigger configuration, cadence, auth/readiness behavior, API outcome/error schema, bounds on timeouts and retries. No mandatory interval presumed. |
 | Q-16 | OPEN implementation boundary: concrete endpoint granularity/CRUD capability validation including unsupported operation handling. Generic mock role swap required; live HF→Bambu mapping and safety verification deferred. |
 
-No decision is represented as accepted solely because a proposed answer exists. Q-09, Q-10, Q-13 and Q-14 are technical or trust gates before live destructive writeback. Q-11, Q-15 and Q-16 are implementation design details. Q-08 actual reverse representation is deferred rather than simulated by fabricating physical records. The domain model can be reviewed before these empirical facts are available; the Dev Spec must explicitly gate live functionality on resolving applicable spikes.
+The Designer ratified the domain decisions, agreed to carry empirical questions into implementation investigation and detailed-design questions into Dev Spec, and resolved Q-13. Q-09, Q-10 and Q-14 remain technical gates before applicable live writeback; Q-16 is a strategy capability investigation and acceptance gate. Q-11 and Q-15 belong in Dev Spec. Q-08 actual reverse representation is deferred rather than simulated by fabricating physical records. Dev Spec must explicitly gate live functionality on applicable spikes.
 
 ## 10. DDD → Dev Spec Translation Map
 
-All translations pending explicit domain acceptance and interactive Dev Spec review.
+All translations pending formal /ddd accept handoff after repository merge and subsequent Dev Spec review. Domain decisions are ratified.
 
 | DDD artifact | Dev Spec location | Translation | Status |
 | --- | --- | --- | --- |
-| Manifesto AX-I–XII, accepted/proposed decisions | §0, §1–3, §5, Appendix V | Upstream architectural trace and constraints; proposals ratify/amend before becoming requirements. | Pending |
+| Manifesto AX-I–XII, ratified decisions | §0, §1–3, §5, Appendix V | Upstream architectural trace and constraints; ratified decisions trace into requirements. | Pending |
 | Actors A-01–A-06 | §1.4 | Human/agent/system roles; external participants not necessarily user personas. | Pending |
 | Events E-01–E-36 and Commands C-01–C-08 | §4 / Appendix D | Operational flows and error branches; no event sourcing implied. | Pending |
 | Policies P-01–P-22 | §3 | Every policy → at least one testable EARS requirement; preserve policy and axiom IDs. | Pending |
 | AG-01–AG-04 and supporting concepts | §5.1 | Data model, authority/granularity semantics and transient consistency boundaries; root vs child distinction. | Pending |
 | Read Models RM-01–RM-05 | §5 and §6 | API/UI contract and corresponding verification items. | Pending |
 | Scenarios S-01–S-14 | §6 and §8 | Fixture-driven integration/E2E/manual verification and story AC coverage; checkable before close. | Pending |
-| Open Questions Q-01–Q-16 | §5.N and relevant spikes | Proposals requiring approval, actual source auth/read/CRUD evidence, HueForge native scope and safe writes; reverse deferred. | Pending |
+| Open Questions Q-01–Q-16 | §5.N and relevant spikes | Actual source auth/read/CRUD evidence, HueForge native scope and safe writes; reverse deferred. | Pending |
 | Aggregates, policies, commands, delivery constraints | §5.A and §8 | One manifest, implementation phases/waves/stories and dependencies; no independent phase/wave issues. | Pending |
 | All requirements | §7 and Appendix V | Testable DoD and VRTM skeleton; evidence filled during implementation. | Pending |
 
@@ -504,19 +505,19 @@ These are review examples, not test results. Later translate them into measurabl
 
 | ID | Scenario | Given | Expected behavior / policy trace |
 | --- | --- | --- | --- |
-| S-01 | Same product, multiple source spools | Three available units of one known product; one product-level target entry already exists with qualifying TD unknown to source. | One desired product membership; no duplicate, intact TD, no mutation if equal. No claim of total remaining mass if not represented. P-11/P-13/P-18. |
+| S-01 | Same product, multiple source spools | Three available units of one known product; one product-level target entry already exists with structurally valid TD unknown to source. | One desired product membership; no duplicate, intact TD, no mutation if equal. No claim of total remaining mass if not represented. P-11/P-13/P-18. |
 | S-02 | Zero, unknown, and invalid | A native record explicitly exhausted; another available record with unknown remaining weight; third has invalid known value needed by target. | Exhausted unit does not establish available membership, unknown weight cannot prove depletion, invalid authoritative property cannot be substituted. P-11/P-12/P-14. |
 | S-03 | Source incomplete vs empty | One page fails vs successfully validated zero in-scope records. | First: E-18/E-35, zero target writes. Second: complete empty may remove provably managed surplus subject to fresh/safe plan. P-07/P-15/P-16. |
 | S-04 | Same hue, uncertain identity | Multiple vendor variants have similar colors, candidate match is not provable. | Hold bounded candidate group; if ambiguity cannot be bounded, hold target; never copy TD or delete based on assumed nonownership. P-10. |
-| S-05 | Known product, missing required TD | Source owns product; target has no qualifying TD; no vetted reference. | Omit/report; confidently identified ineligible active entry may be removed within configured scope if safe. If target has qualifying local TD on a proven correspondence, retain it. P-13/P-14. |
-| S-06 | Known vs unknown vs clear | Source carries known value, unknown property, or explicit native clear; matched destination has local value. | Apply authoritative known value; preserve qualifying local data for unknown; honor explicit clear, which may make projection ineligible; unsupported field is not clear. P-12/P-13/P-14. |
+| S-05 | Known product, missing required TD | Source owns product; target has no structurally valid TD; no vetted reference. | Omit/report; confidently identified ineligible active entry may be removed within configured scope if safe. If target has structurally valid local TD on a proven correspondence, retain it. P-13/P-14. |
+| S-06 | Known vs unknown vs clear | Source carries known value, unknown property, or explicit native clear; matched destination has local value. | Apply authoritative known value; preserve structurally valid local data for unknown; honor explicit clear, which may make projection ineligible; unsupported field is not clear. P-12/P-13/P-14. |
 | S-07 | Role neutrality in synthetic endpoints | Swap SoT designation between two compatible fake strategies with equivalent granularity. | Same generic C-07/C-08 and CRUD operations; direction reverses without source/target subclass or vendor-pair policy. Native HF→Bambu remains post-beta. P-03/P-08/P-11/P-15. |
 | S-08 | Timeout after create may have applied | Target request times out after possible commit. | E-31/E-33; no repeat create or automatic rollback. Fresh later read decides next plan; independent destinations proceed only while source remains valid. P-04/P-17/P-19. |
 | S-09 | External edit during execution | Source or destination observation no longer current, or write contract unsafe. | Stop remaining affected writes, source invalidation stops remaining targets, report partial/unknown changes. Do not promise absence of races where no native concurrency primitive exists. P-16/P-19. |
 | S-10 | Reconcile already conforming, then restart | Equivalent source/target observations; empty plan; restart and rerun. | Zero writes, E-32/E-34; after restart no history needed; read fresh. P-06/P-18/P-21. |
 | S-11 | Trigger during run and direct source mutation | Schedule/manual trigger overlaps active run; authorized CRUD arrives concurrently. | One pending reconciliation request at most; source CRUD serialized or rejected busy without direct destination action; subsequent cycle fresh. P-03/P-06/P-20. |
 | S-12 | Destination A unavailable, B valid | Source valid, target A cannot be read, target B has independent proven drift. | A held/incomplete with no writes; B may reconcile while source remains valid; overall incomplete. P-09/P-19. |
-| S-13 | Untrusted historical TD | Existing local positive TD has no reliable provenance and operator explicitly distrusts old library. | Do not blindly adopt as trusted reference or silently overwrite qualifying manually supplied TD. Explicit preparation/trust policy needed before enabling real write. P-13/P-14. |
+| S-13 | Inaccurate local TD and operator-owned cleanup | Existing confidently matched local TD is structurally valid but factually inaccurate or of unknown provenance; source lacks TD; supplied reference differs. Separately, operator may reset native library before reconciliation. | Preserve valid local TD unchanged regardless of factual accuracy or provenance; do not disseminate it. After operator reset, normal reconciliation fills missing required TD only from defensible supplied reference facts, otherwise omits. No special trust/bootstrap mode; structurally unusable properties cannot satisfy required fields. P-13/P-14, D-31. |
 | S-14 | Source CRUD and credential failure | Unauthenticated/unauthorized caller or provider session expires during a source mutation. | Reject before dispatch where possible; distinguish definitive failure from indeterminate remote effect; never emit token, never mutate destination on failed source observation. P-02/P-03/P-04/P-22. |
 
 
@@ -526,4 +527,4 @@ AX-VII → D-13/D-20 → P-07 → E-18 → E-35 → C-07 blocked → future EARS
 
 ## Draft review checkpoint
 
-36 events, 8 commands, 6 actors/participants, 22 policies, 4 modeled boundaries, 13 supporting concepts, 5 read models, 14 worked scenarios. D-18–D-30 are proposed. Approving this draft constitutes a domain review, not a Dev Spec or implementation authorization. Use /ddd accept semantics for the explicit handoff after review.
+36 events, 8 commands, 6 actors/participants, 22 policies, 4 modeled boundaries, 13 supporting concepts, 5 read models, 14 worked scenarios. D-18–D-30 are ratified, with D-31 superseding the local-trust/bootstrap portion of D-30. Domain ratification does not constitute Dev Spec or implementation authorization. Use /ddd accept semantics for the explicit handoff after repository merge.

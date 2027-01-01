@@ -64,3 +64,12 @@ At the conclusion of the experiment, review and consolidate findings for handoff
 **Adaptation:** Trace domain policies to axioms/accepted decisions; model native identity, product membership, known/unknown/cleared properties, valid complete versus incomplete snapshots, omission versus hold, and indeterminate write outcomes. Use illustrative scenario fixtures and reserve empirical provider behavior for Dev Spec spikes.  
 **Effect:** The model is more testable without adding an application database or weakening authority. No live filament data or secrets enter the journal.  
 **Follow-up:** Review proposed trust/identity policies and measure whether the trace from axiom to policy to requirement and test actually survives Dev Spec and implementation rather than remaining documentation only.
+
+
+## Entry 007 — Consolidated review and eliminating an unnecessary responsibility
+
+**Date:** 2027-01-01  
+**Observed:** The Designer ratified the autonomous discovery decisions and agreed to the proposed division of technical-investigation versus detailed-design questions. Q-13 prompted one substantive correction: a proxy enforcing authority has no responsibility to verify the factual accuracy of otherwise valid endpoint-local data. The Designer proposed correcting/resetting his own unreliable inventory in its native application.  
+**Adaptation:** Append D-31, supersede the local-trust/bootstrap portion of D-30, resolve Q-13, and update the canonical policies, property table, and worked scenario without altering the charter. Distinguish structural usability from local factual accuracy and external reference attribution.  
+**Effect:** Simplifies the design: no local trust policy, persistent provenance, special migration path or startup purge. The eight-stage autonomous drafting experiment preserved the Designer's control at consolidated review. The prior concern about a valid-looking TD without known provenance is no longer a responsibility of this application.  
+**Follow-up:** Preserve this decision through EARS requirements and S-13-derived verification; retain separate empirical provider safety gates. No live inventory modified. Repository merge and formal handoff remain distinct from decision ratification.

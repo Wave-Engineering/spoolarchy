@@ -459,3 +459,20 @@ The 14 worked scenarios S-01 through S-14 are cataloged once in [Domain Model Ap
 ## Discovery checkpoint
 
 Eight stages drafted: 36 event types, 8 commands, 6 actors/participants, 22 policies, 4 modeled boundaries (3 roots and one child), 13 supporting value objects, 5 read models. D-18–D-30 are proposed, not approved. Technical feasibility questions are explicitly deferred to Dev Spec spikes; no provider credentials or live inventory mutations were used. A draft formal model is available in DOMAIN-MODEL.md. The next gate is consolidated review followed by explicit /ddd accept; no Dev Spec has been generated.
+
+
+## Consolidated Designer ratification
+
+**Date:** 2027-01-01.
+
+BJ ratified D-18–D-30, agreed to resolve Q-09/Q-10/Q-14/Q-16 through empirical implementation investigations, and agreed to resolve Q-11/Q-15 during Dev Spec. Q-01–Q-08 are closed as domain decisions; Q-12 was previously closed. The historical proposals above remain unchanged as a record of discovery. Q-13 is now closed by the following decision, which supersedes the trust/bootstrap portion of D-30 and clarifies D-22. Other portions of D-30 remain ratified.
+
+### D-31 — Local data correctness belongs to the endpoint operator
+
+**Attribution:** BJ, consolidated Designer review; direct application of AX-I, AX-II, AX-IV, AX-V, AX-VI and AX-XII.  
+**Addresses:** Q-03, Q-13.  
+**Decision:** For a confidently matched product where the SoT has no authoritative property value, retain the endpoint's existing structurally valid value regardless of its factual correctness, origin, or disagreement with a supplied reference. Native structural admissibility and projection eligibility still apply; a malformed or missing required property cannot make an entry eligible by itself. Supplied attributable reference data remains a gap-filling input, never a competing authority. No endpoint-local factual trust assessment, provenance registry, trust configuration, special bootstrap, or automatic first-run cleanup. Endpoint-local values never propagate elsewhere. If the operator distrusts their existing native inventory, correction or reset is their responsibility, outside the proxy. Ordinary reconciliation follows, using the same rules as every subsequent run. No live data deletion is authorized or performed by this decision.  
+**Rationale:** Absolute authority inside the defined jurisdiction and deliberate noninterference outside it. The proxy does not judge or repair independent local knowledge. BJ intends to start over with his own HueForge personal library rather than preserve inaccurate learning-era entries, but this is an operator action, not a product feature.  
+**Trace:** AX-I, II, IV, V, VI, XII; P-13/P-14; S-13.
+
+**Current handoff:** Decisions ratified in conversation, documented in the Domain Model. PR #4 remains subject to repository merge approval and the formal /ddd accept handoff; no Dev Spec or implementation started. Remaining empirical gates: Q-09/Q-10/Q-14/Q-16. Detailed design: Q-11/Q-15. Q-13 no longer requires a separate technical spike.
