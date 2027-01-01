@@ -1,0 +1,23 @@
+{
+  "Filaments": [
+    {
+      "Brand": "Example",
+      "Color": "#123456",
+      "Name": "Sample A",
+      "Owned": false,
+      "Transmissivity": 2.5,
+      "Type": "PLA",
+      "uuid": "{00000000-0000-4000-8000-000000000001}"
+    },
+    {
+      "Brand": "Example",
+      "Color": "#654321",
+      "Name": "Sample B",
+      "Owned": false,
+      "Tags": [],
+      "Transmissivity": 3,
+      "Type": "PLA",
+      "uuid": "{00000000-0000-4000-8000-000000000001}"
+    }
+  ]
+}

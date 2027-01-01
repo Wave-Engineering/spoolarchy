@@ -1,0 +1,16 @@
+{
+  "Filaments": [
+    {
+      "Brand": "Example",
+      "Color": "#123456",
+      "Name": "Sample A",
+      "Owned": true,
+      "Tags": [
+        "local"
+      ],
+      "Transmissivity": 2.5,
+      "Type": "PLA",
+      "uuid": "{00000000-0000-4000-8000-000000000001}"
+    }
+  ]
+}
