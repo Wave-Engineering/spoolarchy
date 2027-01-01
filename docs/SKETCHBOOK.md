@@ -106,9 +106,15 @@ Initial delivery: a Python application, also packaged as an OCI container. The f
 **Decision:** Use the Wave Engineering workflow's discovery, Domain Model, Dev Spec, verification and backlog structure, adapting its tooling where unavailable. Maintain an experiment journal.  
 **Rationale:** The existing methodology covers the roadmap without inventing an alternate SDLC. Cross-agent portability is an additional learning opportunity; ceremony can be scaled without sacrificing review or traceability.
 
+### D-17 — Bound the MVP to Bambu → HueForge
+**Attribution:** BJ; design partner concurs.  
+**Decision:** The initial MVP/beta validates Bambu Studio's cloud Filament Manager as the source of truth and HueForge's personal inventory as a destination. The reverse direction, additional endpoint strategies, and automated remote metadata enrichment (e.g., community TD sources) are post-beta work.  
+**Rationale:** A working vertical slice establishes the reconciliation behavior and delivers immediate utility before broadening compatibility. This scopes implementation and end-to-end verification, not the architecture: the shared role-neutral strategy contract remains mandatory (D-08, AX-III). Local or supplied reference data and valid endpoint-local properties remain available for the initial projection (D-02, D-12, AX-V/VI); unknown required TD values must not be guessed. A later HF → BS end-to-end test will validate role reversal rather than introducing it as a second reconciliation engine.  
+**Resolves:** Q-12.
+
 ## Open questions
 
-The following are unresolved; none should be treated as a silent design decision.
+Questions remain unresolved unless explicitly marked resolved; none should be treated as a silent design decision.
 
 | ID | Question | Disposition |
 |---|---|---|
@@ -123,10 +129,12 @@ The following are unresolved; none should be treated as a silent design decision
 | Q-09 | Does the Bambu cloud provider support a usable, compliant third-party OAuth or other interactive authentication flow for SSO accounts? | Technical spike — Dev Spec; writable inventory API has been documented by community research, not verified against the account. |
 | Q-10 | What are the precise HueForge file contracts, lifecycle and write-concurrency semantics for supported versions? | Technical spike — Dev Spec. |
 | Q-11 | What packaging license, project dependencies, UI technology and deployment/authentication defaults will be selected? | Design — confirm during Dev Spec; prior suggestions are not decisions. |
-| Q-12 | Is the initial published project scope limited to Bambu and HueForge, including role reversal, or does MVP validate the initial direction only while preserving the role-neutral contract? | Scope confirmation — Designer review. |
+| Q-12 | ~~Is the initial published project scope limited to Bambu and HueForge, including role reversal, or does MVP validate the initial direction only while preserving the role-neutral contract?~~ | RESOLVED → D-17. Initial beta: Bambu → HueForge; role reversal deferred. |
 
 ## Handoff readiness
 
 The product identity, intent, architectural constraints and initial adapters are established. Remaining questions predominantly concern behavior and implementation feasibility. Q-12 warrants a scope confirmation before the formal domain model is accepted. The Designer should review the reconstruction and explicitly confirm moving into Stage 1 of /ddd begin.
 
 No event catalog, commands, actors, policies, aggregates or read models have yet been accepted. Event storming stages will be appended below this handoff.
+
+**Handoff update (2027-01-01):** Q-12 is resolved by D-17. The remaining scope review and explicit Designer confirmation to begin event storming are still pending.
