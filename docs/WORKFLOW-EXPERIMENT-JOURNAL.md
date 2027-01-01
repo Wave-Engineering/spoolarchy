@@ -46,3 +46,21 @@ At the conclusion of the experiment, review and consolidate findings for handoff
 **Adaptation:** Create an issue and review branch for the design foundation. Do not imply Domain Model acceptance, Dev Spec approval, or implementation readiness. Retain the pre-close verification principle and avoid autonomous merging.  
 **Effect:** Project artifacts provide a reproducible starting point for the next facilitator without overclaiming process completion.  
 **Follow-up:** Record the outcome of the Designer's sketchbook review and how approval checkpoints translate between agent environments.
+
+
+## Entry 005 — Delegated discovery with a retained approval gate
+
+**Date:** 2027-01-01  
+**Observed:** Designer reviewed the foundation PR, approved one-way beta scope, authorized its merge, and then explicitly delegated DDD progression without per-stage waits unless a mandatory decision arose. This differs from the default interactive checkpoint rhythm of the upstream DDD skill.  
+**Adaptation:** Preserve all eight discovery stages and append-only sketchbook history. Record the facilitator's D-18–D-30 judgments as proposals, not ratified decisions; retain an explicit consolidated Designer review before /ddd accept and Dev Spec creation. Stage checkpoints were batched in one documentation review branch rather than interrupting the Designer eight times.  
+**Evidence:** Foundation PR #2; discovery sketchbook appendices; formal Domain Model, draft status. Structural validation checked eight stage headings, unique IDs, event-command references, actor-command links, policy triggers, read-model references and unchanged pre-discovery sketchbook prefix. No custom DDD MCP was available or claimed to have run.  
+**Effect:** Progress continued without monopolizing the Designer's attention while preserving a clear distinction between delegated discovery and approval. This is a process adaptation, not a license for future agents to silently auto-approve.  
+**Follow-up:** Compare the Designer's eventual review load and corrections to the cost of eight synchronous checkpoints; consider an explicitly opt-in consolidated-review mode upstream.
+
+## Entry 006 — Axioms made practical through a domain boundary
+
+**Date:** 2027-01-01  
+**Observed:** The ratified principle of endpoint equality exposes a difference between inventory membership, native physical units, and property knowledge. The initial direction can be scoped without committing to a pair-specific reconciler. Existing target-local TD trust and uncertain cross-endpoint identity cannot be reliably inferred from positive numbers or similar colors.  
+**Adaptation:** Trace domain policies to axioms/accepted decisions; model native identity, product membership, known/unknown/cleared properties, valid complete versus incomplete snapshots, omission versus hold, and indeterminate write outcomes. Use illustrative scenario fixtures and reserve empirical provider behavior for Dev Spec spikes.  
+**Effect:** The model is more testable without adding an application database or weakening authority. No live filament data or secrets enter the journal.  
+**Follow-up:** Review proposed trust/identity policies and measure whether the trace from axiom to policy to requirement and test actually survives Dev Spec and implementation rather than remaining documentation only.
