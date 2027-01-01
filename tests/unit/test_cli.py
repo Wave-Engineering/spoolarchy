@@ -15,7 +15,7 @@ def test_cli_version(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixt
     assert capsys.readouterr().out.strip() == f"spoolarchy {version('spoolarchy')}"
 
 
-def test_check_config_unavailable(
+def test_check_config_missing(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     monkeypatch.chdir(tmp_path)
@@ -23,5 +23,5 @@ def test_check_config_unavailable(
     with pytest.raises(SystemExit) as result:
         main()
     assert result.value.code == 2
-    assert "not implemented" in capsys.readouterr().err
+    assert "unreadable" in capsys.readouterr().err
     assert not list(tmp_path.iterdir())
