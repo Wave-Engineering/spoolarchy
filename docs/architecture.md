@@ -33,3 +33,11 @@ Product evidence uses a documented namespace and exact code, for example `maker:
 ```
 
 Native data owners retain their inventory. A known zero mass, missing mass, invalid measurement and explicit clear have different meanings. Local properties can survive on retained entries without becoming authority elsewhere. The planned coordinator must verify complete observations and current write preconditions before applying any change. See [the design contract](spoolarchy-devspec.md).
+
+## Offline planner
+
+The coordinator entry point `build_plan` validates each observation against its own runtime capabilities. The pure planner accepts complete, accountable snapshots. It has no transport or write access. It derives a new assessment, projection and plan per target. A source failure blocks every target. An invalid target or unbounded uncertainty blocks that Realm. Bounded uncertainty holds just the candidate group. Equal native locators in different Realms supply no correspondence evidence.
+
+A product key uses a common comparison namespace. Unmapped, differing namespaces are held conservatively. Physical units require exact shared unit evidence to project to other units. Available spools aggregate to one product when appropriate, without transferring mass. Conflicting facts, unresolved duplicate groups and unknown availability cause holds. A known product without a required property is omitted when neither the authoritative data, retained local value nor attributable reference can supply it. Explicit clears outrank local and reference values.
+
+Actions sort by operation, product, locator and shared unit key. Creates and patches precede removals. A plan binds both observation revisions. It never authorizes a write by itself. IT-06 through IT-08 cover synthetic retirement, isolated local TD and replay to a no-op. Native execution and freshness checks remain separate work.
