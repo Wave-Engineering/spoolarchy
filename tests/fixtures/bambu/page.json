@@ -1,0 +1,28 @@
+{
+  "hits": [
+    {
+      "id": 1,
+      "filamentId": "TEST-01",
+      "filamentVendor": "Example",
+      "filamentName": "Synthetic",
+      "filamentType": "PLA",
+      "color": "#123456",
+      "colors": null,
+      "netWeight": null,
+      "totalNetWeight": null,
+      "depleted": false
+    },
+    {
+      "id": 2,
+      "filamentId": "TEST-01",
+      "filamentVendor": "Example",
+      "filamentName": "Synthetic",
+      "filamentType": "PLA",
+      "color": "#123456",
+      "colors": ["#123456"],
+      "netWeight": 0,
+      "totalNetWeight": 500,
+      "depleted": true
+    }
+  ]
+}

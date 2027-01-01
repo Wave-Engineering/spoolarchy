@@ -1,0 +1,5 @@
+[
+  {"event": "authorization_required", "stage": "read"},
+  {"event": "page_failed", "stage": "read"},
+  {"event": "timeout", "stage": "after_dispatch"}
+]
