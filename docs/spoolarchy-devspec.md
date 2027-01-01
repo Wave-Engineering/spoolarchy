@@ -586,7 +586,7 @@ Sequence W1 → W2 → W3 → W4 → W5 → W6 → W7 → W8 → W9. Co-producti
 - [ ] Foundation candidate builds, installs, tests and produces report artifacts before closure; manifest foundation rows verified. [R-07, R-36]
 - [ ] Both independent investigations record sanitized evidence; mandatory Bambu read/CRUD and HF scope/native safe write contract established or phase blocked pending Designer decision. No live-support claim on negative findings. [R-02, R-03, R-08, R-12, R-15, R-25, R-37, R-39]
 
-#### Story 1.1: Establish Python project, build and verification foundation
+#### Story 1.1: Establish Python project, build and verification foundation (#8)
 
 **Wave:** 1  
 **Repository:** Wave-Engineering/spoolarchy  
@@ -616,7 +616,7 @@ Sequence W1 → W2 → W3 → W4 → W5 → W6 → W7 → W8 → W9. Co-producti
 - [ ] make lint/test/build/verify-install/ci succeed; clean install executes CLI version and produces wheel/sdist, JUnit XML and coverage XML; CI workflow invokes same tasks and evidence available in candidate run. [R-36]
 - [ ] README, architecture, prerequisites, changelog and approved license files present; documented local verification commands run, no secret or inventory stores in scaffold (DM-01–07,11,13,14,20,21). [R-07, R-36]
 
-#### Story 1.2: Investigate Bambu Cloud authorized access, completeness and CRUD contract
+#### Story 1.2: Investigate Bambu Cloud authorized access, completeness and CRUD contract (#7)
 
 **Wave:** 2  
 **Repository:** Wave-Engineering/spoolarchy  
@@ -645,7 +645,7 @@ Sequence W1 → W2 → W3 → W4 → W5 → W6 → W7 → W8 → W9. Co-producti
 - [ ] Controlled authorized access and read/CRUD findings recorded with concrete redacted evidence or explicit blocked outcome; complete vs incomplete and native preconditions and coherent account/scope binding documented, no unsafe action claimed supported. [R-02, R-03, R-08, R-12, R-13, R-25, R-37, R-39]
 - [ ] Synthetic fixtures and validation tests pass; test records cleaned up or remaining effects recorded; no private tokens/payloads in commit. [R-06, R-07, R-37, R-39]
 
-#### Story 1.3: Investigate HueForge native scope, schema and safe-write deployment
+#### Story 1.3: Investigate HueForge native scope, schema and safe-write deployment (#9)
 
 **Wave:** 2  
 **Repository:** Wave-Engineering/spoolarchy  
@@ -683,7 +683,7 @@ Sequence W1 → W2 → W3 → W4 → W5 → W6 → W7 → W8 → W9. Co-producti
 - [ ] All model/core/strategy tests applicable to this phase pass; synthetic role-switch and mock cloud→disposable HF fixture verification pass. [R-01, R-03, R-12, R-14, R-16, R-17, R-18, R-19, R-20, R-21, R-22, R-23, R-24, R-29, R-38]
 - [ ] Concurrency, stale/failed/indeterminate, isolated failure, verified outcomes and explicit native capability checks pass. Approved native evidence supports safe applicable operations. [R-04, R-05, R-07, R-09, R-10, R-11, R-13, R-15, R-25, R-26, R-27, R-28, R-30, R-37, R-39]
 
-#### Story 2.1: Implement immutable domain models, configuration, registry and common strategy port
+#### Story 2.1: Implement immutable domain models, configuration, registry and common strategy port (#15)
 
 **Wave:** 3  
 **Repository:** Wave-Engineering/spoolarchy  
@@ -714,7 +714,7 @@ Sequence W1 → W2 → W3 → W4 → W5 → W6 → W7 → W8 → W9. Co-producti
 - [ ] Validated config and fixture registry contract passes IT-01; source role set solely by sovereign_id; unsupported capability is explicit; CLI check-config verifies fixture config. [R-01, R-03, R-06, R-31, R-38, R-39]
 - [ ] Model tests prove invalid and clear semantics, native identity scoping and no persisted state; evidence index records provider gates. [R-07, R-18, R-19, R-37, R-39]
 
-#### Story 2.2: Implement deterministic matching, projection and reconciliation planner
+#### Story 2.2: Implement deterministic matching, projection and reconciliation planner (#12)
 
 **Wave:** 4  
 **Repository:** Wave-Engineering/spoolarchy  
@@ -744,7 +744,7 @@ Sequence W1 → W2 → W3 → W4 → W5 → W6 → W7 → W8 → W9. Co-producti
 - [ ] IT-06/07 pass including S-01/02/04/05/06/13; exact identity, granularity, omitted data, one product membership with local TD preserved and isolated while any spool remains available and no trust policy. [R-16, R-17, R-18, R-19, R-20, R-21, R-22, R-23]
 - [ ] IT-08 passes with deterministic ordered scoped changes, validated empty, removal of proven surplus despite local TD, and no-op on repeat. The planner has no provider imports or role branches. [R-12, R-15, R-24, R-29]
 
-#### Story 2.3: Implement Bambu Cloud strategy with verified native access and capability mapping
+#### Story 2.3: Implement Bambu Cloud strategy with verified native access and capability mapping (#16)
 
 **Wave:** 4  
 **Repository:** Wave-Engineering/spoolarchy  
@@ -773,7 +773,7 @@ Sequence W1 → W2 → W3 → W4 → W5 → W6 → W7 → W8 → W9. Co-producti
 - [ ] Mock contract IT-04/15 passes, provider pagination/accountable records/expiry/capability validated. Exact native access and source CRUD evidenced in authorized controlled scope or story blocked; no secrets in logs/fixtures. [R-02, R-03, R-04, R-05, R-08, R-12, R-13, R-25, R-32, R-37, R-39]
 - [ ] Adapter implements all common methods, unsupported operations explicit, no source-only implementation or hidden authorization state on disk. [R-03, R-07, R-37, R-38]
 
-#### Story 2.4: Implement HueForge strategy with scoped safe native CRUD
+#### Story 2.4: Implement HueForge strategy with scoped safe native CRUD (#14)
 
 **Wave:** 4  
 **Repository:** Wave-Engineering/spoolarchy  
@@ -802,7 +802,7 @@ Sequence W1 → W2 → W3 → W4 → W5 → W6 → W7 → W8 → W9. Co-producti
 - [ ] IT-05/15 passes: disposable native library create/update/delete/reopen, stable identity/unrelated hashes, explicit incomplete/error states, verified exclusivity precondition; unsafe deployment holds and no actual unsupported native write. [R-03, R-05, R-15, R-24, R-25, R-27, R-37, R-39]
 - [ ] All common methods available with capability limits; no trust/bootstrap logic or persistent proxy store. [R-03, R-07, R-20, R-23, R-38]
 
-#### Story 2.5: Implement admission, scheduling, generic execution and verification
+#### Story 2.5: Implement admission, scheduling, generic execution and verification (#17)
 
 **Wave:** 5  
 **Repository:** Wave-Engineering/spoolarchy  
@@ -842,7 +842,7 @@ Sequence W1 → W2 → W3 → W4 → W5 → W6 → W7 → W8 → W9. Co-producti
 - [ ] Authenticated RM-01–05, source CRUD, settings/dest readonly, UI REST parity and fixture E2E pass; redaction and failure diagnostics verified. [R-04, R-06, R-08, R-31, R-32, R-33, R-34, R-35]
 - [ ] Local wheel and OCI candidate builds run, verified install/stack example/docs and manual procedures delivered before closure; branded UI export and contrast/local asset checks pass. [R-07, R-25, R-36, R-37, R-39, R-40]
 
-#### Story 3.1: Implement authenticated REST operational contract and read models
+#### Story 3.1: Implement authenticated REST operational contract and read models (#13)
 
 **Wave:** 6  
 **Repository:** Wave-Engineering/spoolarchy  
@@ -872,7 +872,7 @@ Sequence W1 → W2 → W3 → W4 → W5 → W6 → W7 → W8 → W9. Co-producti
 - [ ] Authenticated REST routes and status contract pass IT-02/11/13 and E2E-01/02/03/05; no privileged UI/direct target/config mutation; API versioned schema served and read models correct. [R-02, R-03, R-04, R-05, R-06, R-08, R-09, R-10, R-12, R-14, R-19, R-24, R-28, R-31, R-32, R-33, R-34, R-35, R-38, R-39]
 - [ ] Candidate installed API smoke and curl examples run before closure; redaction/expiry/no persistent auth verified, initial manual procedures documented. [R-06, R-07, R-08, R-36]
 
-#### Story 3.2: Implement accessible thin web client over REST
+#### Story 3.2: Implement accessible thin web client over REST (#11)
 
 **Wave:** 7  
 **Repository:** Wave-Engineering/spoolarchy  
@@ -902,7 +902,7 @@ Sequence W1 → W2 → W3 → W4 → W5 → W6 → W7 → W8 → W9. Co-producti
 - [ ] UI candidate keyboard/dark/label and secret handling verified via fixture/manual procedure; documented procedure present before closure. [R-06, R-07, R-35]
 - [ ] DM-22 verified, owner-authorized export with recorded version/hashes/notices present; IT-17 and E2E-04 pass including actual typeface/token roles, contrast, keyboard/focus and local-only resources; sanitized screenshots of source, vassals, settings and error states recorded before closure. No private source copied or runtime dependency. [R-40]
 
-#### Story 3.3: Package verified Python and OCI artifacts; complete operator docs and deployment checks
+#### Story 3.3: Package verified Python and OCI artifacts; complete operator docs and deployment checks (#18)
 
 **Wave:** 8  
 **Repository:** Wave-Engineering/spoolarchy  
@@ -942,7 +942,7 @@ Sequence W1 → W2 → W3 → W4 → W5 → W6 → W7 → W8 → W9. Co-producti
 - [ ] Full test suite and all MV procedures executed with recorded evidence; real direction and controlled native CRUD/safety passed, no-op and role neutrality proven; blockers fixed and retested. [R-03, R-04, R-12, R-15, R-25, R-28, R-29, R-36, R-37, R-38, R-39]
 - [ ] All manifest rows and VRTM evidence verified, changelog/docs honest and candidate artifacts locally tested before closure (no future publish/merge gate). [R-06, R-07, R-23, R-34, R-35, R-36, R-39]
 
-#### Story 4.1: Execute beta verification and close the evidence matrix
+#### Story 4.1: Execute beta verification and close the evidence matrix (#10)
 
 **Wave:** 9  
 **Repository:** Wave-Engineering/spoolarchy  
