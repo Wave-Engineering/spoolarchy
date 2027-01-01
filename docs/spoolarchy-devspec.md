@@ -159,7 +159,297 @@ EARS requirements are normative **draft proposals** derived from ratified polici
 | R-38 | Ubiquitous | The beta shall demonstrate a generic role reversal between compatible test strategies by changing only source designation and configuration, with identical engine and CRUD interface and without invented physical stock. | [P-03, P-08, P-11, P-15]; D-08, D-17, D-24 |
 | R-39 | Unwanted | If provider access, completeness, native identity, managed scope or safe-write capability is not established for an applicable operation, then the beta shall disable that operation or hold writes with a diagnostic and shall not claim verified live beta readiness until the mandatory real-direction capabilities have been demonstrated. | [P-02, P-07, P-09, P-10, P-16]; D-17, D-19, D-26 |
 
+## 4. Concept of Operations
+
+### 4.1 System context
+
+```mermaid
+flowchart LR
+  U[Operator] --> UI[Thin browser UI]
+  A[Script or agent] --> API[Versioned REST API]
+  UI --> API
+  CFG[Read-only config and references] --> CORE[Admission and reconciliation]
+  API --> CORE
+  SCH[Lifecycle and scheduler] --> CORE
+  CORE --> S[Strategy registry]
+  S --> B[Bambu Cloud inventory]
+  S --> H[HueForge personal library]
+```
+
+Roles are configurable: arrows mean observation/mutation capability, not hierarchy. Core reads both roles, dispatches user CRUD only to source and reconciliation writes only to destination. No inventory database. A-04 owns process-local run status; A-05 owns persistent native records.
+
+### 4.2 Activation and endpoint access (C-01/C-02; R-01–03, R-06–09, R-31)
+
+1. Load config and reference paths once (E-01). Validate schema, exactly one source, IDs, scope, path overlap and capability compatibility; reject before writes (E-03/P-01) or accept E-02.
+2. Resolve strategies from registered names; establish endpoint access (E-04/E-05/E-06). Unsupported or unauthenticated endpoints are not empty.
+3. Return effective redacted config/readiness (RM-01). Configured startup trigger fires once when source becomes ready, not on every target observation (P-05); explicit authorized connection requests may restore access.
+4. Missing credentials require supported interactive authorization/operator-supplied short-lived session credential; never imply Google SSO is itself a Bambu API token.
+
+### 4.3 Authoritative source CRUD (C-03, C-04, C-05; R-04–06, R-09–11, R-32, R-34)
+
+1. Operator/client makes authorized REST request (E-07). Verify identity/scope/capability/payload; acquire sole mutation admission or reject busy E-08.
+2. Dispatch create, patch or remove to designated source (same contract as destination). Validate expected current version/freshness; call adapter once. Known valid, clear and unknown semantics remain distinct.
+3. Return confirmed E-09/E-10/E-11 only with reliable outcome, E-08 definitive rejection, E-12 indeterminate. No blind repetition.
+4. On confirmed outcome, if configured, enqueue C-06; on release consume pending reconciliation using fresh reads. No destination-local edit API.
+
+### 4.4 Reconciliation admission and source observation (C-06/C-07; R-09–14, R-30)
+
+1. Authorize explicit trigger or accept configured internal trigger E-13. Busy coalesces one pending E-14 (P-06). On admission E-15 capture current config, fresh source observation E-16.
+2. Completeness gate P-07: require known scope, validated response/pages/identifiable records; E-18 → E-35 with zero destination writes. A genuinely complete empty E-17 proceeds.
+3. For each configured target in deterministic ID order, invoke C-08 using current source observation (P-08); if invalidated, stop subsequent writes. Individual destination failure isolated (P-19).
+4. Aggregate verified target outcomes E-34 or E-36, expose RM-04, release admission; consume only a pending request if present (P-20). Shutdown signals stop scheduling and safely terminate admission; ambiguous in-flight outcome remains unknown.
+
+### 4.5 Reconcile a destination (C-08; R-15–30, R-33)
+
+1. Fetch scoped destination observation. E-20 → E-33/no writes; E-19 → assess identity (P-09/P-10).
+2. Match using deterministic evidence (E-21); hold uncertain bounded candidate groups or whole target (E-22). Preserve native locator. Project membership/granularity and property precedence (E-23); log omissions E-24 (P-11–14).
+3. Calculate deterministic plan E-25 (P-15). No-op is valid. Order independent creates/patches before deletes. Hold is not a deletion.
+4. Establish source freshness and target write preconditions (P-16); E-26 stops associated operations. While finite valid list remains, apply each once, reliably confirm or reobserve E-27/E-28/E-29; definitive failure E-30 or indeterminate E-31 stops target (P-17).
+5. Reobserve actual state, compare to original eligible projection under current valid source, label E-32 only if conforming with no holds/outcomes unknown; otherwise E-33. If provider normalizes values, equivalence uses documented canonical semantics, not raw bytes (P-18).
+6. Publish target outcome. Independent remaining targets may proceed only if source remains valid (P-19); later run reads fresh rather than replaying (P-04/P-20).
+
+### 4.6 Query, restart and failure (R-02, R-05–08, R-29–35)
+
+Read operations use authorized REST, return snapshot validation and comparison freshness, never write inventory. Latest run comparison is marked historical/unknown when no longer provably current. Restart discards secrets and transient run reports, not native state. If write outcomes are uncertain, explicit or configured subsequent reconciliation starts from fresh observed state. No reconstituted plan from prior history. API errors or partial results remain distinguishable from successful emptiness.
+
+## 5. Detailed Design
+
+All technology selections and concrete contracts are proposed for review; native provider mappings are gated by investigations. Decisions that affect ratified semantics require explicit change review.
+
+### 5.1 Data model and consistency boundaries
+
+Use typed immutable dataclasses or Pydantic frozen model objects at boundaries; normalized canonical records are not persisted. No database or proxy-generated durable identifier.
+
+| Aggregate | Proposed state and ownership | Invariants |
+| --- | --- | --- |
+| AG-01 Runtime Configuration (root) | Submitted E-01 → active E-02 or rejected E-03; immutable endpoint definitions and policy, references connection readiness held separately. | Exactly one source, zero/more targets, IDs unique, no settings CRUD, role-independent strategy. |
+| AG-02 Endpoint Inventory (external root) | Observed scoped snapshot; source lifecycle E-09/10/11, destination E-27/28/29; unavailable distinct from absent. Native records/locators owned by external system. | Observed identity is scoped to endpoint; no invented physical inventory, no private persistence. |
+| AG-03 Reconciliation Run (transient root) | pending E-13/14 → running E-15 → validating E-16 → valid E-17 or blocked E-18/E-35 → complete E-34 or incomplete E-36. Owns observation, destination work and result. | Single admitted mutation; no durable plan; current source must be valid before dispatch; outcomes based on observations. |
+| AG-04 Destination Work (child) | E-19/20 assessment → E-21/22 identity → E-23/24 projection → E-25 planning → E-26 invalidation or E-27–31 application → E-32/33 verification. | Scope, verified identity, freshness; finite list; no reverse mutation or local data escape. |
+
+```
+RuntimeConfig (AG-01)
+ └─ EndpointDefinition [1..N] → externally owned EndpointInventory (AG-02)
+ReconciliationRun (AG-03)
+ ├─ source InventorySnapshot
+ └─ DestinationWork (AG-04) [0..N]
+      ├─ target InventorySnapshot / identity assessments
+      ├─ eligible projection + omissions + holds
+      ├─ finite MutationPlan
+      └─ MutationOutcome list + ReconciliationResult
+```
+
+| Value object | Proposed fields/semantics |
+| --- | --- |
+| EndpointDefinition | id: string; strategy: registered name; scope: validated strategy-specific config; settings: typed, redacted when queried; capabilities runtime-derived. Config has source_id separate from endpoints. |
+| ProductIdentity | evidence: namespace/scoped manufacturer SKU when available; canonical manufacturer/material family/variant/color code if documented; explicit alias evidence. Canonical compare key only when evidence establishes equivalence. No fuzzy matching. |
+| NativeRecordIdentity | endpoint_id, opaque native locator, revision if supported; locator never used cross-provider without documented common namespace. |
+| PhysicalInventoryUnit | native ID, product identity, availability enum available/unavailable/unknown, optional knowledge weight/mass; never invent unit or remaining mass. Unknown mass not proof of depletion. |
+| ProductMembership | identity, availability/membership evidence, no unit count unless known; projection aggregates proven units. |
+| KnowledgeValue[T] | kind known/unknown/cleared; known has typed value and observed origin (source/local/reference); structural invalidity retained as validation error, not unknown; unsupported belongs to capabilities. |
+| ReferenceFact | exact product evidence, property, typed value, attributable source URI or supplied catalog identification, eligibility/validation. No reference membership authority. |
+| InventorySnapshot | endpoint, scope token, records, complete flag established by strategy evidence (page metadata/record accounting), observed_at, revision/fingerprint, diagnostic list; immutable. Invalid observations cannot be used as authority. |
+| IdentityAssessment | proven same, proven independent, uncertain candidates; hold scope bounded or whole target; reasons. |
+| Projection | eligible canonical destination records, required fields, omissions and holds, origin only for current run. |
+| MutationPlan | actions create/update/delete/no-op/hold with stable sort key, identity, patch, expected snapshot precondition; immutable list. |
+| MutationOutcome | confirmed/rejected/indeterminate plus known effects, redacted error code and optional native locator; no unconditional retry. |
+| ReconciliationResult | run_id ephemeral UUID, state, source status, per-target reports, counts, reason codes, verification status, timestamps; current/latest only. |
+
+Known/unknown/clear rules: patch omitted property means unchanged, explicit clear requires native support, known zero distinct from missing; no conversion from invalid known to unknown. Existing structurally valid local property wins over reference when source unknown (including factually inaccurate local TD), with no provenance requirement. Reference fills absent/unusable gaps only for structurally valid representation; cannot silently replace an authoritative invalid/clear. If required field unresolved, omit; if scope or identity unproven, hold. Product-level availability never manufactures a physical spool. Domain model §6.5/6.6 are controlling truth tables (R-16–24).
+
+### 5.2 Role-neutral strategy contract and core
+
+Proposed Python ports (async for network I/O; filesystem operations off event loop). No SourceStrategy/DestinationStrategy subclasses. Strategy-specific errors normalize at the adapter boundary.
+
+```python
+class InventoryStrategy(Protocol):
+    async def connect(self, credential: CredentialInput | None) -> AccessState: ...
+    async def capabilities(self) -> Capabilities: ...
+    async def observe(self, scope: Scope) -> InventorySnapshot: ...
+    async def check_freshness(self, snapshot: InventorySnapshot) -> Freshness: ...
+    async def create(self, record: NativeIntent, pre: WritePrecondition) -> MutationOutcome: ...
+    async def update(self, locator: NativeRecordIdentity, patch: FieldPatch,
+                     pre: WritePrecondition) -> MutationOutcome: ...
+    async def delete(self, locator: NativeRecordIdentity,
+                     pre: WritePrecondition) -> MutationOutcome: ...
+    async def close(self) -> None: ...
+```
+
+Here the interface is a design contract, not executed code. Capabilities declare read/write operation support, granularity, supported/required property types and clear behavior, scope, completeness evidence, native write/precondition mode and current access. Every strategy implements the same methods; an unsupported operation returns explicit unsupported without native dispatch. Adapter maps canonical intent to native representation and explains incompatibility via capability/validation, not pair-specific engine logic. Strategies need not implement OAuth if native system uses file access or unsupported access. Registry initially built-in names `bambu_cloud`, `hueforge`, `fixture` test only; extension via registry factory, no dynamic untrusted installed plugin loading in beta. `create_strategy(definition)` creates instances with config and transport but no role flag.
+
+Core functions: `validate_observation(snapshot, capabilities)`, `assess_identity(source, target, aliases)`, `project(source, target, capabilities, references, assessment)`, `plan(projection, target, assessment)`, `apply_plan(plan, source_snapshot, target_snapshot)`, `verify(projection, observed_target)`. Pure operations for assess/project/plan/compare; orchestration owns transport calls. Source and destination snapshots are not mutated in place. Plan sorts canonical identity then native locator within operation buckets; ties/duplicate unprovable identities held, not arbitrarily chosen. Use exact normalized equality rather than float estimates or color similarity; native normalization confirmed by spikes. Reference collisions with conflicting values leave missing/ambiguous unless exact independent precedence supplied; no silent preference. Scope completeness differs from data sufficiency: a valid identifiable source record missing TD is accountable, never treated as source omission. The generic engine may hold an entire target for unbounded candidate uncertainty, or allow proven independent actions. No-op never invokes adapter mutations.
+
+### 5.3 Admission, freshness and outcome safety
+
+- Single application process, one event-loop mutation coordinator, lock for state transitions; source CRUD rejects busy (HTTP 409), reconciliation trigger accepts/coalesces one pending flag. Run IDs process-local, one current plus latest final result. A bounded operation count follows finite plan; no endless retries even with delayed trigger. On shutdown stop intake/scheduler; await or cancel in-flight with indeterminate state if confirmation impossible.
+- Defaults proposed: manual reconciliation always available; startup, periodic and on-confirmed-source-change *disabled* unless enabled in config (conservative initial setup); periodic interval when enabled 300 s minimum 30 s; timeout 10 s connect, 30 s individual read/write, 120 s snapshot bounded by configurable item/page limits (default 10,000 entries/100 pages). At most one retry of safe idempotent reads on transient network failure within deadline; never retry native mutation automatically; rate limits reported, honor bounded Retry-After for safe reads only. No arbitrary page cap interpreted as complete. Scheduler monotonic clock; timeout configuration validated positive finite; redacted errors.
+- Native conditional writes where available; source snapshot freshness check before each target write/atomic batch and at verification by documented revision or complete re-observation with canonical digest. A source/target mismatch or unavailable freshness evidence holds remaining writes and reports reason. Cross-system check-and-write is not atomic; source changes in a race window cannot be universally prevented. Document observed freshness and isolation limitations. No claim of global transactional consistency. A controlled live test operates during operator-controlled quiescence; unsafe source change evidence stops writes.
+- Destination writes require proven conditional/exclusive-write contract, not merely hashing before replacing. In file adapter, before mutation check current complete bytes/expected fingerprint under verified exclusive writer conditions. If HueForge does not cooperate with locking, require offline single-writer deployment (application closed, no other writers, exclusive ownership of configured path during operation), documented and demonstrated; advisory locks alone not proof. Reject live writes in deployment where exclusive precondition cannot be established or maintained (including uncertain mount semantics). Do not represent compare+atomic replace as compare-and-swap. No distributed lock or HA in beta.
+- Native file mutation writes complete revised document to same-filesystem temporary file preserving unrelated data and expected permissions; flush/fsync where available, atomic replace where supported, directory sync where supported, cleanup own temporary artifacts; no durable private ledger or backup. Exact provider-specific behavior/version/mount must be verified; failure after replace is indeterminate until re-read. Avoid following unsafe symlink/path escape; validate managed path, don't touch vendor/unowned catalogs; no external mutating script.
+- Target verification reobserves state with current valid source. Complete means conforming eligible projection, benign omissions recorded; holds/unknown outcomes incomplete. A definitively invalid source blocks all writes; if invalidated after some writes, incomplete and actual effects. Source CRUD also honors native safe preconditions, rejects unsupported or unsafe operations; no retries after possible side effect.
+
+### 5.4 Native strategies and evidence gates
+
+| Investigation | Mandatory evidence / implementation exit |
+| --- | --- |
+| Q-09 Bambu auth/API | Authorized discovery of actual Google SSO/session route and token expiry/refresh behavior; test controlled read pagination (including complete empty, failure), inspect actual native create/update/delete contracts and confirmation. Prior MakerWorld read and reverse-engineered Bambu API clues are leads, not supported contracts. No spoofed auth, credential storage or invented OAuth client registration. Prefer sanctioned provider flow if available; fallback to operator-supplied authorized session credential in memory only, explicitly documented; if neither feasible, report blocked, do not claim beta. |
+| Q-10 HF format/scope | Inspect actual 0.9.4.5 personal library schema, available/unowned/vendor boundaries, identifiers, encoding, fields, ownership semantics and native representability of required TD. Controlled disposable copies first. Verify create/update/delete via native library reopen and byte-preservation of other files; test real version and safe file semantics. Factory-reset baseline is user action, not application feature. |
+| Q-14 freshness/exclusion | Demonstrate safe target preconditions and source observation semantics including concurrent/native writer interference, crash/replace/timeout outcomes, local FS and intended CephFS mount if used. Record exact conditions and limitations, otherwise hold. |
+| Q-16 capabilities | Validate full interface including read/CRUD outcomes and unsupported operations, native identity and granularity; demonstrate Bambu source CRUD and HF target CRUD. Native opposite-direction behavior not claimed live-verified; unsupported operation explicitly reported. |
+
+Provider research may modify adapter mapping and capability facts, not architecture invariants. Capture sanitized request/response schemas, provider version, test setup, observed behavior, failure mode and safety decision under `docs/provider-evidence.md`; never publish tokens or personal inventory. Use operator-authorized controlled account/test records or disposable library; if user participation is needed wait at that implementation gate rather than design false compatibility. No external scraping/enrichment jobs.
+
+### 5.5 REST and UI contract (RM-01–05)
+
+Proposed FastAPI OpenAPI `/api/v1`. All inventory/control/config endpoints require operator API bearer credential distinct from provider tokens. No cookies, persistence or separate UI authority. Browser obtains API credential by user entry and retains only in JavaScript memory, sends Authorization header to same-origin API; never URL/storage/analytics. Server operator token supplied by externally managed env/secret file or generated high-entropy in memory and displayed on operator-controlled terminal once (never logs); choose external injection for Swarm, no secrets committed/config responses. Token comparisons constant-time; TLS required for non-loopback operator exposure via trusted reverse proxy, app binds loopback by default. No CORS by default, no wildcard hosts; validate Host and trusted proxy forwarding; protect against open redirects in any auth callback. If provider-supported OAuth flow is discovered, authorization state/PKCE/nonce where relevant ephemeral, allowlisted callbacks, expiry; no assertion that it exists. One operator trust domain in beta, no multi-tenancy/RBAC expansion. Auth flow must not expose provider credential back to clients.
+
+| Method/path | Use | Contract |
+| --- | --- | --- |
+| GET /healthz | Liveness | Unauthenticated minimal static process viability, no config/credential/readiness details. |
+| GET /api/v1/settings | RM-01 | Redacted effective immutable config, source_id, endpoint scopes/capabilities/readiness, trigger policy. |
+| GET /api/v1/endpoints | RM-01 | IDs, strategy type, role, connection status, capabilities; no secret values. |
+| POST /api/v1/endpoints/{id}/connect | C-02 | Authorized provider-specific connect/reauthorize, body credential only if supported, return status or sanitized actionable instructions; no reflected secret. |
+| GET /api/v1/source/inventory | RM-02 | Fresh full validated scoped snapshot (bounded by config); unavailable/incomplete not successful empty. |
+| POST /api/v1/source/inventory | C-03/RM-05 | typed product/unit intent, required valid fields, native supported granularity; return confirmed creation or outcome error. |
+| PATCH /api/v1/source/inventory/{locator} | C-04/RM-05 | opaque URL-safe locator, expected revision/fingerprint and field patch, omitted unchanged, clear explicit; reject stale. |
+| DELETE /api/v1/source/inventory/{locator} | C-05/RM-05 | expected revision/fingerprint header or explicit body per API contract; no ambiguity, source only. |
+| GET /api/v1/endpoints/{id}/inventory | RM-03 | Fresh scoped observation; latest comparison explicitly timestamped and stale/unknown if freshness not verified; no write side effect. |
+| POST /api/v1/reconciliations | C-06 | 202 admitted/coalesced, ID when known; no client-selected source or target subset bypass policy. |
+| GET /api/v1/reconciliations/current | RM-04 | current/latest or idle; transient only; counts, source validation, target report, timestamps, diagnostics. |
+| GET /api/v1/openapi.json | API reference | authenticated schema; interactive docs disabled by default or gated. |
+
+Inventory response includes endpoint_id, scope identifier, observed_at, complete, status, records with identity/availability/knowledge states, capabilities and diagnostics. Full native lists bounded; UI can filter locally, no additional pagination contract in beta. Current/latest comparison reports are not persisted. Mutation result includes outcome, operation, native locator if confirmed, reason, observed_at, next observation required flag. HTTP 200 confirmed update/deletion and 201 create; 202 trigger accepted, 400/422 invalid input, 401 unauthorized, 403 unsupported authority, 404 unknown locator, 409 busy/stale/conflict, 422 unsupported representation, 503 unavailable/auth-required provider, 502 definitive provider rejection where appropriate, 504 indeterminate timeout. Standard JSON error `{code, message, outcome, endpoint_id?, retryable_read?, diagnostics?}`; never imply mutation retry safe. Request logging strips body/auth/query secrets; no credentials or private inventory in errors. Limits: JSON request body 256 KiB, bounded scope limits, validate content types; no auth tokens in URLs. Status distinct provider auth-required vs API unauthorized. Document OpenAPI and examples.
+
+UI: single same-origin static HTML/CSS/JS, dark-friendly contrast (dark default, CSS system preference optional), source list with add/edit/delete controls conditioned on actual capabilities; endpoint tab read-only scope, records/eligibility/holds, settings tab read-only; connection/authorization status and controls, manual reconcile button, current run status with counts/omissions; display busy, stale, failure, indeterminate and unsupported explicitly. No trust or purge controls. Confirm intentional user source delete, not each automatic target action. Use plain accessible semantic controls/keyboard support, text labels in addition to color, render all values as text not raw HTML; no third-party CDN or telemetry. Poll current status while active (proposed 2s), stop/slow when idle, read fresh inventory on user request. Headless includes all operations via curl/CLI. No frontend build tooling required (draft choice).
+
+### 5.6 Configuration and packaging choices (Q-11/Q-15)
+
+| Component | Proposed choice / rationale |
+| --- | --- |
+| Runtime | Python >=3.12, supported Linux first, portable stdlib/pathlib; Windows/macOS not claimed tested in beta without evidence. |
+| HTTP/server | FastAPI, Pydantic v2, Uvicorn single worker, HTTPX; async transport and typed boundaries, schema generation. Use dependency lock with reproducible install (uv lock + pyproject); pin resolved transitive deps at implementation. |
+| Config | TOML via tomllib + validated Pydantic settings, immutable after launch. Strategy-specific settings validate independently. References JSON typed supplied fact set, no secrets in config. |
+| Tests/build | pytest/pytest-asyncio, httpx test client/MockTransport, Ruff lint/format, mypy, pytest-cov, build wheel/sdist via Python packaging, Makefile shared local/CI commands. Browser E2E via Playwright if needed; manual UX proof required regardless. |
+| License | Propose Apache-2.0 (explicit patent grant for reusable tooling); confirm before adding LICENSE or release. No license selected yet and no third-party data redistribution assumptions. Dependency license review in foundation. |
+| UI | static assets served by API, no React/toolchain or separate deployment. |
+| OCI | Dockerfile non-root, single worker, read-only root where practical, temp via tmpfs, read-only config/reference bind mounts, explicitly scoped HueForge directory read-write only when validated. No named data volume, no runtime secret mounted into writable app store. |
+
+Proposed example (illustrative names/paths, not verified live provider settings):
+
+```toml
+source_id = "my-bambu"
+[server]
+host = "127.0.0.1"
+port = 8080
+[triggers]
+startup = false
+on_source_change = false
+periodic = false
+interval_seconds = 300
+[limits]
+connect_timeout_seconds = 10
+operation_timeout_seconds = 30
+snapshot_timeout_seconds = 120
+max_records = 10000
+max_pages = 100
+[[endpoints]]
+id = "my-bambu"
+strategy = "bambu_cloud"
+[endpoints.settings]
+# Provider settings finalized by Q-09; no tokens here.
+[[endpoints]]
+id = "my-hf"
+strategy = "hueforge"
+[endpoints.settings]
+filaments_dir = "/mnt/hueforge/Filaments"
+# Scope and write-exclusion contract finalized by Q-10/Q-14.
+[references]
+files = ["/config/td-facts.json"]
+```
+
+Config source endpoint is separate key, not array order; exact one by reference, unique IDs. Aliases optional explicit manufacturer/product mappings in config, validate collision, no persistent generated map. Native adapter config schema versioned, unknown keys rejected; credentials referenced through explicit external mechanism or connection request. Same scope must not be configured twice under distinct IDs (detect overlapping paths/account IDs where evidence permits; otherwise refuse overlapping unsafe scope). CLI `spoolarchy serve --config PATH`, `spoolarchy check-config --config PATH` (validate only), `spoolarchy --version`; no privileged CLI mutations bypass REST. Startup environment variable `SPOOLARCHY_API_TOKEN` or externally supplied file path `SPOOLARCHY_API_TOKEN_FILE` exclusive, redact from config; generated token only if interactive terminal available; fail closed otherwise. File provider credentials optional only as externally controlled secret input, no token writes. Document token reauth after restart.
+
+### 5.7 Source layout and operational diagnostics
+
+```
+pyproject.toml  uv.lock  Makefile  Dockerfile  .dockerignore
+src/spoolarchy/
+  cli.py  config.py  models.py  ports.py  registry.py
+  core/identity.py  projection.py  plan.py  coordinator.py  service.py
+  strategies/bambu_cloud.py  hueforge.py
+  api/app.py  schemas.py  auth.py  routes.py
+  web/index.html  app.js  style.css
+tests/unit/  tests/integration/  tests/e2e/  tests/fixtures/
+scripts/ci.sh  scripts/verify-install.sh  scripts/verify-container.sh
+docs/architecture.md  operator-guide.md  prerequisites.md
+docs/provider-evidence.md  verification/manual-procedures.md
+docs/verification/deployment.md  verification/beta-results.md
+examples/spoolarchy.toml  td-facts.json  swarm-stack.yml
+reports/ (CI artifacts only; ignored)
+```
+
+Use structured severity/code/endpoint_id/run_id/operation and counts; redact provider responses and credentials, no inventory data in logs by default; no app-owned logging file. Status endpoint is only current/latest run, not an audit archive; operator may capture stdout externally. Supply validated reason codes (source_incomplete, identity_ambiguous, missing_required_property, unsupported_operation, unsafe_write, stale_snapshot, authorization_required, rejected, indeterminate, verification_mismatch). No provider exception may fall through to an empty snapshot. Test fixtures synthetic/authorized redacted.
+
+### 5.N Open Questions
+
+| ID | Disposition / owner |
+| --- | --- |
+| Q-09 | Investigation in Phase 1 W2; actual authorized cloud access, pagination and CRUD, session expiry. Requires operator participation only for controlled live access; no credentials in repo. Mandatory live capability gate. |
+| Q-10 | Phase 1 W2; real HF personal library format, scope/identity, version, read/write/reopen. Disposable copies, protect all unrelated files. |
+| Q-14 | Phase 1 W2 and capability contract review; native conditional write / exclusion on local FS and intended deployment mount. No actual live writes until demonstrated. |
+| Q-16 | Phase 1 W2 then strategy acceptance in Phase 2; supported operations, native granularity. Actual reverse E2E not beta. |
+| Q-11 | Proposed technology/Apache-2.0 choices above; review before foundation, no actual license committed. If licensing concern, decide before implementation/release. |
+| Q-15 | Proposed defaults/API contract above; revise during review if needed; provider-specific bounds validate in spikes. |
+| Q-13 | Closed D-31. No local trust policy or migration product work. |
+
+If any investigation falsifies a required native capability, record evidence, hold unsafe operations and bring decision to Designer. Do not silently change requirement or claim beta complete. Investigation story itself closes on documented evidence (including failure), while dependent live capability gates remain blocking.
+
+### 5.A Deliverables Manifest
+
+Tier 1 rows proposed required; no opt-outs. All Tier 2 triggers fire: manual tests, >2 components, deployment verification for self-hosted/container, host prerequisites. Additional first-class product artifacts listed as scope-required, not elective Tier 3.
+
+| ID | Deliverable | Category | Tier | File Path | Produced In | Status | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| DM-01 | README | Docs | 1 | README.md | P1/W1 | required | overview, quickstart, contribution; expanded P3/W7 |
+| DM-02 | Unified build | Code | 1 | Makefile, scripts/ci.sh | P1/W1 | required | shared commands |
+| DM-03 | CI pipeline | Code | 1 | .github/workflows/ci.yml | P1/W1 | required | PR lint/test/build, artifact upload; extend P3/W7 |
+| DM-04 | Automated test suite | Test | 1 | tests/ | P1/W1 | required | scaffold then extend all work |
+| DM-05 | JUnit test results | Test | 1 | reports/junit.xml | P1/W1 | required | CI upload, not commit |
+| DM-06 | Coverage report | Test | 1 | reports/coverage.xml | P1/W1 | required | CI upload; critical branches explicitly covered |
+| DM-07 | CHANGELOG | Docs | 1 | CHANGELOG.md | P1/W1 | required | initialize, update P4/W8 |
+| DM-08 | VRTM | Trace | 1 | docs/spoolarchy-devspec.md Appendix V | P4/W8 | required | skeleton here, evidence during stories |
+| DM-09 | Operator/API/CLI guide | Docs | 1 | docs/operator-guide.md | P3/W7 | required | setup, auth, scopes, failure, API examples |
+| DM-10 | Manual test procedures | Test | 2 | docs/verification/manual-procedures.md | P3/W7 | required | MV-01–07; co-produce earlier procedures per artifact |
+| DM-11 | Architecture | Docs | 2 | docs/architecture.md | P1/W1 | required | boundaries, state, safety; maintain with code |
+| DM-12 | Deployment verification | Test | 2 | docs/verification/deployment.md | P3/W7 | required | local and OCI verification |
+| DM-13 | Environment prerequisites | Docs | 2 | docs/prerequisites.md | P1/W1 | required | Python, FS, security, controlled provider access |
+| DM-14 | Python package and build products | Code | scope | pyproject.toml, uv.lock, src/spoolarchy/, dist/*.whl, dist/*.tar.gz | P1/W1 | required | install/verify scaffold; final build P3/W7 |
+| DM-15 | Provider investigations | Docs/Test | scope | docs/provider-evidence.md, tests/fixtures/ | P1/W2 | required | sanitized evidence and explicit capability gates |
+| DM-16 | OCI artifact | Code | scope | Dockerfile, .dockerignore, image spoolarchy:beta-test, scripts/verify-container.sh | P3/W7 | required | build, run, verify locally/CI before release |
+| DM-17 | API/schema/UI | Code | scope | src/spoolarchy/api/, src/spoolarchy/web/ | P3/W6 | required | OpenAPI served at authenticated endpoint |
+| DM-18 | Example config/reference and Swarm | Docs/Code | scope | examples/spoolarchy.toml, examples/td-facts.json, examples/swarm-stack.yml | P3/W7 | required | synthetic facts, no secrets or deployment side effects |
+| DM-19 | Beta verification evidence | Test | scope | docs/verification/beta-results.md | P4/W8 | required | sanitized evidence for MV and live direction |
+| DM-20 | License | Docs | scope | LICENSE | P1/W1 | required | license selection to ratify; no license currently chosen |
+| DM-21 | Build installation verification | Test | scope | scripts/verify-install.sh | P1/W1 | required | wheel installs in isolated environment and smoke passes |
+
+Wave numbers globally unique across phases; rows specifying initial delivery must be updated by later assigned work, not deferred completely. Test outputs are ephemeral CI artifacts, not runtime data.
+
+### 5.B Installation & Deployment
+
+**Local development:** Install Python >=3.12, uv and make, clone repo; `make setup` resolves locked dev dependencies (`uv sync --locked`); `make lint`, `make test`, `make build`, `make verify-install` install built wheel in a disposable venv and execute `spoolarchy --version`, `spoolarchy check-config --config examples/spoolarchy.toml` with appropriate disposable fixture paths. Build via `uv build`; verify clean install with locked runtime deps in test environment. Operator installs wheel into isolated venv/pipx using documented version, supplies config and externally controlled token, runs `spoolarchy serve --config ...`. Probe /healthz and authorized /settings, deliberately no startup reconciliation by default.
+
+**OCI / Swarm:** Build with `make image` tagged spoolarchy:beta-test; `make verify-container` launches disposable fixture configuration, non-root read-only rootfs with tmpfs, checks health/settings and controlled fixture writes only if authorized; remove container. Stack example uses one replica, stop-first updates, explicit mounts (config/reference RO, scoped HF directory RW), externally managed secret + TLS ingress on trusted reverse proxy, placement/mount prerequisites, no persistent app volume. Verify running UID/path permissions and that HF is closed/exclusive before any native write. Intended CephFS mount must satisfy verified Q-14 conditions; if not, use supported deployment, hold writes in unsafe environment. Swarm actual live deployment not required to close packaging story; validation of stack syntax and representative runtime is pre-close; actual operator deployment environment is covered by controlled manual acceptance only if used for beta. No remote registry publishing or real homelab deployment without operator request.
+
+| Stage | Trigger | Steps | Artifacts | Gate |
+| --- | --- | --- | --- | --- |
+| Validate | Every PR/push | make lint (Ruff format/check, mypy), make check-config with synthetic config | logs | pass before PR approval |
+| Test | Every PR/push | make test (pytest unit+integration+fixture E2E where available, JUnit/coverage) | DM-04–06 | pass; no provider creds in CI |
+| Build | Every PR/push | make build, make verify-install | wheel/sdist, verification logs | pass pre-close |
+| Container | packaging and later PRs | make image/verify-container, stack syntax check | image local, logs | pass without push or infra deploy |
+| Release readiness | beta verification PR | rerun complete tests, manual provider evidence, VRTM, changelog | candidate build artifacts, DM-19 | all beta gates pass pre-close; publishing/tagging separate authorized step, not a story AC requiring future release |
+
+No CI needs personal account credentials. Live tests use explicit isolated operator-controlled environment and pre-close evidence. Documentation states install/verify commands and failure recovery.
 
 ## Draft checkpoint
 
-Sections 1–3 drafted; sections 4–9 are in progress. Not approved or finalized.
+Sections 1–5 drafted; sections 6–9 in progress. No approval.
