@@ -382,7 +382,8 @@ src/spoolarchy/
 tests/unit/  tests/integration/  tests/e2e/  tests/fixtures/
 scripts/ci.sh  scripts/verify-install.sh  scripts/verify-container.sh
 docs/architecture.md  operator-guide.md  prerequisites.md
-docs/provider-evidence.md  verification/manual-procedures.md
+docs/provider-evidence.md  provider/bambu.md  provider/hueforge.md
+ docs/verification/manual-procedures.md
 docs/verification/deployment.md  verification/beta-results.md
 examples/spoolarchy.toml  td-facts.json  swarm-stack.yml
 reports/ (CI artifacts only; ignored)
@@ -410,25 +411,25 @@ Tier 1 rows proposed required; no opt-outs. All Tier 2 triggers fire: manual tes
 
 | ID | Deliverable | Category | Tier | File Path | Produced In | Status | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| DM-01 | README | Docs | 1 | README.md | P1/W1 | required | overview, quickstart, contribution; expanded P3/W7 |
+| DM-01 | README | Docs | 1 | README.md | P1/W1 | required | overview, quickstart, contribution; expanded P3/W8 |
 | DM-02 | Unified build | Code | 1 | Makefile, scripts/ci.sh | P1/W1 | required | shared commands |
-| DM-03 | CI pipeline | Code | 1 | .github/workflows/ci.yml | P1/W1 | required | PR lint/test/build, artifact upload; extend P3/W7 |
+| DM-03 | CI pipeline | Code | 1 | .github/workflows/ci.yml | P1/W1 | required | PR lint/test/build, artifact upload; extend P3/W8 |
 | DM-04 | Automated test suite | Test | 1 | tests/ | P1/W1 | required | scaffold then extend all work |
 | DM-05 | JUnit test results | Test | 1 | reports/junit.xml | P1/W1 | required | CI upload, not commit |
 | DM-06 | Coverage report | Test | 1 | reports/coverage.xml | P1/W1 | required | CI upload; critical branches explicitly covered |
-| DM-07 | CHANGELOG | Docs | 1 | CHANGELOG.md | P1/W1 | required | initialize, update P4/W8 |
-| DM-08 | VRTM | Trace | 1 | docs/spoolarchy-devspec.md Appendix V | P4/W8 | required | skeleton here, evidence during stories |
-| DM-09 | Operator/API/CLI guide | Docs | 1 | docs/operator-guide.md | P3/W7 | required | setup, auth, scopes, failure, API examples |
-| DM-10 | Manual test procedures | Test | 2 | docs/verification/manual-procedures.md | P3/W7 | required | MV-01–07; co-produce earlier procedures per artifact |
+| DM-07 | CHANGELOG | Docs | 1 | CHANGELOG.md | P1/W1 | required | initialize, update P4/W9 |
+| DM-08 | VRTM | Trace | 1 | docs/spoolarchy-devspec.md Appendix V | P4/W9 | required | skeleton here, evidence during stories |
+| DM-09 | Operator/API/CLI guide | Docs | 1 | docs/operator-guide.md | P3/W8 | required | setup, auth, scopes, failure, API examples |
+| DM-10 | Manual test procedures | Test | 2 | docs/verification/manual-procedures.md | P3/W8 | required | MV-01–07; co-produce earlier procedures per artifact |
 | DM-11 | Architecture | Docs | 2 | docs/architecture.md | P1/W1 | required | boundaries, state, safety; maintain with code |
-| DM-12 | Deployment verification | Test | 2 | docs/verification/deployment.md | P3/W7 | required | local and OCI verification |
+| DM-12 | Deployment verification | Test | 2 | docs/verification/deployment.md | P3/W8 | required | local and OCI verification |
 | DM-13 | Environment prerequisites | Docs | 2 | docs/prerequisites.md | P1/W1 | required | Python, FS, security, controlled provider access |
-| DM-14 | Python package and build products | Code | scope | pyproject.toml, uv.lock, src/spoolarchy/, dist/*.whl, dist/*.tar.gz | P1/W1 | required | install/verify scaffold; final build P3/W7 |
-| DM-15 | Provider investigations | Docs/Test | scope | docs/provider-evidence.md, tests/fixtures/ | P1/W2 | required | sanitized evidence and explicit capability gates |
-| DM-16 | OCI artifact | Code | scope | Dockerfile, .dockerignore, image spoolarchy:beta-test, scripts/verify-container.sh | P3/W7 | required | build, run, verify locally/CI before release |
-| DM-17 | API/schema/UI | Code | scope | src/spoolarchy/api/, src/spoolarchy/web/ | P3/W6 | required | OpenAPI served at authenticated endpoint |
-| DM-18 | Example config/reference and Swarm | Docs/Code | scope | examples/spoolarchy.toml, examples/td-facts.json, examples/swarm-stack.yml | P3/W7 | required | synthetic facts, no secrets or deployment side effects |
-| DM-19 | Beta verification evidence | Test | scope | docs/verification/beta-results.md | P4/W8 | required | sanitized evidence for MV and live direction |
+| DM-14 | Python package and build products | Code | scope | pyproject.toml, uv.lock, src/spoolarchy/, dist/*.whl, dist/*.tar.gz | P1/W1 | required | install/verify scaffold; final build P3/W8 |
+| DM-15 | Provider investigations | Docs/Test | scope | docs/provider-evidence.md, docs/provider/bambu.md, docs/provider/hueforge.md, tests/fixtures/ | P1/W2 | required | sanitized evidence and explicit capability gates |
+| DM-16 | OCI artifact | Code | scope | Dockerfile, .dockerignore, image spoolarchy:beta-test, scripts/verify-container.sh | P3/W8 | required | build, run, verify locally/CI before release |
+| DM-17 | API/schema/UI | Code | scope | src/spoolarchy/api/, src/spoolarchy/web/ | P3/W7 | required | OpenAPI served at authenticated endpoint |
+| DM-18 | Example config/reference and Swarm | Docs/Code | scope | examples/spoolarchy.toml, examples/td-facts.json, examples/swarm-stack.yml | P3/W8 | required | synthetic facts, no secrets or deployment side effects |
+| DM-19 | Beta verification evidence | Test | scope | docs/verification/beta-results.md | P4/W9 | required | sanitized evidence for MV and live direction |
 | DM-20 | License | Docs | scope | LICENSE | P1/W1 | required | license selection to ratify; no license currently chosen |
 | DM-21 | Build installation verification | Test | scope | scripts/verify-install.sh | P1/W1 | required | wheel installs in isolated environment and smoke passes |
 
@@ -449,7 +450,84 @@ Wave numbers globally unique across phases; rows specifying initial delivery mus
 | Release readiness | beta verification PR | rerun complete tests, manual provider evidence, VRTM, changelog | candidate build artifacts, DM-19 | all beta gates pass pre-close; publishing/tagging separate authorized step, not a story AC requiring future release |
 
 No CI needs personal account credentials. Live tests use explicit isolated operator-controlled environment and pre-close evidence. Documentation states install/verify commands and failure recovery.
+## 6. Test Plan
+
+### 6.1 Test strategy
+
+Use three tiers: story unit tests, automated integration/E2E (synthetic and sanitized fixtures) and manual evidence for real authorized providers, packaging and UX. No network credentials in CI; mock native transport, disposable directories, controlled clock and fault injection. Test actual adapters where native data format is established, not fake-only claims of provider verification. Q-09/10/14/16 investigations run separately before live writes; record exact observed evidence including negative results. Manual real provider verification must finish before beta verification story closes. Test results include JUnit XML, coverage XML and explicit critical branch coverage, not arbitrary percentage alone. Any failures generate bug work before beta approval, not waived by test report. Each IT/E2E is runnable by pytest markers or named tests; MV procedures are documented with sanitized evidence and pass/fail. No post-close signoff, merge, publication or future live observation required by AC.
+
+### 6.2 Integration Tests (Automated)
+
+| ID | Boundary | Setup/action/expected result | Req IDs |
+| --- | --- | --- | --- |
+| IT-01 | Config → registry | Load valid one-source config and zero/many targets; reject no/multiple source, invalid scope/settings, duplicate and overlapping proven endpoint definitions; check immutable redaction and no writes on invalid activation. | [R-01, R-03, R-06, R-31, R-39] |
+| IT-02 | REST auth → endpoint access | Inject unauthorized/malformed API calls, provider missing/expired credentials, unsupported auth, provider error; verify no dispatch for unauthorized and explicit readiness/redacted outcomes without treating as empty. | [R-02, R-06, R-07, R-08, R-31, R-34, R-39] |
+| IT-03 | Coordinator → scheduler | Controlled clock and blocked mutation: startup/source-change/periodic/manual triggers; one pending flag, busy CRUD returns 409, release consumes fresh request; shutdown stops intake; no unbounded retries. | [R-04, R-09, R-10, R-11, R-34] |
+| IT-04 | Bambu transport → observation | Synthetic pages including valid empty, multiple pages, failed/duplicate/inconsistent/over-limit pages and malformed unaccountable vs identifiable missing property; assert complete only with proven termination, expiry explicit. | [R-02, R-12, R-13, R-32, R-37, R-39] |
+| IT-05 | HueForge file strategy → filesystem | Temp library, unrelated vendor/unowned files, create/update/delete, reopen bytes; expected identity preserved; malformed/unsupported native scope blocks, concurrent mismatch/exclusion absent holds; simulate replace failure before/after commit, verify original or confirmed/unknown outcome. | [R-03, R-05, R-15, R-24, R-25, R-27, R-37, R-39] |
+| IT-06 | Identity + granularity → projection | S-01/02/04: same product many units, known exhausted, unknown weight, exact aliases/scoped IDs, similar hue, unbounded ambiguity; one membership, no fabricated quantity; bounded holds only allow independent changes. | [R-16, R-17, R-18, R-24] |
+| IT-07 | Property knowledge → eligibility | S-05/06/13: source known/clear/invalid/unknown/unsupported, local valid inaccurate TD conflicting reference, malformed local, missing required TD, reference conflict; preserve valid local, fill admissible gap only, omit ineligible, no dissemination or trust subsystem. | [R-19, R-20, R-21, R-22, R-23, R-33] |
+| IT-08 | Planner → native intents | Equivalent inputs, shuffled record order, surplus, valid empty, independent create/update/delete then no-op; stable plan, patch only allowed fields, no mutation of held scope, no-op calls zero. | [R-12, R-15, R-17, R-22, R-24, R-29] |
+| IT-09 | Freshness → apply | Injected source change before later target and target edit before mutation; missing reliable exclusion; no further affected writes, report known/unknown partial effects, verify documented revision or complete reobservation. | [R-25, R-26, R-27, R-28, R-30, R-39] |
+| IT-10 | Mutation outcome → run result | Inject rejection, timeout-after-commit, failed verification, independent target unavailable; no blind replay/rollback, reobserve next run, independent targets continue only with valid source, correct status. | [R-05, R-11, R-15, R-27, R-28, R-30, R-34] |
+| IT-11 | API source CRUD → role-neutral fake | Authorized create/patch/clear/delete with expected version and capability; invalid/stale/unsupported/unauthorized busy errors no dispatch; success and indeterminate differ; only confirmed source triggers configured reconcile. | [R-03, R-04, R-05, R-06, R-09, R-10, R-19, R-32, R-34, R-37] |
+| IT-12 | Engine + strategy registry | Swap two generic fixture endpoint roles using config only; same interface and core call paths, source never written by run, unsupported granularity reports omission; zero dest case valid. | [R-03, R-14, R-18, R-24, R-38] |
+| IT-13 | API → read models | Query RM-01–05 via authenticated API; source and target fresh vs unavailable, stale comparison unknown, current/latest counts and reason codes, no raw secrets; settings/direct-target write methods absent. | [R-06, R-07, R-31, R-32, R-33, R-34, R-35] |
+| IT-14 | Packaging → isolated runtime | Build/install wheel and smoke in disposable venv; OCI build and fixture run as nonroot, read-only root, mounted config/target path, no owned data dir, same REST auth/setup semantics. | [R-07, R-36] |
+| IT-15 | Native adapter contract | Contract tests for both real adapter classes with sanitized/mock transport, capabilities and documented unsupported operations; explicit outcome mapping, native IDs, no direction-specific strategy type. | [R-03, R-04, R-05, R-08, R-15, R-25, R-37, R-39] |
+| IT-16 | Runtime restart | Converge fake/fixture native state, destroy process state, recreate runtime from same native observations. New auth as required, no persisted run or mapping; equivalent plan zero writes (S-10). | [R-07, R-29, R-34] |
+
+### 6.3 End-to-End Tests (Automated)
+
+| ID | Flow | Description | Req IDs |
+| --- | --- | --- | --- |
+| E2E-01 | Authorized headless source CRUD to reconcile | Run service against fixture endpoints; use REST to add/update/delete source record, manually or configured trigger reconcile. Destination membership mirrors eligibility, status verified, read-only settings; invalid source and user auth rejected. | [R-01, R-03, R-04, R-06, R-09, R-12, R-14, R-24, R-28, R-31, R-32, R-33, R-34, R-35, R-38] |
+| E2E-02 | Configuration-only reverse | Two compatible fixture endpoints, run A→B, stop, change only source_id/config role (no code), edit B, run B→A; same CRUD contract and engine, preserves local data and never invents stock. | [R-03, R-14, R-18, R-20, R-29, R-38] |
+| E2E-03 | Mock cloud → real disposable HF files | Use sanitized cloud fixture transport + verified HF test-format library temp path; missing TD/ambiguous/valid local TD, known reference gap, create/update/delete/idempotence; inspect resulting native file and unrelated files byte-identical. | [R-12, R-13, R-15, R-16, R-17, R-18, R-19, R-20, R-21, R-22, R-23, R-24, R-25, R-28, R-29, R-37, R-39] |
+| E2E-04 | Thin client | Serve UI, sign in with API bearer, view source/endpoint/settings, CRUD source, manual reconcile, observe run state and omission/hold, simulate provider authorization-required and indeterminate, no direct dest/settings edits; compare REST traces. | [R-02, R-04, R-06, R-08, R-31, R-32, R-33, R-34, R-35] |
+| E2E-05 | Stop/recover under failure | Start with valid fixtures; inject incomplete source (no target write), timeout after target write, independent target and later read recovery; restart with no local state; valid empty removes safe managed surplus; stale-source stops subsequent writes. | [R-05, R-07, R-10, R-11, R-12, R-13, R-15, R-25, R-26, R-27, R-28, R-29, R-30, R-34, R-39] |
+| E2E-06 | Distribution parity | Same fixture config and API flow for isolated installed wheel and OCI; assert matching results including token handling, no private state after restart. Validate examples against schema/stack parser before closure. | [R-06, R-07, R-35, R-36] |
+
+### 6.4 Manual Verification Procedures
+
+Execute in controlled environment before closing final verification story. Evidence: date, version/commit, fixture/account scope (redacted), procedure, expected/observed outcome, pass/fail, failure issue if any, sanitized screenshots/log/hashes. Never record actual credentials, private records or unapproved provider payloads. The procedures also co-produce verification instructions alongside relevant deployable artifacts.
+
+| ID | Procedure | Steps | Pass criteria | Req IDs |
+| --- | --- | --- | --- | --- |
+| MV-01 | Settings/readiness & access (RM-01) | 1. Start approved disposable config with no provider session. 2. Open authenticated settings and endpoints; initiate supported access. 3. Query same API. 4. Revoke/expire test session. | Correct source/capabilities/config redacted; missing/expired provider explicitly authorization-required, no secret in page/API/logs; unsupported not empty. Record sanitized screenshots/response codes. | [R-01, R-02, R-06, R-08, R-31, R-34, R-39] |
+| MV-02 | Source inventory and source mutation outcome (RM-02/RM-05) | 1. With operator authorization use Bambu controlled test account or explicit disposable records; read paginated inventory. 2. Create approved test entry, read back, update approved property, read back, delete same entry and read back; no unrelated record touched. 3. Exercise stale/unsupported or expiry on isolated case. | Observed live source CRUD outcomes and complete retrieval, exact test identity, state/response evidence; no credentials or private inventory in report. If live access cannot be established, fail beta gate; no unauthorized mutation. | [R-02, R-03, R-04, R-05, R-08, R-12, R-19, R-32, R-34, R-37, R-39] |
+| MV-03 | Destination inventory/conformity (RM-03; HF native) | 1. Use controlled HF 0.9.4.5 library copy, snapshot unrelated files; close HF/exclude writers. 2. Trigger create/update/delete/no-op from controlled source fixture; open HF to inspect available entries only after release of writer; close before next run. 3. Confirm missing TD omitted, valid local wrong TD preserved, no unsupported data; verify unrelated files hashes. | Native reopen shows expected personal-library membership, TD, absence of unrelated changes. File safety conditions demonstrated in chosen deployment; no scope/identity uncertainty mislabeled conforming. | [R-15, R-16, R-17, R-19, R-20, R-21, R-22, R-23, R-24, R-25, R-28, R-29, R-33, R-37, R-39] |
+| MV-04 | Run/read models and thin client (RM-04/05) | 1. Perform E2E-04 fixture UI flow on installed runtime. 2. Inspect keyboard access, dark theme, error/status/hold/omission labels and REST trace. 3. Interrupt controlled fixture run and restart; check previous status gone, native state retained. | Source controls and read-only destination/settings correct, accessible labels/keyboard, error states distinguish blocked/incomplete/indeterminate, no credential persistence, reports match API, retry is fresh. | [R-05, R-06, R-07, R-09, R-10, R-11, R-28, R-29, R-30, R-31, R-32, R-33, R-34, R-35] |
+| MV-05 | Real beta Bambu Cloud → HueForge | 1. Use explicit operator-authorized controlled source inventory and disposable scoped HF library with documented native access/exclusion. 2. Generate or supply attributable synthetic/valid fact set for selected products. 3. Run source to target and inspect plan/outcome/reopen. 4. Create/update/delete approved source test records via API, rerun each, inspect HF delta; rerun unchanged then restart/rerun. 5. Revoke credentials/induce controlled non-live fault via test harness (do not alter real account beyond authorization). | Real source observations and real HF CRUD verified, membership and local/required property precedence correct, zero no-op writes, no unrelated mutation; record versions, evidence, counts, redacted results and limitations. No beta claim unless pass. | [R-03, R-04, R-07, R-12, R-14, R-15, R-16, R-18, R-19, R-20, R-21, R-22, R-24, R-25, R-28, R-29, R-33, R-34, R-37, R-39] |
+| MV-06 | Safe deployment and distribution | 1. Build wheel/image via make, test isolated wheel and OCI. 2. Validate Swarm stack config and mount/exclusion checklist, verify UID, read-only root, no private volume, externally managed token, health and API. 3. If actual beta mounted CephFS, exercise safe-write conditions in disposable mount path, not valuable library. | Artifact installed and run from candidate builds, API same, path scopes and secrets protected; no dependency on future deploy. For unsafe mount, hold native writes; record evidence and only claim verified deployment target. | [R-06, R-07, R-25, R-36, R-39] |
+| MV-07 | Role-neutral architecture inspection | 1. Inspect registry/core imports and public interface. 2. Run E2E-02 and inspect config-only switch; native provider limitations explicitly surfaced. 3. Inspect config, storage and UI for prohibited local trust or role-specific paths. | No source/destination strategy type or vendor-pair reconciliation branch, no hidden ledger or cleanse feature; role-switch trace passes; reverse live not claimed. | [R-03, R-07, R-14, R-18, R-23, R-38, R-39] |
+
+## 7. Definition of Done
+
+### 7.1 Global Definition of Done
+
+- [ ] All Phase DoD and Story AC satisfied with evidence before closure; all §6 IT/E2E/MV passed and bug blockers resolved; Appendix V verification status/evidence recorded. [R-01, R-39]
+- [ ] All required Deliverables Manifest §5.A rows produced and verified, including JUnit/coverage reports, docs, candidate wheel and OCI image; local/CI shared commands execute successfully. [R-36]
+- [ ] Real Bambu source CRUD and complete observation, real HF personal scoped CRUD/reopen, safe write prerequisites and real source→target candidate E2E demonstrated in explicitly authorized controlled environment; missing proof is a blocker, not a waived capability. [R-02, R-03, R-04, R-12, R-15, R-25, R-37, R-39]
+- [ ] Role reversal works by configuration of compatible fixture adapters with no pair-specific core or invented physical units; native reverse E2E not claimed. [R-03, R-14, R-18, R-38]
+- [ ] Fail-closed incomplete source, identity uncertainty, destination independence, no-op/restart, stale/write-indeterminate and validity/precedence scenarios pass. [R-05, R-07, R-13, R-16, R-17, R-19, R-20, R-21, R-22, R-23, R-24, R-25, R-26, R-27, R-28, R-29, R-30]
+- [ ] Authenticated REST and thin client provide source CRUD, inspection, immutable settings and outcomes; unauthorized actions and secret exposure tested. [R-04, R-06, R-08, R-31, R-32, R-33, R-34, R-35]
+- [ ] Candidate release docs explicitly state provider versions, limits, unsafe-write hold, no unsupported reverse claim and verified setup; changelog and license approved; no publishing/merge required as an AC after closure. [R-36, R-37, R-39]
+
+### 7.2 Dev Spec Finalization Checklist
+
+Run the workflow finalizer where available; otherwise equivalent documented inspection (not claim MCP execution). Check at draft review, then again before backlog upshift.
+
+- [ ] Every Tier 1 row in §5.A has a file path or N/A with rationale.
+- [ ] Every firing Tier 2 trigger has a corresponding manifest row.
+- [ ] Every active manifest row has a valid Produced In wave assignment.
+- [ ] Every MV-XX in §6.4 has a procedure document in the manifest.
+- [ ] No deliverable referenced only by a verb without a corresponding noun/file path.
+- [ ] DM-09 has at least one audience-facing doc path.
+- [ ] §7 references the single Deliverables Manifest, not competing manifests.
+
+Approval, implementation, candidate release and publishing remain distinct. Finalization checks document completeness only, not working software. No post-close criterion.
 
 ## Draft checkpoint
 
-Sections 1–5 drafted; sections 6–9 in progress. No approval.
+Sections 1–7 drafted; §8–9 in progress. No approval.
