@@ -3,7 +3,7 @@
 **Method:** Event Storming (Domain-Driven Design)  
 **Date:** 2027-01-01  
 **Participants:** BJ (Designer, established design and delegated discovery), ChatGPT (facilitator)  
-**Status:** Domain decisions ratified by Designer (2027-01-01); Q-13 resolved by D-31. Original model merged via PR #4; /ddd accept-equivalent handoff verified. D-32 terminology and AX-XIII amendment ratified during Dev Spec review; no new beta behavior.
+**Status:** Domain decisions ratified by Designer (2027-01-01); Q-13 resolved by D-31. Original model merged via PR #4; /ddd accept-equivalent handoff verified. D-32 and D-33 clarify terminology, initiation and authority during Dev Spec review. Beta behavior is unchanged.
 
 **Sources:** [Ratified manifesto](../MANIFESTO.md), [Discovery sketchbook](SKETCHBOOK.md), upstream [Domain Model template](https://github.com/Wave-Engineering/claudecode-workflow/blob/main/docs/Domain-Model-template.md) and [DDD→Dev Spec protocol](https://github.com/Wave-Engineering/claudecode-workflow/blob/main/docs/DDD-to-devspec-protocol.md). AX-I through AX-XIII reference the corresponding Roman-numbered axioms. Decision IDs remain stable across review; the append-only sketchbook records ratification and supersession.
 
@@ -71,9 +71,8 @@ The Designer ratified D-18–D-30 on 2027-01-01, with the local-data trust porti
 | D-29 | Expose transient status and outcomes; retain no implicit history | Q-05, Q-06 | AX-II, V, VII, X, XI |
 | D-30 | Keep the first beta realistic; local-trust/bootstrap portion superseded by D-31 | Q-03, Q-08, Q-10 | AX-II, III, V, VI |
 | D-31 | Preserve structurally valid realm-local values without judging factual correctness; operator owns native data cleanup | Q-03, Q-13 | AX-I, II, IV, V, VI, XII |
-
-
 | D-32 | Distinguish Realm, Sovereign and Vassal; initiation is independent of authority | AX-XIII; D-28 | AX-I, III, IV, V, VI, IX, X, XIII |
+| D-33 | Separate inventory membership from property authority on retained entries | D-18, D-22, D-23, D-31 | AX-IV, V, VI, VII |
 
 ## 2. Domain Context
 
@@ -110,6 +109,7 @@ A physical spool record is not synonymous with a product-level inventory entry. 
 - **Endpoint:** an API endpoint in the conventional technical sense, not a configured Realm.
 - **Initiation:** the mechanism or authorized actor requesting reconciliation; distinct from authority. AX-XIII permits future Vassal-initiated reconciliation without reversing knowledge flow. No additional actor, command, trigger, API route or behavior is required for beta.
 - **Inventory membership:** availability asserted by authoritative records within scope. A product can have several physical units or product-level membership without unit data. A known exhausted/retired unit is unavailable; unknown mass is not evidence of exhaustion.
+- **Property authority:** the Sovereign determines known values and explicit clears. On a retained entry, an unknown property leaves a structurally valid local value in place. A local value can satisfy a representation requirement but cannot establish membership (D-33).
 - **Scoped projection:** eligible vassal representation derived from a valid source snapshot, structurally valid local knowledge and attributable supplied facts; never a new source. Local validity means present, structurally admissible and representable under native constraints, not verified factual accuracy or historical provenance. A plausible but inaccurate local value is preserved for unknown source fields.
 - **Reconciliation:** compare projection to observed managed membership; determine create, patch, remove, no-op and hold; apply and verify using current observations.
 - **Hold:** intentional non-mutation of uncertain/unusable scope or records, clearly reported as not fully reconciled. **Omission:** known inability to project an authoritative product validly; must not be advertised as available. A benign, documented omission can still conform to the eligible projection. A held unresolved entry cannot be claimed conforming.
@@ -295,9 +295,9 @@ Behavior traces to ratified decisions and manifesto. P-01–P-22 are stable iden
 | P-10 | E-19, E-21, E-22 | C-08 establishes identity by deterministic evidence; never equate native IDs across providers or fuzzy matching with identity. Uncertain candidates are held; unbounded uncertainty holds target; proven independent records can proceed. | AX-II, IV, V, VIII; D-19, D-23 | Preserves local knowledge on real correspondence and prevents destructive misidentification. |
 | P-11 | E-21, E-23 | C-08 applies representation capabilities: product-level membership aggregates available units; physical-unit representation retains native multiplicity where known. Known unavailable units excluded; unknown quantity/weight never manufactured. Product membership alone cannot invent physical spools. | AX-III, V; D-18, D-24 | Projection is not lossless identity or stock reconstruction. |
 | P-12 | E-23 | C-08 honors known authoritative values and explicit clears. Unknown/unsupported values do not clear vassal; a known invalid authoritative value holds or excludes affected projection, never silently substituted. | AX-I, V, VI; D-21, D-22 | Truth and knowledge absence are distinct. |
-| P-13 | E-23, E-21 | C-08 preserves present, structurally valid target-local values for unknown source fields on confidently matched records, regardless of provenance or disagreement with supplied references. Do not audit factual accuracy, create trust flags, or cleanse such values; no vassal-local value becomes another target's input or a source mutation. | AX-I, VI, XII; D-12, D-22, D-31 | Preserves specialized data without federation of authority or cleansing responsibility. |
+| P-13 | E-23, E-21 | C-08 preserves present, structurally valid target-local values for unknown source fields on confidently matched records supported by sovereign membership, regardless of provenance or disagreement with supplied references. Do not audit factual accuracy, create trust flags, or cleanse such values; no vassal-local value becomes another target's input or a source mutation. | AX-I, VI, XII; D-12, D-22, D-31, D-33 | Preserves specialized data without federation of authority or cleansing responsibility. |
 | P-14 | E-23, E-24 | C-08 uses supplied attributable reference facts only for remaining unknowns; local values need no trust assessment. If a required property remains missing or structurally unusable, or representation is unsupported, produce E-24; no synthetic defaults or fabricated spools/TD. Existing known-ineligible in-scope entries are removed from active availability only when identity and exclusion are proven; uncertain identity is held per P-10. | AX-IV, V, VI; D-02, D-22, D-30, D-31 | Only structurally usable records appear as available; no assertion of factual accuracy of local knowledge. |
-| P-15 | E-23, E-24, E-22 | C-08 produces E-25 from canonical desired set vs observed scope: create absent eligible records, patch differing authoritative/projection fields, remove provably surplus or confidently ineligible entries, no-op equal records, hold uncertainty. Preserve stable native ID and unrelated properties. Sort operations deterministically, creates/updates before deletes when independent. | AX-I, IV, VI, VIII; D-23, D-24, D-27 | One generic reconciliation engine, representation-aware, no vendor-pair branching. |
+| P-15 | E-23, E-24, E-22 | C-08 produces E-25 from canonical desired set vs observed scope: create absent eligible records, patch differing authoritative/projection fields, remove provably surplus or confidently ineligible entries, no-op equal records, hold uncertainty. Preserve the native ID and unrelated properties of retained records. Local properties cannot justify retaining a proven surplus entry. Sort operations deterministically, creates/updates before deletes when independent. | AX-I, IV, VI, VIII; D-23, D-24, D-27, D-33 | One generic reconciliation engine, representation-aware, no vendor-pair branching. |
 | P-16 | E-25, E-26 | C-08 verifies freshness/safe-write conditions before application and relevant mutations; if changed/unsafe E-26 → E-33, stop remaining writes. Native conditional writes preferred; no claim of atomicity from comparison alone. If source freshness lost, stop downstream writes for all remaining vassals. | AX-IV, VII, VIII; D-26 | External writers and unsafe destructive actions cannot be ignored. |
 | P-18 | E-25, E-27, E-28, E-29, E-30, E-31, E-26, E-24 | C-08 observes actual resulting state: E-32 only if projection conforms and no unresolved holds/failures. Otherwise E-33. Equal plan yields zero writes; benign documented omissions do not imply failure if target excludes them. Failed verification is incomplete, not a successful mutation claim. | AX-V, VII, VIII; D-14, D-27 | Conformity must be established by evidence, not assumed from status code. |
 | P-22 | E-01, E-04, E-05, E-07, E-13 | C-01/C-02/C-03/C-04/C-05/C-06 and query operations share authorization/validation. No runtime config mutations; only approved credential flow; no vassal direct CRUD via UI/API, no persistent application credentials/history. Redact effective settings and status. | AX-I, II, IX, X, XI; D-09, D-10, D-11, D-28, D-32, AX-XII, AX-XIII | One public operational contract, not privileged UI and no secret capture. |
@@ -319,7 +319,7 @@ Behavior traces to ratified decisions and manifesto. P-01–P-22 are stable iden
 
 ### 6.5 Property authority and projection decision table
 
-All rows assume the record's identity and scope are proven. Uncertainty is held under P-10; it is never interpreted as absence. Local structural admissibility is not a provenance or factual trust test. An inaccurate but structurally valid existing local property remains the operator's responsibility. Supplied references fill gaps, not replace structurally valid local values.
+Apply this table to confidently identified, in-scope products with established sovereign membership. A local value can make an owned product representable. It cannot establish ownership. Use §6.6 to decide the resulting action. Hold uncertainty under P-10. Local structural validity says nothing about factual accuracy. The operator remains responsible for inaccurate local values.
 
 | Source property | Vassal local property | Supplied reference | Result |
 | --- | --- | --- | --- |
@@ -338,7 +338,7 @@ All rows assume the record's identity and scope are proven. Uncertainty is held 
 | Eligible, identity proven | Absent | Create if safe. |
 | Eligible, identity proven | Present and differing | Patch authoritative/projection differences; preserve local/unrelated data. |
 | Eligible, identity proven | Present and conforming | No-op. |
-| Provably not owned/available | Present within scope | Remove if safe. |
+| Provably no longer available or otherwise surplus | Present within managed scope, including entries with valid local properties | Remove from managed availability if safe, even when a local value exists. Leave unrelated data untouched. |
 | Known owned, confidently ineligible | Present in active managed target | Remove from availability if safe, report omission; do not delete vendor metadata. |
 | Known owned, confidently ineligible | Absent | No mutation; report omission. |
 | Uncertain identity/scope/validation | Any | Hold affected target records or whole vassal if cannot bound uncertainty. |
@@ -511,7 +511,7 @@ These are review examples, not test results. Later translate them into measurabl
 
 | ID | Scenario | Given | Expected behavior / policy trace |
 | --- | --- | --- | --- |
-| S-01 | Same product, multiple source spools | Three available units of one known product; one product-level target entry already exists with structurally valid TD unknown to source. | One desired product membership; no duplicate, intact TD, no mutation if equal. No claim of total remaining mass if not represented. P-11/P-13/P-18. |
+| S-01 | One product, multiple spools and a local TD | Three available units of one known product support one matching product-level entry. The Sovereign lacks TD. The Vassal has a structurally valid local TD. Retire units one at a time, reconciling after each retirement. | While any unit remains available, keep the single entry and its TD with no writes if otherwise conforming. Once a complete, current observation proves no available unit remains, remove the managed membership if safe. No inferred mass or duplicate entries. P-11/P-13/P-15/P-16/P-18, D-33. |
 | S-02 | Zero, unknown, and invalid | A native record explicitly exhausted; another available record with unknown remaining weight; third has invalid known value needed by target. | Exhausted unit does not establish available membership, unknown weight cannot prove depletion, invalid authoritative property cannot be substituted. P-11/P-12/P-14. |
 | S-03 | Source incomplete vs empty | One page fails vs successfully validated zero in-scope records. | First: E-18/E-35, zero target writes. Second: complete empty may remove provably managed surplus subject to fresh/safe plan. P-07/P-15/P-16. |
 | S-04 | Same hue, uncertain identity | Multiple vendor variants have similar colors, candidate match is not provable. | Hold bounded candidate group; if ambiguity cannot be bounded, hold target; never copy TD or delete based on assumed nonownership. P-10. |
@@ -533,4 +533,4 @@ AX-VII → D-13/D-20 → P-07 → E-18 → E-35 → C-07 blocked → future EARS
 
 ## Draft review checkpoint
 
-36 events, 8 commands, 6 actors/participants, 22 policies, 4 modeled boundaries, 13 supporting concepts, 5 read models, 14 worked scenarios. D-18–D-30 are ratified, with D-31 superseding the local-trust/bootstrap portion of D-30. Domain ratification does not constitute Dev Spec or implementation authorization. The /ddd accept-equivalent handoff was verified after merge.
+36 events, 8 commands, 6 actors/participants, 22 policies, 4 modeled boundaries, 13 supporting concepts, 5 read models, 14 worked scenarios. D-18–D-30 are ratified, with D-31 superseding the local-trust/bootstrap portion of D-30. D-32 and D-33 record subsequent clarifications during design review. Domain ratification does not constitute Dev Spec or implementation authorization. The /ddd accept-equivalent handoff was verified after merge.
