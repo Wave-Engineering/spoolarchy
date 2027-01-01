@@ -2,9 +2,9 @@
 
 **Define once. Propagate everywhere.**
 
-Spoolarchy is a proposed stateless, strategy-driven filament inventory proxy. It reads one configured authoritative inventory and reconciles other configured endpoints to its truth, without maintaining its own persistent inventory.
+Spoolarchy is a proposed stateless, strategy-driven filament inventory proxy. It reads one configured authoritative Realm (the Sovereign) and reconciles other configured Realms (its Vassals) to its truth, without maintaining its own persistent inventory.
 
-The initial use case is Bambu Cloud → HueForge. Neither system has a privileged role in the proposed architecture: endpoint strategies expose a common inventory interface, and configuration assigns authority.
+The initial use case is Bambu Cloud → HueForge. Neither system has a privileged role in the proposed architecture: Strategies expose a common inventory interface, and configuration assigns authority.
 
 **Status:** domain decisions ratified and merged; beta Dev Spec drafting in progress. No production application or installation instructions exist yet.
 
