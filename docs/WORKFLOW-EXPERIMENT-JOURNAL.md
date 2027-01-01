@@ -137,3 +137,15 @@ At the conclusion of the experiment, review and consolidate findings for handoff
 **Limits.** This run demonstrated one approval round trip. It did not test the MCP transport, full Zod validation, Bun runtime parity, automatic Git staging or protected-branch handling. The temporary adapter was specific to this run. No upstream change or reusable adapter shipped with Spoolarchy.
 
 **Recommendation for the workflow maintainers.** Expose the parser, checks and approval writer through a shared library with a small CLI alongside the MCP service. Keep input validation common to both entry points and make repository writes explicit. Test both paths against the same fixtures, including a missing dependency graph and a missing Tier 2 deliverable. With the approval time fixed, compare the resulting Markdown bytes and per-check dispositions. That would tell us whether another agent can reproduce the decision without maintaining a separate implementation.
+
+## Entry 014 — Backlog creation from the approved specification
+
+**Date** 2027-01-01
+
+**Observed** The Section 8 parser recovered four phases, nine waves and twelve Stories without warnings. Its result used numeric wave strings and dependencies such as `Story 1.1`. The upshift skill describes a separate Story ID, summary and type. Those fields were absent from the parser result. The parser's test structure also cannot preserve every qualification in a coverage line.
+
+**Adaptation** Read stable IDs and issue types directly from approved headings and metadata. Cross-check dependencies, implementation steps, acceptance criteria and phase definitions against the parser. Use the original Markdown for the steps, tables, test coverage and criteria, and write short summaries from the approved text. Normalize wave IDs to `P1W1` form and dependency references to Story IDs. Run the workflow's acceptance gate over all issue bodies, phase checklists and Plan #5 before creation. Submit the parallel batch directly through the GitHub connector and match each response to its Story ID. GitHub assigned #8 to Story 1.1 and #7 to Story 1.2.
+
+**Evidence** Re-read all twelve open issues and matched bodies, titles and type labels. The actual graph initialized schema v3 in a disposable directory with nine pending waves and twelve qualified issues. All 18 dependencies resolve to earlier waves. The finalizer's deferred dependency check now passes. The five upstream round-trip cases passed under a local Python harness using temporary directories and unittest in place of unavailable pytest. As in Entry 012, the TypeScript handlers ran locally with Node adaptations.
+
+**Follow-up** Preserve stable IDs, type labels and raw test Markdown in the Section 8 parser contract. Add a round-trip fixture with out-of-order issue numbers and multiple Stories per wave. Verify that the generated graph retains the intended dependencies as well as loading successfully.
