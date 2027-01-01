@@ -476,3 +476,26 @@ BJ ratified D-18–D-30, agreed to resolve Q-09/Q-10/Q-14/Q-16 through empirical
 **Trace:** AX-I, II, IV, V, VI, XII; P-13/P-14; S-13.
 
 **Current handoff:** Decisions ratified in conversation, documented in the Domain Model. PR #4 remains subject to repository merge approval and the formal /ddd accept handoff; no Dev Spec or implementation started. Remaining empirical gates: Q-09/Q-10/Q-14/Q-16. Detailed design: Q-11/Q-15. Q-13 no longer requires a separate technical spike.
+
+
+## Terminology and architectural amendment during Dev Spec review
+
+### D-32 — Realms, Sovereign, Vassals; initiation is not authority
+
+**Date:** 2027-01-01.  
+**Attribution:** BJ and ChatGPT; Designer affirmed terminology and proposed AX-XIII as a corollary of AX-IV, V and VI.  
+**Decision:** Adopt Realm for the configured inventory system instance, Sovereign for the single authoritative Realm, Vassal for each non-sovereign Realm, and Strategy for the role-neutral native adapter. Reserve endpoint for its conventional API meaning. Add AX-XIII: “The direction of a request is not the direction of authority.” An authorized Vassal may in principle initiate reconciliation without becoming an SoT, broadening jurisdiction, changing projection precedence, or disseminating its local knowledge. D-28's separation of initiation and execution remains controlling.  
+**Rationale:** A Realm is independent beyond the Sovereign's jurisdiction. Some integrations may require polling or be unable to receive unsolicited mutations; an integration mechanism must not determine inventory authority. Actual HueForge plugin capabilities remain unverified.  
+**Scope:** Terminology and architectural values only. No Vassal polling feature, API route, new requirements, runtime roles, events, commands, policies, implementation stories, or tests added to beta. Future integration design may choose Strategy-specific transport and/or an authorized application-level request affordance, subject to normal design review. Earlier discovery entries retain their original vocabulary for historical accuracy.  
+**Trace:** AX-I, III, IV, V, VI, IX, X, XIII; D-28; C-06/P-05/P-06/P-22 (existing admission and authorization boundaries).
+
+## Membership and local properties during Dev Spec review
+
+### D-33 — Separate membership authority from property authority
+
+**Date** 2027-01-01  
+**Attribution** BJ identified the ambiguity between AX-IV and AX-VI and approved the clarification.  
+**Decision** The Sovereign determines membership within managed scope. For each product it makes available, evaluate property authority and eligibility in the Vassal’s representation. A valid local property can supply a required value when the Sovereign lacks it. It cannot establish ownership or keep a proven surplus entry active. Known authoritative values and explicit clears take precedence. D-31 still governs local data quality and isolation.  
+**Example** Two available spools of one product support one HueForge entry. With TD unknown to the Sovereign, retiring the first spool leaves that entry and its local TD intact. Once a complete, current observation proves the last available spool retired, remove the product from managed availability if safe. Incomplete retrieval blocks writes. Uncertain identity requires a hold. Unrelated catalog data stays untouched.  
+**Rationale** AX-IV governs which entries belong. AX-VI protects independent knowledge on retained entries. Neither requires the proxy to archive or restore local values after membership ends.  
+**Trace** AX-IV, V, VI, VII · D-18, D-22, D-23, D-31 · P-11–P-16 · S-01, S-03, S-05, S-13. This clarifies existing behavior without expanding beta scope.
