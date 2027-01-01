@@ -120,3 +120,20 @@ At the conclusion of the experiment, review and consolidate findings for handoff
 **Evidence** All seven §7.2 checks passed. The handler also reported an eighth passing result with the dependency check deferred until the graph exists. Its automatic Tier 2 check detected only the manual verification trigger. Separate inspection covered all four active triggers in DM-10 through DM-13. The 415 planned trace rows matched the requirement sources and verification assignments. The committed approved blob matched the locally generated file. Plan #5 records D-001 through D-089 and [approval D-090](https://github.com/Wave-Engineering/spoolarchy/issues/5#issuecomment-8280899790). With no repository agent identity file, the ledger identifies ChatGPT as recorder and BJ as approver.
 
 **Follow-up** Consolidated approval generated 90 individual comments. Consider a notification-friendly workflow that preserves machine-readable decision IDs and append-only history. Distinguish deferred checks from executed checks in the finalizer summary. Validate the graph after backlog creation. Provider behavior, safe writes and asset redistribution still require separate evidence.
+
+## Entry 013 — Running the DevSpec handlers without an MCP connection
+
+**Date** 2027-01-01
+
+**Observation.** Entry 012 records an approval. The portability finding came from searching the organization for the tool name `devspec_approve` after the workflow repository yielded only the skill and its references. That search located the implementation in a separate repository. An agent with authorized source access could reuse the decision logic even though its environment offered no connection to the MCP service.
+
+**What worked in this experiment**
+
+1. Pin the handler source and shared Markdown parser to the same revision (Entry 012). The relevant files were `handlers/devspec_finalize.ts`, `handlers/devspec_approve.ts`, `handlers/devspec_verify_approved.ts` and `lib/devspec-parser.ts`.
+2. Stage a disposable copy of the reviewed specification. Verify its Git blob against the reviewed commit before running any handler.
+3. Run the TypeScript under Node 24 using local file adapters and fixed argument checks for this specific invocation. Omit the finalizer’s optional Plan ID so validation cannot trigger its Git commit path. Inspect the evidence for each check, including deferred checks.
+4. With BJ’s explicit approval, let the approval handler write the metadata. Read it back with the verification handler. Commit through the GitHub connector and compare the resulting blob with the locally approved file. Both produced `834a8f0314030bc25079d46a1e20313eab6fba81`.
+
+**Limits.** This run demonstrated one approval round trip. It did not test the MCP transport, full Zod validation, Bun runtime parity, automatic Git staging or protected-branch handling. The temporary adapter was specific to this run. No upstream change or reusable adapter shipped with Spoolarchy.
+
+**Recommendation for the workflow maintainers.** Expose the parser, checks and approval writer through a shared library with a small CLI alongside the MCP service. Keep input validation common to both entry points and make repository writes explicit. Test both paths against the same fixtures, including a missing dependency graph and a missing Tier 2 deliverable. With the approval time fixed, compare the resulting Markdown bytes and per-check dispositions. That would tell us whether another agent can reproduce the decision without maintaining a separate implementation.
