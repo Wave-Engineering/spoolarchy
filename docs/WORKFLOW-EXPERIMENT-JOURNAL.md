@@ -73,3 +73,11 @@ At the conclusion of the experiment, review and consolidate findings for handoff
 **Adaptation:** Append D-31, supersede the local-trust/bootstrap portion of D-30, resolve Q-13, and update the canonical policies, property table, and worked scenario without altering the charter. Distinguish structural usability from local factual accuracy and external reference attribution.  
 **Effect:** Simplifies the design: no local trust policy, persistent provenance, special migration path or startup purge. The eight-stage autonomous drafting experiment preserved the Designer's control at consolidated review. The prior concern about a valid-looking TD without known provenance is no longer a responsibility of this application.  
 **Follow-up:** Preserve this decision through EARS requirements and S-13-derived verification; retain separate empirical provider safety gates. No live inventory modified. Repository merge and formal handoff remain distinct from decision ratification.
+
+
+## Entry 008 — Dev Spec delegated drafting, with ratification retained
+
+**Date:** 2027-01-01  
+**Observed:** PR #4 merged; issue #3 closed; domain model and manifesto verified on main. Designer authorized autonomous Dev Spec drafting in four groups: §1–3 requirements, §4–5 design, §6–7 verification, §8 work, with cross-cutting §9. Designer independently reset their native HueForge configuration; not an application behavior.  
+**Adaptation:** Plan #5 anchors the walk with type::plan. Use GitHub connector in place of unavailable workflow MCPs; do not post accepted `[ledger D-NNN]` entries for merely drafted decisions. Preserve explicit approval and no Story generation before approval. Reconcile stale template Phase/Epic/Wave Master terminology with the authoritative skill taxonomy.  
+**Follow-up:** Validate all policy and requirement traces, manifest wave assignments, pre-close criteria and finalization checks; use consolidated review and ledger only after ratification.

@@ -3,7 +3,7 @@
 **Method:** Event Storming (Domain-Driven Design)  
 **Date:** 2027-01-01  
 **Participants:** BJ (Designer, established design and delegated discovery), ChatGPT (facilitator)  
-**Status:** Domain decisions ratified by Designer (2027-01-01); Q-13 resolved by D-31. Repository merge and formal /ddd accept handoff pending; not translated to Dev Spec.
+**Status:** Domain decisions ratified by Designer (2027-01-01); Q-13 resolved by D-31. Merged via PR #4; /ddd accept-equivalent handoff verified; Dev Spec drafting in progress.
 
 **Sources:** [Ratified manifesto](../MANIFESTO.md), [Discovery sketchbook](SKETCHBOOK.md), upstream [Domain Model template](https://github.com/Wave-Engineering/claudecode-workflow/blob/main/docs/Domain-Model-template.md) and [DDD→Dev Spec protocol](https://github.com/Wave-Engineering/claudecode-workflow/blob/main/docs/DDD-to-devspec-protocol.md). AX-I through AX-XII reference the corresponding Roman-numbered axioms. Decision IDs remain stable across review; the append-only sketchbook records ratification and supersession.
 
@@ -437,7 +437,7 @@ The Designer ratified the domain decisions, agreed to carry empirical questions 
 
 ## 10. DDD → Dev Spec Translation Map
 
-All translations pending formal /ddd accept handoff after repository merge and subsequent Dev Spec review. Domain decisions are ratified.
+Domain decisions are ratified and handoff verified. Translation to the draft Dev Spec is subject to consolidated review.
 
 | DDD artifact | Dev Spec location | Translation | Status |
 | --- | --- | --- | --- |
@@ -527,4 +527,4 @@ AX-VII → D-13/D-20 → P-07 → E-18 → E-35 → C-07 blocked → future EARS
 
 ## Draft review checkpoint
 
-36 events, 8 commands, 6 actors/participants, 22 policies, 4 modeled boundaries, 13 supporting concepts, 5 read models, 14 worked scenarios. D-18–D-30 are ratified, with D-31 superseding the local-trust/bootstrap portion of D-30. Domain ratification does not constitute Dev Spec or implementation authorization. Use /ddd accept semantics for the explicit handoff after repository merge.
+36 events, 8 commands, 6 actors/participants, 22 policies, 4 modeled boundaries, 13 supporting concepts, 5 read models, 14 worked scenarios. D-18–D-30 are ratified, with D-31 superseding the local-trust/bootstrap portion of D-30. Domain ratification does not constitute Dev Spec or implementation authorization. The /ddd accept-equivalent handoff was verified after merge.
