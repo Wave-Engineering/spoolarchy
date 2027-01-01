@@ -1,0 +1,48 @@
+# Workflow Experiment Journal
+
+**Experiment:** Apply the Wave Engineering agentic SDLC methodology to Spoolarchy in a different agentic environment.  
+**Started:** 2027-01-01  
+**Status:** Active; observations are provisional until verified across an entire project lifecycle.
+
+## Intent
+
+Spoolarchy will serve as a real project and a portability experiment for [Wave-Engineering/claudecode-workflow](https://github.com/Wave-Engineering/claudecode-workflow). The goal is to preserve architectural judgment, traceability, interactive design approval, and mechanical verification while using the tools available to this agent environment rather than assuming the original custom MCP infrastructure is installed.
+
+This journal is not Spoolarchy application state and does not amend the manifesto or override approved design decisions. It is an append-only engineering experience record. Record date, observation, evidence, adaptation, effect, and follow-up. Keep conclusions distinguishable from hypotheses. Never include secrets, account-specific filament inventory, or unrelated private information.
+
+At the conclusion of the experiment, review and consolidate findings for handoff to the workflow project's curator. Retire or remove the active journal only by deliberate decision; preserve the useful historical record in the agreed destination.
+
+## Entry 001 — Conception preceded explicit workflow use
+
+**Date:** 2027-01-01  
+**Observed:** An exploratory conversation about Bambu-to-HueForge inventory conversion evolved into an independent, stateless inventory proxy and a ratified twelve-axiom manifesto. The natural discussion closely resembled the conception and shaping movements of /muse.  
+**Evidence:** Project manifesto and reconstructed discovery sketchbook; upstream [Muse skill](https://github.com/Wave-Engineering/claudecode-workflow/blob/main/skills/muse/SKILL.md).  
+**Adaptation:** Reconstruct the pre-existing decisions with attribution, rationale and supersession, then ask the Designer to review the handoff instead of repeating discovery.  
+**Effect:** Methodology can be applied retrospectively without claiming the formal workflow was executed.  
+**Follow-up:** Validate the reconstruction and test whether another agent can resume from the sketchbook alone.
+
+## Entry 002 — Tooling availability differs from method availability
+
+**Date:** 2027-01-01  
+**Observed:** The supplied DDD and Dev Spec skills refer to custom MCP tools that are not exposed in the current environment. The GitHub connector supports repository reads and writes, but no repository-creation operation was exposed; the local GitHub CLI was unauthenticated.  
+**Evidence:** Available tool inventory; successful GitHub connector read of the upstream workflow repository; repository creation via the authenticated GitHub web interface, then successful connector access to the resulting public repository.  
+**Adaptation:** Use connector operations for supported actions and browser interaction for the missing repository creation capability. Keep the repository as the durable project record.  
+**Effect:** The method is portable independently of its original automation; tool-specific actions require translation. No custom MCP was installed.  
+**Follow-up:** As formal design proceeds, map each required tool contract and check to an available equivalent or explicitly identify a gap. Do not claim tool-driven finalization passes when checks have not actually run.
+
+## Entry 003 — Upstream documentation drift
+
+**Date:** 2027-01-01  
+**Observed:** Two apparent remnants of superseded workflow conventions were found during a targeted reference review.  
+**Evidence:** [Dev Spec template §8](https://github.com/Wave-Engineering/claudecode-workflow/blob/main/docs/devspec-template.md) (blob 9f53888af1a32b6464e24417e40ba2830daed796) describes Phase-to-Epic mapping and Wave master issues, whereas the supplied Dev Spec skill explicitly defines only Plan/Phase/Wave/Story as pipeline primitives. [DDD-to-Dev-Spec protocol maintenance section](https://github.com/Wave-Engineering/claudecode-workflow/blob/main/docs/DDD-to-devspec-protocol.md) (blob 4f142104824cebc23188ee0c58c924ffbee823d0) describes /ddd accept regenerating a Dev Spec, whereas the supplied DDD skill explicitly makes it a handoff only.  
+**Adaptation:** Follow the newer explicit skill contracts; use the templates for structure, not superseded taxonomy.  
+**Effect:** Reading the full repository is not necessary, but following references and resolving contradictory instructions is important.  
+**Follow-up:** Curator to verify upstream current branches and correct stale references when appropriate. No upstream changes made.
+
+## Entry 004 — Preserve the human approval gates
+
+**Date:** 2027-01-01  
+**Observed:** Project concepts and manifesto have been ratified conversationally, but the formal sketchbook and Domain Model have not been approved.  
+**Adaptation:** Create an issue and review branch for the design foundation. Do not imply Domain Model acceptance, Dev Spec approval, or implementation readiness. Retain the pre-close verification principle and avoid autonomous merging.  
+**Effect:** Project artifacts provide a reproducible starting point for the next facilitator without overclaiming process completion.  
+**Follow-up:** Record the outcome of the Designer's sketchbook review and how approval checkpoints translate between agent environments.
