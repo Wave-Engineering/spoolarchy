@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+shopt -s nullglob
+wheels=("$PWD"/dist/*.whl)
+sdists=(dist/*.tar.gz)
+if (( ${#wheels[@]} != 1 || ${#sdists[@]} != 1 )); then
+    echo "Expected one wheel and one sdist. Check dist/ for stale builds." >&2
+    exit 1
+fi
+
+temp=$(mktemp -d)
+trap 'rm -rf -- "$temp"' EXIT
+uv export --locked --no-dev --no-emit-project --output-file "$temp/runtime.txt" >/dev/null
+uv venv "$temp/venv"
+python="$temp/venv/bin/python"
+uv pip install --python "$python" --require-hashes -r "$temp/runtime.txt"
+uv pip install --python "$python" --no-deps "${wheels[0]}"
+uv pip check --python "$python"
+(
+    cd "$temp"
+    unset PYTHONPATH
+    "$python" -I -c 'import spoolarchy, fastapi, httpx, pydantic, uvicorn'
+    expected=$("$python" -I -c 'from importlib.metadata import version; print(version("spoolarchy"))')
+    actual=$(venv/bin/spoolarchy --version)
+    [[ "$actual" == "spoolarchy $expected" ]]
+    echo "Verified installed wheel: $actual"
+)

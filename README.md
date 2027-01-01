@@ -2,11 +2,25 @@
 
 **Define once. Propagate everywhere.**
 
-Spoolarchy is a proposed stateless, strategy-driven filament inventory proxy. It reads one configured authoritative Realm (the Sovereign) and reconciles other configured Realms (its Vassals) to its truth, without maintaining its own persistent inventory.
+Spoolarchy is a stateless, strategy-driven filament inventory proxy. It reads one configured authoritative Realm (the Sovereign) and reconciles other configured Realms (its Vassals) to its truth, without maintaining its own persistent inventory.
 
 The initial use case is Bambu Cloud → HueForge. Neither system has a privileged role in the proposed architecture: Strategies expose a common inventory interface, and configuration assigns authority.
 
-**Status:** BJ approved the beta DevSpec v0.4 on 2027-01-01. No production application or installation instructions exist yet.
+**Development status** — Story 1.1 provides a package and CLI smoke test. Inventory access, reconciliation and the web service are still planned. The CLI rejects configuration checks until validation is implemented.
+
+## Build and verify
+
+On Linux with Python 3.12, uv 0.13.15 and GNU Make, run these commands in the checkout.
+
+```sh
+make setup
+uv run --locked spoolarchy --version
+make ci
+```
+
+The last command runs the same checks as GitHub Actions. It writes test and coverage XML to `reports/`, builds the wheel and source distribution in `dist/`, and verifies the wheel in a disposable environment. No provider account is needed.
+
+See [prerequisites](docs/prerequisites.md), [architecture](docs/architecture.md) and [provider evidence](docs/provider-evidence.md). Code is licensed under [Apache-2.0](LICENSE).
 
 ## Design documents
 
