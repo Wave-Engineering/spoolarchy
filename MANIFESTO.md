@@ -9,6 +9,8 @@
 > “Let slicing be done, tho the job faileth”
 >
 > “I have to be queried to be believed”
+>
+> “Let them keep their TD values. Let them not harbor fugitive spools.”
 
 *Long live the Spoolarchy.*
 
@@ -32,7 +34,7 @@ The following axioms govern its design. When a feature, implementation, or conve
 
 - **IV. Authority is absolute; its jurisdiction is not.**
 
-  Within the configured inventory scope, vassal drift is corrected without negotiation. Missing entries are created, differing entries are updated, and surplus entries are removed. The proxy must not alter unrelated settings, vendor reference catalogs, printer profiles, or data outside that scope. Absolute authority over a narrowly defined domain is preferable to ambiguous authority over everything.
+  Within the configured inventory scope, the Sovereign determines membership. Spoolarchy creates missing eligible entries, corrects differing authoritative properties, and removes entries proven to be surplus. Independent local knowledge confers no right to continued membership. The proxy must leave unrelated settings, vendor reference catalogs, printer profiles, and data outside that scope untouched. Absolute authority over a narrowly defined domain is preferable to ambiguous authority over everything.
 
 - **V. Truth may be translated, but never invented.**
 
@@ -40,7 +42,7 @@ The following axioms govern its design. When a feature, implementation, or conve
 
 - **VI. The absence of a decree is not a prohibition.**
 
-  The Source of Truth is authoritative over the information it possesses. Realm-specific knowledge for which the source has no corresponding authoritative value shall be preserved during reconciliation. Such knowledge remains local to its realm and shall never propagate to the source or other vassals. The absence of information is not an instruction to erase it. This preserves the utility of specialized realms without establishing competing sources of truth.
+  For entries that remain in a Vassal’s managed inventory, the Sovereign’s known property values and explicit instructions to clear a property take precedence. Where the Sovereign has no corresponding knowledge, Spoolarchy preserves structurally valid local values within the Realm’s native constraints. Such knowledge stays in that Realm and never propagates to the Sovereign or other Vassals. An unknown property gives no instruction to erase it. Preserving a property does not require retaining an entry whose membership has ended.
 
 - **VII. Silence is not a decree.**
 
