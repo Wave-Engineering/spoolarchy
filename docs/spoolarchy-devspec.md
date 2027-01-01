@@ -1,8 +1,15 @@
+<!-- DEV-SPEC-APPROVAL
+approved: true
+approved_by: BJ
+approved_at: 2027-01-01T12:22:29Z
+finalization_score: 7/7
+-->
+
 # Spoolarchy — Development Specification
 
 **Version:** 0.4  
 **Date:** 2027-01-01  
-**Status:** Draft — consolidated Designer review pending; no implementation/backlog approval  
+**Status:** Approved by BJ on 2027-01-01 · Beta design baseline  
 **Authors:** BJ (Designer); ChatGPT (AI Partner)  
 **Plan:** [#5](https://github.com/Wave-Engineering/spoolarchy/issues/5) (type::plan)  
 **Repository:** Wave-Engineering/spoolarchy
@@ -24,9 +31,9 @@
 
 The [Manifesto](../MANIFESTO.md) (AX-I–XIII; amended blob ee41cd3959ac9753b56443819b42086f18b5643e; prior accepted blob 2f4da6a65d3531e1b564320b587a5014deab0209), [Domain Model](DOMAIN-MODEL.md) (accepted via PR #4, main commit 8137f1f11acebe053fcdc5b2c5c24bbab054ad9c, prior accepted blob fb9227d89bdcf105bcce3e36ec77dc60f46fc61d; D-33 amended blob 78c66db6888016e22125f44fe588584adc73791b), and append-only [Sketchbook](SKETCHBOOK.md) control this specification. D-18–D-30 ratified; D-31 supersedes local-trust/bootstrap clause of D-30. D-32 ratifies terminology and AX-XIII. D-33 clarifies membership and property authority under AX-IV and AX-VI. No domain policy may be silently relaxed for delivery. Domain model has 36 events, eight commands, 22 policies, four aggregate boundaries and five read models.
 
-Designer delegated staged autonomous drafting (§1–3, §4–5, §6–7, §8, incremental §9). Proposals below are not accepted Plan decisions merely because they are drafted. At consolidated approval, append individual Plan ledger entries (distinct D-NNN namespace) for accepted §1.5 non-goals, §2 constraints, §3 requirements and §5 choices, using authoritative monotonic IDs; record approval separately. No Story issues or phases-waves.json before explicit approval. Scope freeze, technical evidence, and PR merge are separate gates. Revision 0.2 adds the Designer's brand UI directive and a second-pass review (Appendix C). Revision 0.3 records D-32 and the AX-XIII amendment without expanding beta scope. Revision 0.4 applies D-33 to existing requirements, tests and Story 2.2. All other concrete design choices remain proposed.
+BJ approved [revision 0.4](https://github.com/Wave-Engineering/spoolarchy/blob/4a76aa117c1d38b15c935781ea7d726a7df71997/docs/spoolarchy-devspec.md) on 2027-01-01. [Plan #5](https://github.com/Wave-Engineering/spoolarchy/issues/5) records each decision using a separate D-NNN namespace. The approved scope includes the Oak and Wave design direction, D-32 vocabulary and AX-XIII, and D-33 on membership and property authority. Implementation evidence, live access, brand redistribution, release and merge remain separate decisions.
 
-**Ubiquitous language:** A Realm is a configured inventory-bearing instance; the Sovereign is exactly one Realm assigned authority (SoT/source); each other Realm is a Vassal (reconciliation target). A Strategy is its role-neutral native adapter. Endpoint means an API endpoint, not a Realm. Lowercase source/target terms describe operational direction, not distinct strategy types. Proposed identifiers, configuration keys and REST resource paths use the new vocabulary. AX-XIII separates request initiation from authority: any future authorized Vassal-requested reconciliation must preserve existing jurisdiction, projection, admission, freshness and verification rules. Pull mechanisms are not beta requirements; no new REST operation or trigger is specified here.
+**Ubiquitous language:** A Realm is a configured inventory-bearing instance; the Sovereign is exactly one Realm assigned authority (SoT/source); each other Realm is a Vassal (reconciliation target). A Strategy is its role-neutral native adapter. Endpoint means an API endpoint, not a Realm. Lowercase source/target terms describe operational direction, not distinct strategy types. Identifiers, configuration keys and REST resource paths use the new vocabulary. AX-XIII separates request initiation from authority: any future authorized Vassal-requested reconciliation must preserve existing jurisdiction, projection, admission, freshness and verification rules. Pull mechanisms are not beta requirements; no new REST operation or trigger is specified here.
 
 ## 1. Problem Domain
 
@@ -96,7 +103,7 @@ Spoolarchy reads one chosen source of truth (SoT) through a role-neutral strateg
 
 ## 3. Requirements (EARS Format)
 
-EARS requirements are normative **draft proposals** derived from ratified policies. Ubiquitous: system shall; event-driven: when; state-driven: while; optional: where; unwanted: if/then. Policy and domain-decision IDs are upstream references, not Plan-ledger IDs. Each requirement must have verification in §6/§8 and Appendix V.
+The following EARS requirements are normative derived from ratified policies. Ubiquitous: system shall; event-driven: when; state-driven: while; optional: where; unwanted: if/then. Policy and domain-decision IDs are upstream references, not Plan-ledger IDs. Each requirement must have verification in §6/§8 and Appendix V.
 
 ### 3.1 Activation, authority and access
 
@@ -218,13 +225,13 @@ Read operations use authorized REST, return snapshot validation and comparison f
 
 ## 5. Detailed Design
 
-All technology selections and concrete contracts are proposed for review; native provider mappings are gated by investigations. Decisions that affect ratified semantics require explicit change review.
+Technology selections and concrete contracts are approved for the beta. Native provider mappings require investigation. Decisions that affect ratified semantics require explicit change review.
 
 ### 5.1 Data model and consistency boundaries
 
 Use typed immutable dataclasses or Pydantic frozen model objects at boundaries; normalized canonical records are not persisted. No database or proxy-generated durable identifier.
 
-| Aggregate | Proposed state and ownership | Invariants |
+| Aggregate | State and ownership | Invariants |
 | --- | --- | --- |
 | AG-01 Runtime Configuration (root) | Submitted E-01 → active E-02 or rejected E-03; immutable realm definitions and policy, references connection readiness held separately. | Exactly one source, zero/more targets, IDs unique, no settings CRUD, role-independent strategy. |
 | AG-02 Realm Inventory (external root) | Observed scoped snapshot; source lifecycle E-09/10/11, vassal E-27/28/29; unavailable distinct from absent. Native records/locators owned by external system. | Observed identity is scoped to realm; no invented physical inventory, no private persistence. |
@@ -243,7 +250,7 @@ ReconciliationRun (AG-03)
       └─ MutationOutcome list + ReconciliationResult
 ```
 
-| Value object | Proposed fields/semantics |
+| Value object | Fields/semantics |
 | --- | --- |
 | RealmDefinition | id: string; strategy: registered name; scope: validated strategy-specific config; settings: typed, redacted when queried; capabilities runtime-derived. Config has sovereign_id separate from realms. |
 | ProductIdentity | evidence: namespace/scoped manufacturer SKU when available; canonical manufacturer/material family/variant/color code if documented; explicit alias evidence. Canonical compare key only when evidence establishes equivalence. No fuzzy matching. |
@@ -265,7 +272,7 @@ Known/unknown/clear rules: patch omitted property means unchanged, explicit clea
 
 ### 5.2 Role-neutral strategy contract and core
 
-Proposed Python ports (async for network I/O; filesystem operations off event loop). No SourceStrategy/VassalStrategy subclasses. Strategy-specific errors normalize at the adapter boundary.
+Python ports (async for network I/O; filesystem operations off event loop). No SourceStrategy/VassalStrategy subclasses. Strategy-specific errors normalize at the adapter boundary.
 
 ```python
 class InventoryStrategy(Protocol):
@@ -288,7 +295,7 @@ Core functions: `validate_observation(snapshot, capabilities)`, `assess_identity
 ### 5.3 Admission, freshness and outcome safety
 
 - Single application process, one event-loop mutation coordinator, lock for state transitions; source CRUD or reauthorization rejects busy (HTTP 409), reconciliation trigger accepts/coalesces one pending flag. Reauthorization/access state transitions use the same admission mechanism; never change credentials under an admitted plan. A pending interactive challenge marks realm authorizing/unready and releases admission while waiting on the operator; callback completion re-enters admission and validates one-time state and identity before activating credentials; no lock held across user interaction. Queries may use independent read snapshots only where safe; otherwise return busy, and mark comparison stale/unknown during any mutation, never conflate a partially executed plan with conformity. Run IDs process-local, one current plus latest final result. A bounded operation count follows finite plan; no endless retries even with delayed trigger. On shutdown stop intake/scheduler; await or cancel in-flight with indeterminate state if confirmation impossible.
-- Defaults proposed: manual reconciliation always available; startup, periodic and on-confirmed-source-change *disabled* unless enabled in config (conservative initial setup); periodic interval when enabled 300 s minimum 30 s; timeout 10 s connect, 30 s individual read/write, 120 s snapshot bounded by configurable item/page limits (default 10,000 entries/100 pages). At most one retry of safe idempotent reads on transient network failure within deadline; never retry native mutation automatically; rate limits reported, honor bounded Retry-After for safe reads only. No arbitrary page cap interpreted as complete. A confirmed source-change trigger refers to changes made through the proxy, not externally edited Bambu Studio inventory; external native changes are observed at manual/periodic runs, no unverified webhook promise. Scheduler monotonic clock; timeout configuration validated positive finite; redacted errors.
+- Approved defaults — manual reconciliation always available; startup, periodic and on-confirmed-source-change *disabled* unless enabled in config (conservative initial setup); periodic interval when enabled 300 s minimum 30 s; timeout 10 s connect, 30 s individual read/write, 120 s snapshot bounded by configurable item/page limits (default 10,000 entries/100 pages). At most one retry of safe idempotent reads on transient network failure within deadline; never retry native mutation automatically; rate limits reported, honor bounded Retry-After for safe reads only. No arbitrary page cap interpreted as complete. A confirmed source-change trigger refers to changes made through the proxy, not externally edited Bambu Studio inventory; external native changes are observed at manual/periodic runs, no unverified webhook promise. Scheduler monotonic clock; timeout configuration validated positive finite; redacted errors.
 - Native conditional writes where available; source snapshot freshness check before each target write and at verification by documented revision or coherent complete re-observation with canonical digest. A successful list of pages is not by itself a complete coherent observation: establish stable native snapshot/cursor/revision semantics, or a documented, evidenced quiescent read contract with bounded verification (including scope/account identity, count/termination and matching repeat observation where applicable). Detect duplicate/inconsistent records, revision drift or changes across pages; uncertain observation fails closed. Equal digests demonstrate observed equality, not atomicity or guaranteed absence of unseen concurrent mutations. A source/target mismatch or unavailable freshness evidence holds remaining writes and reports reason. Cross-system check-and-write is not atomic; source changes in a race window cannot be universally prevented. Document observed freshness and isolation limitations. No claim of global transactional consistency. A controlled live test operates during operator-controlled quiescence; unsafe source change evidence stops writes.
 - Each plan has immutable desired intents but an evolving expected target baseline. Before operation N, compare to the latest verified expected native revision/fingerprint, including prior confirmed own effects. After an operation, obtain authoritative next revision or re-read and compare all managed/unrelated protected state to exactly the expected delta (allow only documented native normalization); advance baseline only when that delta is verified. A mismatch, ambiguous result or external change stops affected writes; do not blindly adopt a fresh snapshot or treat own verified mutation as external drift. No stale original fingerprint reused for later writes. Final verification compares to desired eligible projection, with source still valid.
 - Vassal writes require proven conditional/exclusive-write contract, not merely hashing before replacing. In file adapter, before mutation check current complete bytes/expected fingerprint under verified exclusive writer conditions. If HueForge does not cooperate with locking, require an offline single-writer maintenance window (application closed and no other process/host writes the configured path), documented and demonstrated. A mere boolean assertion, PID check on the container host, or advisory lock alone is not a distributed exclusion guarantee. Examples to investigate: enforce exclusive write credential/ACL or mutually exclusive mount access for the confined library during a maintenance window; if native cooperative locking is not documented and external exclusion cannot be verified, keep target read-only. A process crash or loss of exclusion invalidates admission; never claim a generic host-mounted library safe just because it is on CephFS. In Swarm/CephFS deployments where HF runs elsewhere, verify the operational exclusion contract with the operator; automatic writes are disabled until the strategy can establish applicable safe-write preconditions. Outside the window, read-only/hold; after a window closes or exclusion becomes uncertain, stop. This is an operational capability precondition, not an approval dialog for each mutation. Reject live writes in deployment where exclusive precondition cannot be established or maintained (including uncertain mount semantics). Do not represent compare+atomic replace as compare-and-swap. No distributed lock or HA in beta.
@@ -309,7 +316,7 @@ Provider research may modify adapter mapping and capability facts, not architect
 
 ### 5.5 REST and UI contract (RM-01–05)
 
-Proposed FastAPI OpenAPI `/api/v1`. All inventory/control/config endpoints require operator API bearer credential distinct from provider tokens. No cookies, persistence or separate UI authority. Browser obtains API credential by user entry and retains only in JavaScript memory, sends Authorization header to same-origin API; never URL/storage/analytics. Server operator token supplied by externally managed env/secret file or generated high-entropy in memory and displayed once only on a verified interactive terminal (not stdout/logged container output); choose external injection for Swarm, no secrets committed/config responses. Token comparisons constant-time; TLS required for non-loopback operator exposure via trusted reverse proxy, app binds loopback by default. No CORS by default, no wildcard hosts; validate Host and trusted proxy forwarding; protect against open redirects in any auth callback. If provider-supported OAuth flow is discovered, authorization state/PKCE/nonce where relevant ephemeral, allowlisted callbacks, expiry; no assertion that it exists. Only a provider-required browser callback may be exempt from API bearer auth, and then solely for one-time bounded state tied to an authorized connection initiation; it cannot expose or mutate inventory. Native transport verifies TLS, constrains provider hosts and redirect destinations, never forwards auth to an unapproved origin or accepts arbitrary URLs from clients. No password collection or fabricated OAuth flow. One operator trust domain in beta, no multi-tenancy/RBAC expansion. Auth flow must not expose provider credential back to clients.
+FastAPI OpenAPI `/api/v1`. All inventory/control/config endpoints require operator API bearer credential distinct from provider tokens. No cookies, persistence or separate UI authority. Browser obtains API credential by user entry and retains only in JavaScript memory, sends Authorization header to same-origin API; never URL/storage/analytics. Server operator token supplied by externally managed env/secret file or generated high-entropy in memory and displayed once only on a verified interactive terminal (not stdout/logged container output); choose external injection for Swarm, no secrets committed/config responses. Token comparisons constant-time; TLS required for non-loopback operator exposure via trusted reverse proxy, app binds loopback by default. No CORS by default, no wildcard hosts; validate Host and trusted proxy forwarding; protect against open redirects in any auth callback. If provider-supported OAuth flow is discovered, authorization state/PKCE/nonce where relevant ephemeral, allowlisted callbacks, expiry; no assertion that it exists. Only a provider-required browser callback may be exempt from API bearer auth, and then solely for one-time bounded state tied to an authorized connection initiation; it cannot expose or mutate inventory. Native transport verifies TLS, constrains provider hosts and redirect destinations, never forwards auth to an unapproved origin or accepts arbitrary URLs from clients. No password collection or fabricated OAuth flow. One operator trust domain in beta, no multi-tenancy/RBAC expansion. Auth flow must not expose provider credential back to clients.
 
 | Method/path | Use | Contract |
 | --- | --- | --- |
@@ -328,7 +335,7 @@ Proposed FastAPI OpenAPI `/api/v1`. All inventory/control/config endpoints requi
 
 Inventory response includes realm_id, scope identifier, observed_at, complete, status, records with identity/availability/knowledge states, capabilities and diagnostics. Full native lists bounded; UI can filter locally, no additional pagination contract in beta. Current/latest comparison reports are not persisted. Successful complete source GET returns an application-level scope revision in `Inventory-Revision`, derived from validated account/scope and canonical observation evidence or native revision (exclude observation timestamps; include all records/properties relevant to the scope). Incomplete/unavailable GET has no usable revision. Source POST/PATCH/DELETE require `If-Inventory-Revision` (missing 428, stale 409); under mutation admission reobserve/check current scope precondition and reject stale without dispatch. This is deliberately an application conditional for the entire inventory scope even on record-specific URLs, not an HTTP representation ETag or promise of native CAS. A source API locator is a URL-safe, reversible bounded encoding of scoped native identity (not an invented ID or private mapping); validate realm/scope and actual current record before dispatch, reject malformed/path traversal. PATCH body uses explicit tagged field intents, e.g. `{"fields":{"property":{"kind":"known","value":2},"other":{"kind":"cleared"}}}`; absent field means no change; unknown not a mutation intent; no null-overload. POST body uses explicit product evidence, native granularity and validated field intents; unit IDs assigned by native realm. DELETE has header only. Coalesced reconciliation returns disposition=coalesced, active_run_id and pending=true; no promise of a distinct durable request ID. Mutation result includes outcome, operation, native locator if confirmed, reason, observed_at, next observation required flag. HTTP 200 confirmed update/deletion and 201 create; 202 trigger accepted, 400/422 invalid input, 401 unauthorized, 403 unsupported authority, 404 unknown locator, 409 busy/conflict/stale scope revision, 428 missing precondition, 422 unsupported representation, 503 unavailable/auth-required provider, 502 definitive provider rejection where appropriate, 504 indeterminate timeout. Standard JSON error `{code, message, outcome, realm_id?, retryable_read?, diagnostics?}`; never imply mutation retry safe. Request logging strips body/auth/query secrets; no credentials or private inventory in errors. Limits: JSON request body 256 KiB, bounded scope limits, validate content types; no auth tokens in URLs. Status distinct provider auth-required vs API unauthorized. Document OpenAPI and examples.
 
-UI: single same-origin static HTML/CSS/JS, dark-first Oak and Wave visual identity (see §5.5.1), source list with add/edit/delete controls conditioned on actual capabilities; realm tab read-only scope, records/eligibility/holds, settings tab read-only; connection/authorization status and controls, manual reconcile button, current run status with counts/omissions; display busy, stale, failure, indeterminate and unsupported explicitly. No trust or purge controls. Confirm intentional user source delete, not each automatic target action. Use plain accessible semantic controls/keyboard support, text labels in addition to color, render all values as text not raw HTML; no third-party CDN or telemetry. Poll current status while active (proposed 2s), stop/slow when idle, read fresh inventory on user request. Headless includes all operations via curl/CLI. No JavaScript framework or frontend package manager required. Brand asset generation/verification is a build-time input, not a runtime dependency.
+UI: single same-origin static HTML/CSS/JS, dark-first Oak and Wave visual identity (see §5.5.1), source list with add/edit/delete controls conditioned on actual capabilities; realm tab read-only scope, records/eligibility/holds, settings tab read-only; connection/authorization status and controls, manual reconcile button, current run status with counts/omissions; display busy, stale, failure, indeterminate and unsupported explicitly. No trust or purge controls. Confirm intentional user source delete, not each automatic target action. Use plain accessible semantic controls/keyboard support, text labels in addition to color, render all values as text not raw HTML; no third-party CDN or telemetry. Poll current status while active (2s), stop/slow when idle, read fresh inventory on user request. Headless includes all operations via curl/CLI. No JavaScript framework or frontend package manager required. Brand asset generation/verification is a build-time input, not a runtime dependency.
 
 ### 5.5.1 Web identity and brand asset boundary (R-40)
 
@@ -342,17 +349,17 @@ The Designer directed use of the Oak and Wave brand kit as visual source of trut
 
 ### 5.6 Configuration and packaging choices (Q-11/Q-15)
 
-| Component | Proposed choice / rationale |
+| Component | Choice / rationale |
 | --- | --- |
 | Runtime | Python >=3.12, supported Linux first, portable stdlib/pathlib; Windows/macOS not claimed tested in beta without evidence. |
 | HTTP/server | FastAPI, Pydantic v2, Uvicorn single worker, HTTPX; async transport and typed boundaries, schema generation. Use dependency lock with reproducible install (uv lock + pyproject); pin resolved transitive deps at implementation. |
 | Config | TOML via tomllib + validated Pydantic settings, immutable after launch. Strategy-specific settings validate independently. References JSON typed supplied fact set, no secrets in config. |
 | Tests/build | pytest/pytest-asyncio, httpx test client/MockTransport, Ruff lint/format, mypy, pytest-cov, build wheel/sdist via Python packaging, Makefile shared local/CI commands. Browser E2E via Playwright if needed; manual UX proof required regardless. |
-| License | Propose Apache-2.0 (explicit patent grant for reusable tooling); confirm before adding LICENSE or release. No license selected yet and no third-party data redistribution assumptions. Dependency license review in foundation. |
+| License | Apache-2.0 for project code. Story 1.1 adds LICENSE. Third-party data and brand assets require separate permission. Dependency license review in foundation. |
 | UI | Static assets served by API, approved versioned Oak and Wave web CSS/font export, local-only resources; no React/toolchain or separate deployment. |
 | OCI | Dockerfile non-root, single worker, read-only root where practical, temp via tmpfs, read-only config/reference bind mounts, explicitly scoped HueForge directory read-write only when validated. No named data volume, no runtime secret mounted into writable app store. |
 
-Proposed example (illustrative names/paths, not verified live provider settings):
+Example (illustrative names/paths, not verified live provider settings):
 
 ```toml
 sovereign_id = "my-bambu"
@@ -418,8 +425,8 @@ Use structured severity/code/realm_id/run_id/operation and counts; redact provid
 | Q-10 | Phase 1 W2; first investigate supported in-app integration via plugin API, LAN Sync and native personal-library import/export, then file format/scope/identity/reopen if required. Verify actual CRUD (including removal), refresh, confirmation/authorization, version compatibility, persistence and safe writes. Disposable copies; protect unrelated files. |
 | Q-14 | Phase 1 W2 and capability contract review; prefer host-coordinated native mutation where safe and authorized; verify its concurrency/confirmation semantics. For file fallback, verify conditional write/exclusion on local FS and intended deployment mount. No actual live writes until demonstrated. |
 | Q-16 | Phase 1 W2 then strategy acceptance in Phase 2; supported operations, native granularity. Actual reverse E2E not beta. |
-| Q-11 | Proposed technology/Apache-2.0 choices above; review before foundation, no actual license committed. If licensing concern, decide before implementation/release. |
-| Q-15 | Proposed defaults/API contract above; revise during review if needed; provider-specific bounds validate in spikes. |
+| Q-11 | Resolved by approval of DR-01 and DR-02. Add the Apache-2.0 LICENSE in Story 1.1. |
+| Q-15 | Defaults and API contract approved. Validate provider-specific bounds in the investigations. |
 | Q-13 | Closed D-31. No local trust policy or migration product work. |
 | Q-17 | Owner-approved minimal public web export, asset/font redistribution permission and provenance. Resolve in Story 3.2 before including assets; no private kit access required at public build/runtime. Look/feel requirement fixed; specific export permission is distinct from design review. |
 
@@ -427,7 +434,7 @@ If any investigation falsifies a required native capability, record evidence, ho
 
 ### 5.A Deliverables Manifest
 
-Tier 1 rows proposed required; no opt-outs. All Tier 2 triggers fire: manual tests, >2 components, deployment verification for self-hosted/container, host prerequisites. Additional first-class product artifacts are Tier 1 scope-required beyond the nine defaults, not elective Tier 3.
+All Tier 1 rows are required. All Tier 2 triggers fire: manual tests, >2 components, deployment verification for self-hosted/container, host prerequisites. Additional first-class product artifacts are Tier 1 scope-required beyond the nine defaults, not elective Tier 3.
 
 | ID | Deliverable | Category | Tier | File Path | Produced In | Status | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -450,7 +457,7 @@ Tier 1 rows proposed required; no opt-outs. All Tier 2 triggers fire: manual tes
 | DM-17 | API/schema/UI | Code | 1 | src/spoolarchy/api/, src/spoolarchy/web/ | P3/W7 | required | OpenAPI served at authenticated endpoint |
 | DM-18 | Example config/reference and Swarm | Docs/Code | 1 | examples/spoolarchy.toml, examples/td-facts.json, examples/swarm-stack.yml | P3/W8 | required | synthetic facts, no secrets or deployment side effects |
 | DM-19 | Beta verification evidence | Test | 1 | docs/verification/beta-results.md | P4/W9 | required | sanitized evidence for MV and live direction |
-| DM-20 | License | Docs | 1 | LICENSE | P1/W1 | required | license selection to ratify; no license currently chosen |
+| DM-20 | License | Docs | 1 | LICENSE | P1/W1 | required | Apache-2.0 for project code |
 | DM-21 | Build installation verification | Test | 1 | scripts/verify-install.sh | P1/W1 | required | wheel installs in isolated environment and smoke passes |
 | DM-22 | Approved brand web export and verification | Code/Docs/Test | 1 | src/spoolarchy/web/brand/tokens.css, src/spoolarchy/web/brand/manifest.json, src/spoolarchy/web/brand/NOTICE, src/spoolarchy/web/fonts/, docs/ui-brand.md, tests/unit/test_brand_assets.py, tests/integration/test_brand_render.py | P3/W7 | required | Owner-authorized minimal distributable export with version/digests, web tokens, local fonts/notices, render/contrast checks; no private repo dependency; package W8. |
 
@@ -539,20 +546,20 @@ Execute in controlled environment before closing final verification story. Evide
 
 ### 7.2 Dev Spec Finalization Checklist
 
-Run the workflow finalizer where available; otherwise equivalent documented inspection (not claim MCP execution). Check at draft review, then again before backlog upshift.
+All seven document checks passed on 2027-01-01. Recheck before backlog generation. The separate dependency graph check runs after the graph exists.
 
-- [ ] Every Tier 1 row in §5.A has a file path or N/A with rationale.
-- [ ] Every firing Tier 2 trigger has a corresponding manifest row.
-- [ ] Every active manifest row has a valid Produced In wave assignment.
-- [ ] Every MV-XX in §6.4 has a procedure document in the manifest.
-- [ ] No deliverable referenced only by a verb without a corresponding noun/file path.
-- [ ] DM-09 has at least one audience-facing doc path.
-- [ ] §7 references the single Deliverables Manifest, not competing manifests.
+- [x] Every Tier 1 row in §5.A has a file path or N/A with rationale.
+- [x] Every firing Tier 2 trigger has a corresponding manifest row.
+- [x] Every active manifest row has a valid Produced In wave assignment.
+- [x] Every MV-XX in §6.4 has a procedure document in the manifest.
+- [x] No deliverable referenced only by a verb without a corresponding noun/file path.
+- [x] DM-09 has at least one audience-facing doc path.
+- [x] §7 references the single Deliverables Manifest, not competing manifests.
 
 Approval, implementation, candidate release and publishing remain distinct. Finalization checks document completeness only, not working software. No post-close criterion.
 ## 8. Phased Implementation Plan
 
-This is proposed work decomposition. Plan #5 only is a platform issue before approval. A Phase is a sequential internal grouping; Wave is an internal concurrency unit; Story is one issue and one repo PR after approved upshift. No Phase/Epic or Wave Master issues. Every Story uses Wave-ordered dependencies, a type::feature/type::chore label as indicated, and pre-close evidence. Wave numbers globally unique. Scope is this repository only. Parallel work in W2/W4 touches separate adapter/evidence/fixture paths; shared schema or evidence index changes assigned to single dependency Story 2.1. Review changes if discovery forces a shared interface modification; don't silently violate wave independence. No live capability work advances past a failed provider gate without Designer disposition.
+Approved work decomposition under Plan #5. A Phase is a sequential internal grouping; Wave is an internal concurrency unit; Story is one issue and one repo PR after approved upshift. No Phase/Epic or Wave Master issues. Every Story uses Wave-ordered dependencies, a type::feature/type::chore label as indicated, and pre-close evidence. Wave numbers globally unique. Scope is this repository only. Parallel work in W2/W4 touches separate adapter/evidence/fixture paths; shared schema or evidence index changes assigned to single dependency Story 2.1. Review changes if discovery forces a shared interface modification; don't silently violate wave independence. No live capability work advances past a failed provider gate without Designer disposition.
 
 ### Wave map
 
@@ -591,7 +598,7 @@ Sequence W1 → W2 → W3 → W4 → W5 → W6 → W7 → W8 → W9. Co-producti
 1. Create pyproject.toml with Python >=3.12, selected runtime/dev deps, package entry point, uv.lock, src/spoolarchy/__init__.py and cli.py version/smoke/check-config scaffold; no false implementation claims.
 2. Add Makefile targets setup, lint, test, build, verify-install, ci; scripts/ci.sh and scripts/verify-install.sh run same targets; create reports output and exclude generated data in .gitignore. Implement Ruff, mypy, pytest, JUnit and coverage XML.
 3. Create .github/workflows/ci.yml using shared commands for every PR/push, upload reports/build artifacts; ensure no credentials needed. Use least permission and pinned action revisions/versions as reviewed. Build and install wheel in disposable venv and run CLI smoke before closure.
-4. Update README, CHANGELOG, architecture/prerequisites docs, add LICENSE only after ratified licensing choice, initial provider-evidence index and empty synthetic fixture dirs. Document license review/dependency selection. Scaffold test-only strategy namespace without claiming native support.
+4. Update README, CHANGELOG, architecture/prerequisites docs, add the approved Apache-2.0 LICENSE, initial provider-evidence index and empty synthetic fixture dirs. Document license review/dependency selection. Scaffold test-only strategy namespace without claiming native support.
 
 **Test Procedures:**
 
@@ -966,17 +973,17 @@ Sequence W1 → W2 → W3 → W4 → W5 → W6 → W7 → W8 → W9. Co-producti
 
 ### Appendix A: Consolidated review register
 
-All below are proposals; domain decisions D-01–31 recorded; D-01/D-07 superseded and D-30 partly superseded. On explicit approval, log each accepted non-goal, constraint, requirement and design choice with unique monotonic Plan ledger ID, source section and rationale. The review groups below are navigational summaries, not substitutes for per-decision ledger entries.
+BJ approved the following decisions with revision 0.4. The domain model tracks D-01 through D-33 and their supersessions. The Plan ledger records individual decisions separately.
 
-| Review key | Proposal | Why / alternatives |
+| Review key | Decision | Why / alternatives |
 | --- | --- | --- |
 | DR-01 | Python 3.12+, FastAPI/Pydantic/HTTPX, Uvicorn 1 worker; TOML; uv lock, Ruff/mypy/pytest, Makefile | Small portable typed service, reusable API; no DB or large framework. |
-| DR-02 | Apache-2.0 proposed, pending approval; no LICENSE committed yet | Permissive reuse with explicit patent terms; MIT is viable alternative. |
+| DR-02 | Apache-2.0 selected for code. Add LICENSE in Story 1.1. | Permissive reuse with explicit patent terms; MIT is viable alternative. |
 | DR-03 | Static same-origin HTML/CSS/JS, dark-first; REST bearer in client memory; external secret or ephemeral operator token | Thin client, no settings CRUD, no browser storage, no separate auth authority. |
 | DR-04 | Manual-first triggers (startup/periodic/source-change off by default); configurable 300s interval, bounds, one safe read retry; never mutation retry | Conservative first connection, live provider rate behavior to validate. |
 | DR-05 | Capability contract and external evidence gates; controlled native auth/CRUD and file-exclusive deployment as applicable | No speculative OAuth or unsupported CAS. If provider proof fails, hold and escalate; no weakened beta acceptance. |
 | DR-06 | Local install + read-only-root nonroot OCI, single replica and stop-first Swarm example | Matches operator environment without state or HA. CephFS safety conditional on actual evidence. |
-| DR-07 | All Tier 1 deliverables and four Tier 2 triggers active, no N/A; proposed assignments | Reproducible build + verified candidate + operator docs. |
+| DR-07 | All Tier 1 deliverables and four Tier 2 triggers active, no N/A, assignments approved | Reproducible build + verified candidate + operator docs. |
 | DR-08 | 4 phases, 9 waves, 12 Stories; independent provider research before live capabilities; explicit closing verification | Dependencies match real evidence gates, not artificial issue hierarchy. |
 | DR-09 | Initial release gate includes real source CRUD and target native CRUD in operator-authorized scope; all 7 MV executed pre-close | Real beta not inferred from fixture success. |
 | DR-10 | Oak and Wave web identity consumed via owner-approved versioned web-only export (no private repo dependence); product name unchanged, separate mark approval if desired. | Designer specified the brand; web tokens keep fidelity and repeatability without runtime coupling or exposing private content. |
@@ -986,7 +993,7 @@ All below are proposals; domain decisions D-01–31 recorded; D-01/D-07 supersed
 | DR-14 | Artifact tests use actual shipping registry/adapter with disposable native file paths, not a production-accessible fake. | Genuine installed distribution parity and no extra test strategy exposed. |
 | DR-15 | Exclusion is an evidenced operational precondition, not a checkbox; reference inputs immutable per activation, source-change trigger explicitly proxy-only. | Preserve statelessness, write safety and deterministic projection without pretending HF/cloud capabilities. |
 
-Unresolved facts are listed §5.N, not missing requirements. Review any new decision that changes domain/axiom before implementing. If all approved, ledger should be written as individual entries; no accepted ledger entry exists merely due to draft.
+Unresolved facts are listed §5.N, not missing requirements. Review any new decision that changes domain/axiom before implementing.
 
 ### Appendix B: Domain scenario trace
 
@@ -1071,7 +1078,7 @@ Canonical domain source [Domain Model Appendix A](DOMAIN-MODEL.md#appendix-a-eve
 
 ### Appendix V: Verification Requirements Traceability Matrix (VRTM)
 
-Draft planned verification, not test results. Evidence/status remains Pending until each candidate test/AC is executed and recorded. Each item maps to §6 or §8; source policies and decisions trace §3. During implementation record evidence URL/path, tested commit and outcome per row. Final verification closes only when mandatory rows pass.
+Planned verification. Evidence/status remains Pending until each candidate test/AC is executed and recorded. Each item maps to §6 or §8; source policies and decisions trace §3. During implementation record evidence URL/path, tested commit and outcome per row. Final verification closes only when mandatory rows pass.
 
 | Req ID | Requirement (short) | Source | Verification Item | Verification Method | Status |
 | --- | --- | --- | --- | --- | --- |
