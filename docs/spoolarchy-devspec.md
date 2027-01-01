@@ -1,6 +1,6 @@
 # Spoolarchy — Development Specification
 
-**Version:** 0.3  
+**Version:** 0.4  
 **Date:** 2027-01-01  
 **Status:** Draft — consolidated Designer review pending; no implementation/backlog approval  
 **Authors:** BJ (Designer); ChatGPT (AI Partner)  
@@ -22,9 +22,9 @@
 
 ## 0. Domain authority and review
 
-The [Manifesto](../MANIFESTO.md) (AX-I–XIII; amended blob ce380b810bb25e1ed193083adf044fd520113e93; prior accepted blob 2f4da6a65d3531e1b564320b587a5014deab0209), [Domain Model](DOMAIN-MODEL.md) (accepted via PR #4, main commit 8137f1f11acebe053fcdc5b2c5c24bbab054ad9c, prior accepted blob fb9227d89bdcf105bcce3e36ec77dc60f46fc61d; D-32 amended blob 8f9ef84875f8773c4761aaca9dac7db15e177566), and append-only [Sketchbook](SKETCHBOOK.md) control this specification. D-18–D-30 ratified; D-31 supersedes local-trust/bootstrap clause of D-30. D-32 ratifies terminology and AX-XIII; no new beta behavior is introduced. No domain policy may be silently relaxed for delivery. Domain model has 36 events, eight commands, 22 policies, four aggregate boundaries and five read models.
+The [Manifesto](../MANIFESTO.md) (AX-I–XIII; amended blob ee41cd3959ac9753b56443819b42086f18b5643e; prior accepted blob 2f4da6a65d3531e1b564320b587a5014deab0209), [Domain Model](DOMAIN-MODEL.md) (accepted via PR #4, main commit 8137f1f11acebe053fcdc5b2c5c24bbab054ad9c, prior accepted blob fb9227d89bdcf105bcce3e36ec77dc60f46fc61d; D-33 amended blob 78c66db6888016e22125f44fe588584adc73791b), and append-only [Sketchbook](SKETCHBOOK.md) control this specification. D-18–D-30 ratified; D-31 supersedes local-trust/bootstrap clause of D-30. D-32 ratifies terminology and AX-XIII. D-33 clarifies membership and property authority under AX-IV and AX-VI. No domain policy may be silently relaxed for delivery. Domain model has 36 events, eight commands, 22 policies, four aggregate boundaries and five read models.
 
-Designer delegated staged autonomous drafting (§1–3, §4–5, §6–7, §8, incremental §9). Proposals below are not accepted Plan decisions merely because they are drafted. At consolidated approval, append individual Plan ledger entries (distinct D-NNN namespace) for accepted §1.5 non-goals, §2 constraints, §3 requirements and §5 choices, using authoritative monotonic IDs; record approval separately. No Story issues or phases-waves.json before explicit approval. Scope freeze, technical evidence, and PR merge are separate gates. Revision 0.2 adds the Designer's brand UI directive and a second-pass review (Appendix C). Revision 0.3 records D-32 and the AX-XIII amendment without expanding beta scope. All other concrete design choices remain proposed.
+Designer delegated staged autonomous drafting (§1–3, §4–5, §6–7, §8, incremental §9). Proposals below are not accepted Plan decisions merely because they are drafted. At consolidated approval, append individual Plan ledger entries (distinct D-NNN namespace) for accepted §1.5 non-goals, §2 constraints, §3 requirements and §5 choices, using authoritative monotonic IDs; record approval separately. No Story issues or phases-waves.json before explicit approval. Scope freeze, technical evidence, and PR merge are separate gates. Revision 0.2 adds the Designer's brand UI directive and a second-pass review (Appendix C). Revision 0.3 records D-32 and the AX-XIII amendment without expanding beta scope. Revision 0.4 applies D-33 to existing requirements, tests and Story 2.2. All other concrete design choices remain proposed.
 
 **Ubiquitous language:** A Realm is a configured inventory-bearing instance; the Sovereign is exactly one Realm assigned authority (SoT/source); each other Realm is a Vassal (reconciliation target). A Strategy is its role-neutral native adapter. Endpoint means an API endpoint, not a Realm. Lowercase source/target terms describe operational direction, not distinct strategy types. Proposed identifiers, configuration keys and REST resource paths use the new vocabulary. AX-XIII separates request initiation from authority: any future authorized Vassal-requested reconciliation must preserve existing jurisdiction, projection, admission, freshness and verification rules. Pull mechanisms are not beta requirements; no new REST operation or trigger is specified here.
 
@@ -84,7 +84,7 @@ Spoolarchy reads one chosen source of truth (SoT) through a role-neutral strateg
 
 | ID | Constraint | Rationale |
 | --- | --- | --- |
-| CP-01 | SoT always wins available membership and known or explicit-clear properties; vassal-local valid unknown-to-source fields remain local. | AX-I, VI, D-31. |
+| CP-01 | The Sovereign determines managed membership, known property values and explicit clears. Preserve valid local values for unknown properties on retained entries. Local values confer no membership. | AX-I, IV, VI, D-31, D-33. |
 | CP-02 | Membership reconciliation limited to configured managed inventory; do not alter vendor catalogs/unrelated data. | AX-IV. |
 | CP-03 | Required target data must be structurally usable; omissions and holds explicit; no fabricated TD, quantity or identity. | AX-V. |
 | CP-04 | Only real initial Bambu Cloud→HueForge E2E is in beta; generic strategy reversal must pass; no direction-specific core. | D-17. |
@@ -131,7 +131,7 @@ EARS requirements are normative **draft proposals** derived from ratified polici
 | R-17 | Unwanted | If correspondence is uncertain, then the system shall hold the affected candidate set, or the entire target when the uncertainty cannot be bounded; report holds and allow only proven independent records to proceed. | [P-10, P-15]; D-19, D-23 |
 | R-18 | Ubiquitous | The system shall project available physical units to product membership when required by vassal granularity, excluding known unavailable units without interpreting unknown weight as depleted; never manufacture quantity, remaining mass or physical units from membership alone. | [P-11]; D-18, D-24 |
 | R-19 | Event-driven | When projecting a known valid or explicitly cleared source property, the system shall apply the authoritative value or clear when representable; if the known value is invalid or contradictory (including conflicting product-level values across authoritative units), hold or omit affected projection rather than silently replace it. | [P-12]; D-21, D-22 |
-| R-20 | Event-driven | When a source property is unknown or unsupported and a confidently matched vassal contains a structurally valid local value, the system shall preserve that value regardless of factual accuracy, provenance or differing reference data, without propagating it to another realm or source. | [P-13]; D-12, D-22, D-31 |
+| R-20 | Event-driven | When projecting a product with established sovereign membership and an unknown or unsupported source property, the system shall preserve a structurally valid local value on the confidently matched Vassal entry regardless of factual accuracy, provenance or differing reference data, without propagating it to any other Realm. | [P-13]; D-12, D-22, D-31, D-33 |
 | R-21 | Optional | Where attributable supplied reference facts establish an otherwise missing or structurally unusable property, the system shall use them only for that vassal projection and never as a competing inventory authority, as a replacement for valid local data, or as a substitute for a known invalid or cleared source value. | [P-14]; D-02, D-22, D-31 |
 | R-22 | Unwanted | If a required property remains absent or structurally unusable, or native projection is unsupported, then the system shall omit the ineligible product from active availability, report the reason, and remove only confidently identified ineligible managed entries when safe; never fabricate values or TD. | [P-14, P-15]; D-02, D-22, D-23 |
 | R-23 | Ubiquitous | The system shall not audit realm-local factual accuracy, offer a trust override, store local provenance history, or implement first-run cleansing/reset behavior; operator cleanup occurs in native tools. | [P-13, P-14]; D-31 |
@@ -140,7 +140,7 @@ EARS requirements are normative **draft proposals** derived from ratified polici
 
 | ID | Type | Requirement | Domain trace |
 | --- | --- | --- | --- |
-| R-24 | Event-driven | When desired eligible and observed managed membership are established, the system shall generate a deterministic plan of create, patch, delete, no-op and hold actions; preserve stable native identity and unrelated data, hold duplicate groups with unresolved native identity or conflicting unknown-to-source local properties, creating/updating before deleting where independent. | [P-15]; D-23, D-24, D-27 |
+| R-24 | Event-driven | When desired eligible and observed managed membership are established, the system shall generate a deterministic plan of create, patch, delete, no-op and hold actions. Plan removal of proven surplus entries even if they carry valid local properties. Preserve stable native identity and unrelated data on retained entries, hold duplicate groups with unresolved native identity or conflicting unknown-to-source local properties, and order independent creates and updates before deletes. | [P-15]; D-23, D-24, D-27, D-33 |
 | R-25 | State-driven | While applying a plan, the system shall verify applicable source and vassal freshness and safe-write preconditions before writes using native conditional operations or proven exclusion where available; advance the expected target state only on verified own effects; if safety cannot be established, hold affected writes and report why. | [P-16]; D-26 |
 | R-26 | Unwanted | If source freshness becomes invalid during a run, then the system shall stop remaining mutations for all vassals; if only target freshness or safety becomes invalid, then stop affected target writes and report actual known or unknown effects. | [P-16, P-19]; D-26, D-27 |
 | R-27 | State-driven | While a finite deterministic plan has remaining operations and its conditions hold, the system shall perform each at most once per plan, confirm or reobserve outcomes against the expected post-operation state, and stop on invalidation, rejection or uncertainty. | [P-17]; D-26, D-27 |
@@ -259,7 +259,9 @@ ReconciliationRun (AG-03)
 | MutationOutcome | confirmed/rejected/indeterminate plus known effects, redacted error code and optional native locator; no unconditional retry. |
 | ReconciliationResult | run_id ephemeral UUID, state, source status, per-target reports, counts, reason codes, verification status, timestamps; current/latest only. |
 
-Known/unknown/clear rules: patch omitted property means unchanged, explicit clear requires native support, known zero distinct from missing; no conversion from invalid known to unknown. Existing structurally valid local property wins over reference when source unknown (including factually inaccurate local TD), with no provenance requirement. Reference fills absent/unusable gaps only for structurally valid representation; cannot silently replace an authoritative invalid/clear. If required field unresolved, omit; if scope or identity unproven, hold. Product-level availability never manufactures a physical spool. Domain model §6.5/6.6 are controlling truth tables (R-16–24).
+**Membership and property authority (D-33).** Derive membership at the Vassal’s granularity from validated sovereign inventory. Evaluate property precedence for supported members, then determine eligibility. A valid local TD can make an owned product eligible for HueForge. It cannot establish ownership or keep a proven surplus product available. Uncertain membership requires a hold. Incomplete source retrieval blocks all Vassal writes.
+
+Known/unknown/clear rules: patch omitted property means unchanged, explicit clear requires native support, known zero distinct from missing; no conversion from invalid known to unknown. On a retained entry, a structurally valid local property wins over reference when source unknown (including factually inaccurate local TD), with no provenance requirement. Reference fills absent/unusable gaps only for structurally valid representation; cannot silently replace an authoritative invalid/clear. If required field unresolved, omit; if scope or identity unproven, hold. Product-level availability never manufactures a physical spool. Domain model §6.5/6.6 are controlling truth tables (R-16–24).
 
 ### 5.2 Role-neutral strategy contract and core
 
@@ -484,9 +486,9 @@ Use three tiers: story unit tests, automated integration/E2E (synthetic and sani
 | IT-03 | Coordinator → scheduler | Controlled clock and blocked mutation: startup/source-change/periodic/manual triggers; one pending flag, busy CRUD/reauth returns 409, read during active mutation is independent/stale or busy, release consumes fresh request; shutdown stops intake; no unbounded retries. | [R-04, R-09, R-10, R-11, R-34] |
 | IT-04 | Bambu transport → observation | Synthetic pages including valid empty, multiple pages, failed/duplicate/inconsistent/over-limit pages, account/scope switch and revision drift between pages and malformed unaccountable vs identifiable missing property; assert complete only with proven termination, expiry explicit. | [R-02, R-12, R-13, R-32, R-37, R-39] |
 | IT-05 | HueForge file strategy → filesystem | Temp library, unrelated vendor/unowned files, create/update/delete, reopen bytes; expected identity preserved; malformed/unsupported native scope blocks, concurrent mismatch/exclusion absent holds; simulate replace failure before/after commit, verify original or confirmed/unknown outcome. | [R-03, R-05, R-15, R-24, R-25, R-27, R-37, R-39] |
-| IT-06 | Identity + granularity → projection | S-01/02/04: same product many units, known exhausted, unknown weight, exact aliases/scoped IDs, similar hue, unbounded ambiguity, proven duplicate targets with conflicting local fields, conflicting source units; one membership, no fabricated quantity; bounded holds only allow independent changes. | [R-16, R-17, R-18, R-24] |
-| IT-07 | Property knowledge → eligibility | S-05/06/13: source known/clear/invalid/unknown/unsupported, local valid inaccurate TD conflicting reference, malformed local, missing required TD, reference conflict; preserve valid local, fill admissible gap only, omit ineligible, no dissemination or trust subsystem. | [R-19, R-20, R-21, R-22, R-23, R-33] |
-| IT-08 | Planner → native intents | Equivalent inputs, shuffled record order, surplus, valid empty, independent create/update/delete then no-op; stable plan, patch only allowed fields, no mutation of held scope, no-op calls zero. | [R-12, R-15, R-17, R-22, R-24, R-29] |
+| IT-06 | Identity + granularity → projection | S-01/02/04: same product many units, known exhausted, unknown weight, exact aliases/scoped IDs, similar hue, unbounded ambiguity, proven duplicate targets with conflicting local fields, conflicting source units; one membership, no fabricated quantity; bounded holds only allow independent changes. Retire units in sequence and verify one product membership until the last available unit retires, then none on a complete observation. | [R-16, R-17, R-18, R-24] |
+| IT-07 | Property knowledge → eligibility | S-05/06/13: source known/clear/invalid/unknown/unsupported, local valid inaccurate TD conflicting reference, malformed local, missing required TD, reference conflict; preserve valid local values on retained entries, fill admissible gap only, omit ineligible, no dissemination or trust subsystem. | [R-19, R-20, R-21, R-22, R-23, R-33] |
+| IT-08 | Planner → native intents | Equivalent inputs, shuffled record order, surplus, valid empty, independent create/update/delete then no-op; stable plan, patch only allowed fields, no mutation of held scope, no-op calls zero. Include a proven surplus entry carrying valid local TD and assert planned removal. | [R-12, R-15, R-17, R-22, R-24, R-29] |
 | IT-09 | Freshness → apply | Injected source change before later target and target edit before mutation; missing reliable exclusion; simulate two own sequential confirmed writes and verify expected revision advances, external mutation between writes stops; no further affected writes, report known/unknown partial effects, verify documented revision or complete reobservation. | [R-25, R-26, R-27, R-28, R-30, R-39] |
 | IT-10 | Mutation outcome → run result | Inject rejection, timeout-after-commit, failed verification, independent target unavailable; no blind replay/rollback, reobserve next run, independent targets continue only with valid source, correct status. | [R-05, R-11, R-15, R-27, R-28, R-30, R-34] |
 | IT-11 | API source CRUD → role-neutral fake | Authorized create/patch/clear/delete with required source If-Inventory-Revision token and capability; invalid/missing (428)/stale (409)/unsupported/unauthorized busy errors no dispatch; success and indeterminate differ; only confirmed source triggers configured reconcile. | [R-03, R-04, R-05, R-06, R-09, R-10, R-19, R-32, R-34, R-37] |
@@ -503,7 +505,7 @@ Use three tiers: story unit tests, automated integration/E2E (synthetic and sani
 | --- | --- | --- | --- |
 | E2E-01 | Authorized headless source CRUD to reconcile | Run service against fixture realms; use REST to add/update/delete source record, manually or configured trigger reconcile. Vassal membership mirrors eligibility, status verified, read-only settings; invalid source and user auth rejected. | [R-01, R-03, R-04, R-06, R-09, R-12, R-14, R-24, R-28, R-31, R-32, R-33, R-34, R-35, R-38] |
 | E2E-02 | Configuration-only reverse | Two compatible fixture realms, run A→B, stop, change only sovereign_id/config role (no code), edit B, run B→A; same CRUD contract and engine, preserves local data and never invents stock. | [R-03, R-14, R-18, R-20, R-29, R-38] |
-| E2E-03 | Mock cloud → real disposable HF files | Use sanitized cloud fixture transport + verified HF test-format library temp path; missing TD/ambiguous/valid local TD, known reference gap, create/update/delete/idempotence; inspect resulting native file and unrelated files byte-identical. | [R-12, R-13, R-15, R-16, R-17, R-18, R-19, R-20, R-21, R-22, R-23, R-24, R-25, R-28, R-29, R-37, R-39] |
+| E2E-03 | Mock cloud → real disposable HF files | Use sanitized cloud fixture transport + verified HF test-format library temp path; missing TD/ambiguous/valid local TD, known reference gap, create/update/delete/idempotence; inspect the resulting native file and verify unrelated files remain byte-identical. For S-01, retire all but one spool and verify one entry with unchanged local TD. Inject a failed page and verify zero writes. With a fresh complete snapshot proving the last spool retired and safe write conditions, verify removal from active inventory and zero writes on repeat. | [R-12, R-13, R-15, R-16, R-17, R-18, R-19, R-20, R-21, R-22, R-23, R-24, R-25, R-28, R-29, R-37, R-39] |
 | E2E-04 | Thin client | Serve UI, sign in with API bearer, view source/realm/settings, CRUD source, manual reconcile, observe run state and omission/hold, simulate provider authorization-required and indeterminate, no direct dest/settings edits; compare REST traces; inspect computed UI token roles, local font loading, keyboard and status; deny external asset calls. | [R-02, R-04, R-06, R-08, R-31, R-32, R-33, R-34, R-35, R-40] |
 | E2E-05 | Stop/recover under failure | Start with valid fixtures; inject incomplete source (no target write), timeout after target write, independent target and later read recovery; restart with no local state; valid empty removes safe managed surplus; stale-source stops subsequent writes. | [R-05, R-07, R-10, R-11, R-12, R-13, R-15, R-25, R-26, R-27, R-28, R-29, R-30, R-34, R-39] |
 | E2E-06 | Distribution parity | Same disposable verified HF native-format directories and production-registered strategy API flow (no test strategy/provider auth) for isolated installed wheel and OCI; assert matching results including token handling, no private state after restart. Validate examples against schema/stack parser before closure; confirm packaged approved brand assets and no private-source access in both distributions. | [R-06, R-07, R-35, R-36, R-40] |
@@ -715,8 +717,8 @@ Sequence W1 → W2 → W3 → W4 → W5 → W6 → W7 → W8 → W9. Co-producti
 **Implementation Steps:**
 
 1. Implement core/identity.py assess_identity(source,target,aliases) exact evidence, collision and candidate-hold bounds; distinguish independent unmatched records from uncertainty; no fuzzy matching or native ID crossing.
-2. Implement core/projection.py project(source,target,capabilities,references,assessment) aggregate physical availability to product membership; knowledge precedence per §5.1, admissible local preserved, exact attributable references fill gaps, invalid/clear source never silently repaired, missing TD omission, no invented spools, no local trust.
-3. Implement core/plan.py plan(projection,target,assessment) deterministic create/patch/delete/no-op/hold sorted by operation/key/locator; no deletion outside managed scope or ambiguous set, preserve unrelated fields/native locator. Pure functions, no provider import or transport.
+2. Implement core/projection.py project(source,target,capabilities,references,assessment) aggregate physical availability to product membership; knowledge precedence per §5.1, admissible local preserved on retained entries, exact attributable references fill gaps, invalid/clear source never silently repaired, missing TD omission, no invented spools, no local trust.
+3. Implement core/plan.py plan(projection,target,assessment) deterministic create/patch/delete/no-op/hold sorted by operation/key/locator; exclude out-of-scope records and hold ambiguous matches. Preserve unrelated fields and native locators on retained entries. A local value cannot keep a proven surplus entry active. Pure functions, no provider import or transport.
 
 **Test Procedures:**
 
@@ -732,8 +734,8 @@ Sequence W1 → W2 → W3 → W4 → W5 → W6 → W7 → W8 → W9. Co-producti
 
 **Acceptance Criteria:**
 
-- [ ] IT-06/07 pass including S-01/02/04/05/06/13; exact identity, granularity, omitted data, local TD preservation/no dissemination and no trust policy. [R-16, R-17, R-18, R-19, R-20, R-21, R-22, R-23]
-- [ ] IT-08 passes with deterministic ordered scoped changes, validated empty and no-op, no provider imports or role branches. [R-12, R-15, R-24, R-29]
+- [ ] IT-06/07 pass including S-01/02/04/05/06/13; exact identity, granularity, omitted data, one product membership with local TD preserved and isolated while any spool remains available and no trust policy. [R-16, R-17, R-18, R-19, R-20, R-21, R-22, R-23]
+- [ ] IT-08 passes with deterministic ordered scoped changes, validated empty, removal of proven surplus despite local TD, and no-op on repeat. The planner has no provider imports or role branches. [R-12, R-15, R-24, R-29]
 
 #### Story 2.3: Implement Bambu Cloud strategy with verified native access and capability mapping
 
@@ -990,7 +992,7 @@ Unresolved facts are listed §5.N, not missing requirements. Review any new deci
 
 | Domain scenario | Verification |
 | --- | --- |
-| S-01 Product/multiple units | IT-06, E2E-03 |
+| S-01 Product membership through last spool retirement | IT-06, E2E-03 |
 | S-02 Zero/unknown/invalid | IT-06, IT-07 |
 | S-03 Source failure vs empty | IT-04, IT-08, E2E-05 |
 | S-04 Ambiguous hue | IT-06, E2E-03 |
@@ -1263,14 +1265,14 @@ Draft planned verification, not test results. Evidence/status remains Pending un
 | R-19 | Authoritative knowledge | §3; P-12; D-21,D-22 | §8 Story 2.1 AC-2 | Test / inspection per AC | Pending |
 | R-19 | Authoritative knowledge | §3; P-12; D-21,D-22 | §8 Story 2.2 AC-1 | Test / inspection per AC | Pending |
 | R-19 | Authoritative knowledge | §3; P-12; D-21,D-22 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31 | §6 IT-07 | Integration | Pending |
-| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31 | §6 E2E-02 | E2E | Pending |
-| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31 | §6 E2E-03 | E2E | Pending |
-| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31 | §6 MV-03 | Manual | Pending |
-| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31 | §6 MV-05 | Manual | Pending |
-| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31 | §8 Story 2.2 AC-1 | Test / inspection per AC | Pending |
-| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31 | §8 Story 2.4 AC-2 | Test / inspection per AC | Pending |
-| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31 | §8 Story 4.1 AC-1 | Test / inspection per AC | Pending |
+| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31,D-33 | §6 IT-07 | Integration | Pending |
+| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31,D-33 | §6 E2E-02 | E2E | Pending |
+| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31,D-33 | §6 E2E-03 | E2E | Pending |
+| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31,D-33 | §6 MV-03 | Manual | Pending |
+| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31,D-33 | §6 MV-05 | Manual | Pending |
+| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31,D-33 | §8 Story 2.2 AC-1 | Test / inspection per AC | Pending |
+| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31,D-33 | §8 Story 2.4 AC-2 | Test / inspection per AC | Pending |
+| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31,D-33 | §8 Story 4.1 AC-1 | Test / inspection per AC | Pending |
 | R-21 | Attributable reference gaps | §3; P-14; D-02,D-22,D-31 | §6 IT-07 | Integration | Pending |
 | R-21 | Attributable reference gaps | §3; P-14; D-02,D-22,D-31 | §6 E2E-03 | E2E | Pending |
 | R-21 | Attributable reference gaps | §3; P-14; D-02,D-22,D-31 | §6 MV-03 | Manual | Pending |
@@ -1292,18 +1294,18 @@ Draft planned verification, not test results. Evidence/status remains Pending un
 | R-23 | No factual trust audit | §3; P-13,P-14; D-31 | §8 Story 2.2 AC-1 | Test / inspection per AC | Pending |
 | R-23 | No factual trust audit | §3; P-13,P-14; D-31 | §8 Story 2.4 AC-2 | Test / inspection per AC | Pending |
 | R-23 | No factual trust audit | §3; P-13,P-14; D-31 | §8 Story 4.1 AC-2 | Test / inspection per AC | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27 | §6 IT-05 | Integration | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27 | §6 IT-06 | Integration | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27 | §6 IT-08 | Integration | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27 | §6 IT-12 | Integration | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27 | §6 E2E-01 | E2E | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27 | §6 E2E-03 | E2E | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27 | §6 MV-03 | Manual | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27 | §6 MV-05 | Manual | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27 | §8 Story 2.2 AC-2 | Test / inspection per AC | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27 | §8 Story 2.4 AC-1 | Test / inspection per AC | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27 | §8 Story 2.5 AC-1 | Test / inspection per AC | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
+| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §6 IT-05 | Integration | Pending |
+| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §6 IT-06 | Integration | Pending |
+| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §6 IT-08 | Integration | Pending |
+| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §6 IT-12 | Integration | Pending |
+| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §6 E2E-01 | E2E | Pending |
+| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §6 E2E-03 | E2E | Pending |
+| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §6 MV-03 | Manual | Pending |
+| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §6 MV-05 | Manual | Pending |
+| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §8 Story 2.2 AC-2 | Test / inspection per AC | Pending |
+| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §8 Story 2.4 AC-1 | Test / inspection per AC | Pending |
+| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §8 Story 2.5 AC-1 | Test / inspection per AC | Pending |
+| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
 | R-25 | Freshness/safe preconditions | §3; P-16; D-26 | §6 IT-05 | Integration | Pending |
 | R-25 | Freshness/safe preconditions | §3; P-16; D-26 | §6 IT-09 | Integration | Pending |
 | R-25 | Freshness/safe preconditions | §3; P-16; D-26 | §6 IT-15 | Integration | Pending |
