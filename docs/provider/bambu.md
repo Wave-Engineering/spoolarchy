@@ -1,0 +1,44 @@
+# Bambu Cloud investigation · Story 1.2
+
+**Blocked for live use (Q-09, Q-14, Q-16).** On 2027-01-01 we compared an operator-supplied MakerWorld inventory export with Bambu Studio 2.9.2.65 source. We did not access an account, obtain credentials, send requests to the service or create test records. No remote changes require cleanup. None of the findings authorizes dispatch by a production Strategy.
+
+## Read evidence
+
+The operator previously obtained an authenticated inventory page using `GET /api/v1/design-user-service/my/filament/v2?offset=0&limit=100` on makerworld.com. We examined the saved JSON body only. It contains a single root key, `hits`, with an array of objects. There is no recorded response header, pagination termination marker, account identity, total or scope revision in this artifact. A saved export might omit information from the original response.
+
+| Fields in the supplied records | Observed JSON types | Handling |
+| --- | --- | --- |
+| id, createdAt, updatedAt, status, colorType | integer | IDs were distinct in the sample. Retain exact integers scoped to an account. Record timestamps do not authenticate a snapshot. |
+| filamentId, filamentVendor, filamentType, filamentName, trayIdName, category, color | string | Preset IDs recur. A product needs additional evidence of variant and color. Color strings included six and eight hex digits with varying prefixes. |
+| colors | string array or null | Preserve multiple colors. No single-color approximation. |
+| depleted, isSupport, inPrinter | boolean | Validate lifecycle and availability semantics before use. |
+| netWeight, totalNetWeight | integer or null | Null occurs on records with depleted=false. Never infer exhaustion from missing weight. |
+| createType, RFID, note, devId, amsSn, slotId | string | Exclude user text and device identifiers from diagnostics. |
+| displayName, deviceName | string or null | Payload data only. |
+| amsId, amsType | integer or null | No identity or ownership inference. |
+
+This describes a sample, without assuming field presence across versions. The tests use a deliberately narrow, synthetic subset. No provider error body was captured.
+
+## Client evidence and limits
+
+Bambu Studio [v02.09.02.65 cloud sync](https://github.com/bambulab/BambuStudio/blob/7aff212e8ab491fb29065973e65de5e5fe0918b8/src/slic3r/GUI/fila_manager/wgtFilaManagerCloudSync.cpp#L353-L376) describes a list with total and hits. Its [record mapping](https://github.com/bambulab/BambuStudio/blob/7aff212e8ab491fb29065973e65de5e5fe0918b8/src/slic3r/GUI/fila_manager/wgtFilaManagerCloudSync.cpp#L168-L240) distinguishes spool ID from preset ID and treats weights as nullable grams. The [cloud client](https://github.com/bambulab/BambuStudio/blob/7aff212e8ab491fb29065973e65de5e5fe0918b8/src/slic3r/GUI/fila_manager/wgtFilaManagerCloudClient.cpp#L53-L233) dispatches via NetworkAgent. Method names and request shapes below are client-side evidence only. NetworkAgent may use a different service contract from the web export.
+
+| Operation | Source evidence | Gate to enable |
+| --- | --- | --- |
+| Connect | Client checks login. The operator uses Google SSO. | No verified third-party authorization flow, session renewal, expiry signal or stable owner lookup. Require a supported flow or authorized short-lived credential in memory, expected owner validation at access and reauth, and no account switch during a run. Never request Google credentials. |
+| List | GET with offset and limit (client defaults 0 and 20) plus optional filters. | Prove scope, complete pagination, empty case, ordering and consistency under concurrent change. |
+| Create | POST with serialized spool fields. | Confirm native locator, resulting record and absence of unexpected changes in an authorized disposable scope. |
+| Update | PUT with numeric id in body. | Verify allowed fields, omission vs clear, concurrency preconditions, identity and unrelated data by readback. |
+| Delete | DELETE accepts groups of IDs or RFIDs in the client. | Establish safe single-record targeting using native ID, removal semantics and verified post-state. Never infer a batch operation is safe. |
+| Failure | Client distinguishes unavailable agent, missing login and non-success return codes. | Capture sanitized error categories and expiry behavior. A timeout after dispatch remains indeterminate. Never automatically retry mutations. |
+
+## Decision procedure for a future controlled run
+
+1. Require explicit operator authorization for a disposable account or identified test records. Verify expected owner and exact scope. Establish a trustworthy revision or documented quiescent window with verifiable exclusion before mutations. Keep all secrets local to the session.
+2. Within configured bounds, verify offset progression, unique scoped IDs, accountable records, documented termination and agreement with any native count. Require stable snapshot semantics or evidenced quiescence and coherent repeat observation. A short page, repeated identical result or count alone cannot prove completeness. An invalid page, scope change, duplicate ID, drift or ambiguous termination blocks all Vassal writes. Exercise empty cases synthetically unless an isolated empty account is available.
+3. Test one create, update and delete, including fresh preconditions and readback after each confirmed change. Verify unrelated records remain unchanged. Exercise timeout and drift with mocks. Stop on an uncertain outcome and reobserve before any further intentional action. Record redacted outcomes and remaining test effects.
+4. Until these gates pass, report access or capability unavailable. Neither a list with zero hits nor an error is sufficient to authorize removal.
+
+## Fixtures
+
+`tests/fixtures/bambu/page.json` models the observed hits-only envelope. The empty page intentionally carries no completeness proof. `faults.json` describes test-harness events, with no claim about native status codes or wire error schema. These fixtures support future IT-04 and IT-15 work. MV-02 still needs controlled live evidence.
