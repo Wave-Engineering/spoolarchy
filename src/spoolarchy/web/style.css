@@ -1,0 +1,141 @@
+/* System-only preview until an approved web export supplies these roles. */
+:root {
+  color-scheme: dark;
+  --page: Canvas;
+  --text: CanvasText;
+  --muted: color-mix(in srgb, CanvasText 72%, Canvas);
+  --panel: color-mix(in srgb, CanvasText 4%, Canvas);
+  --raised: color-mix(in srgb, CanvasText 10%, Canvas);
+  --divider: color-mix(in srgb, CanvasText 20%, Canvas);
+  --outline: color-mix(in srgb, CanvasText 55%, Canvas);
+  --active: CanvasText;
+  --on-active: Canvas;
+  --body: system-ui, sans-serif;
+  --mono: ui-monospace, monospace;
+  --small: 0.875rem;
+  --title: 1.25rem;
+  --xs: 0.25rem;
+  --sm: 0.5rem;
+  --md: 1rem;
+  --lg: 1.5rem;
+  --gutter: clamp(var(--md), 3vw, 3rem);
+  --corner: 0.45rem;
+  --target: 2.75rem;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  font: 1rem/1.5 var(--body);
+  color: var(--text);
+  background: var(--page);
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, p, pre { margin: 0; }
+h1, h2 { font-size: var(--title); letter-spacing: -0.02em; }
+h2 { margin-inline-end: auto; }
+small, .badge, table { font-size: var(--small); }
+pre, code { font-family: var(--mono); white-space: pre-wrap; }
+.muted, .disclosure { color: var(--muted); }
+.frame { width: min(100%, 92rem); margin-inline: auto; padding: var(--gutter); }
+.masthead { border-bottom: 1px solid var(--divider); }
+.masthead .frame { padding-block: var(--md); }
+.disclosure { margin-inline-start: auto; }
+.actions, #details form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sm);
+}
+.actions > *, #details form > * { min-width: 0; max-width: 100%; }
+.panel, dialog {
+  border: 1px solid var(--divider);
+  border-radius: var(--corner);
+  padding: clamp(var(--md), 2vw, var(--lg));
+  background: var(--panel);
+  color: var(--text);
+}
+#console, #login-form, dialog form { display: grid; grid-template-columns: 100%; gap: var(--md); }
+#login-form { max-width: 28rem; margin: 12vh auto var(--lg); }
+#login-form label { margin-bottom: calc(-1 * var(--sm)); }
+#login-form small { text-align: center; }
+#status:not(:empty), .notice, .error {
+  background: var(--raised);
+  border-inline-start: var(--xs) solid var(--outline);
+  padding: var(--sm) var(--md);
+}
+#status:not(:empty) { margin-bottom: var(--md); }
+.error, .danger { font-weight: bold; }
+.panel > * + *, #editor > * + *, #settings > * + * { margin-block-start: var(--md); }
+#details > * + *, #run-status > * + *, details > * + * { margin-block-start: var(--sm); }
+
+input, button, select, textarea {
+  min-height: var(--target);
+  max-width: 100%;
+  border-radius: var(--corner);
+  border: 1px solid var(--outline);
+  font: inherit;
+  color: var(--text);
+  padding: var(--sm) var(--md);
+  background: var(--page);
+}
+input::placeholder { color: var(--muted); }
+#search { flex: 1 1 15rem; }
+button, summary { cursor: pointer; font-weight: 600; }
+button { background: var(--raised); }
+.quiet { background: transparent; }
+.primary, button[aria-current="page"] {
+  background: var(--active);
+  color: var(--on-active);
+  border-color: var(--active);
+}
+button:disabled {
+  cursor: not-allowed;
+  background: var(--panel);
+  color: var(--muted);
+  border-style: dashed;
+}
+summary { padding-block: var(--sm); }
+summary small { margin-inline-start: var(--sm); font-weight: normal; }
+button:enabled:hover, summary:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.skip {
+  position: absolute;
+  top: var(--md);
+  left: var(--md);
+  background: var(--active);
+  color: var(--on-active);
+  padding: var(--sm);
+}
+.skip:not(:focus) { transform: translateY(-200%); }
+.badge {
+  display: inline-block;
+  background: var(--raised);
+  padding: var(--xs) var(--sm);
+  border-radius: var(--corner);
+}
+#inventory { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: start; }
+th, td {
+  padding: var(--sm) var(--md);
+  min-width: 8rem;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--divider);
+}
+th, tbody tr:is(:hover, :focus-within) { background: var(--raised); }
+table button { margin: var(--xs); }
+dialog { width: min(36rem, 92vw); max-height: 90dvh; }
+dialog::backdrop { background: color-mix(in srgb, Canvas 85%, transparent); }
+dialog label { display: grid; gap: var(--xs); }
+dialog fieldset { min-width: 0; border: 1px solid var(--outline); }
+@media (max-width: 36rem) {
+  .disclosure { flex-basis: 100%; }
+  h2, #search { flex-basis: 100%; }
+  #login-form { margin-top: var(--lg); }
+  .actions button { flex-grow: 1; }
+}
+@media (forced-colors: active) {
+  button[aria-current="page"] { border: 3px double ButtonText; }
+}

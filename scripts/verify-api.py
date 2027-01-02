@@ -63,6 +63,11 @@ filaments_dir = {json.dumps(str(target))}
                     time.sleep(0.1)
             else:
                 raise AssertionError("installed server startup timeout")
+            for path in ("/", "/style.css", "/app.js"):
+                asset = api.get(path)
+                assert asset.status_code == 200 and asset.content
+                assert "default-src 'none'" in asset.headers["content-security-policy"]
+                assert token not in asset.text
             assert api.get("/api/v1/settings").status_code == 401
             api.headers["Authorization"] = f"Bearer {token}"
             for path in ("settings", "realms", "openapi.json", "reconciliations/current"):

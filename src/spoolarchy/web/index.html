@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Spoolarchy · Inventory console</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to console</a>
+  <header class="masthead">
+    <div class="frame actions">
+      <h1>Spoolarchy</h1>
+      <span class="muted">Inventory console</span>
+      <small class="disclosure">Brand export pending</small>
+    </div>
+  </header>
+  <main id="main" class="frame" tabindex="-1">
+    <p id="status" role="status" aria-atomic="true"></p>
+    <noscript>This console requires JavaScript. The operator API also works with curl.</noscript>
+    <form id="login-form" class="panel" method="post" autocomplete="off">
+      <h2>Operator access</h2>
+      <p id="token-help" class="muted">Enter the API token configured for this Spoolarchy
+        service. Keep provider credentials separate.</p>
+      <label for="token">Operator token</label>
+      <input id="token" type="password" required maxlength="4096" autocomplete="off"
+             aria-describedby="token-help token-lifetime" spellcheck="false">
+      <button type="submit" class="primary">Sign in</button>
+      <small class="muted" id="token-lifetime">Reloading this page clears your session.</small>
+    </form>
+    <div id="console" hidden>
+      <section class="panel" aria-labelledby="reconciliation">
+        <div class="actions">
+          <h2 id="reconciliation">Reconciliation</h2>
+          <button id="run" type="button" class="primary">Reconcile now</button>
+          <button id="logout" type="button" class="quiet">Sign out</button>
+        </div>
+        <div id="run-status"></div>
+      </section>
+      <section class="panel" aria-labelledby="stock">
+        <div class="actions">
+          <h2 id="stock">Inventory</h2>
+          <nav id="realms" class="actions" aria-label="Realms"></nav>
+        </div>
+        <div id="details"></div>
+        <div class="actions">
+          <label for="search">Search</label>
+          <input id="search" type="search" placeholder="Name or native ID" autocomplete="off">
+          <button id="refresh" type="button">Refresh inventory</button>
+          <button id="create" type="button" class="primary" hidden>Add filament</button>
+        </div>
+        <div id="inventory" tabindex="0" role="region" aria-label="Inventory results"></div>
+      </section>
+      <details class="panel">
+        <summary>Settings <small class="muted">Read only</small></summary>
+        <div id="settings"></div>
+      </details>
+    </div>
+    <dialog id="editor" aria-label="Filament"></dialog>
+  </main>
+</body>
+</html>
