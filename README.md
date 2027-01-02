@@ -32,6 +32,8 @@ See [prerequisites](docs/prerequisites.md), [architecture](docs/architecture.md)
 
 *Long live the Spoolarchy.*
 
+See the [beta roadmap](docs/beta-roadmap.md) for the remaining native trials and acceptance criteria.
+
 ## Try the diagnostic build
 
 Run `make check-config` to validate the synthetic example. See the
