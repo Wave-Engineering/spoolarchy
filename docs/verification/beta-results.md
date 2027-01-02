@@ -128,3 +128,20 @@ of incomplete evidence.
 | P3 | Partial | REST, preview and diagnostic artifacts exercised. Branded delivery outstanding. |
 | P4 | Blocked | Native and brand acceptance incomplete. |
 | Global | Blocked | Keep the beta plan open. No release, publication or deployment. |
+
+## Field trial follow-up
+
+[Keyboard CI](https://github.com/Wave-Engineering/spoolarchy/actions/runs/53266853901)
+verified the preview on desktop and narrow layouts with row-specific
+accessible names, keyboard cancellation and focus restoration. Minimum
+sampled text contrast was 9.17:1 and sampled keyboard focus contrast was
+17.22:1. The expanded set of samples differs from Wave 9. MV-04 remains
+partial pending approved assets and manual inspection.
+
+The [cloud comparison](../provider/bambu.md) reproduced the expected
+no-change and one-note delta on temporary copies of a historical export.
+The [library comparison](../provider/hueforge.md) distinguished identical
+trees from an alternate historical personal file and reported unchanged
+neighbors. Neither exercise used the current native applications. The new
+browser baseline and regression trial strengthen refusal evidence without
+changing the release decision.

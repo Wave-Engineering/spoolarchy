@@ -66,3 +66,50 @@ remains disabled.
 - Create, update and delete return `unsupported_operation` before filesystem
   access, even with a matching revision. No write path is registered. The
   disposable replacement probes above remain separate from this Strategy.
+
+## Field trial · 2027-01-02
+
+The [0.9.4 community library notes](https://devlog.thehueforge.com/p/hueforge-094-release-notes)
+describe subscriptions and background updates. The [official example](https://github.com/thehueforge/hueforge-community-library-example)
+uses a published manifest and an example record with `Owned` false. Neither
+source establishes personal ownership, conditional edits or removal semantics.
+The [public plugin API announcement](https://devlog.thehueforge.com/p/is-colordrop-about-to-be-the-new)
+describes a planned release. This review did not find a supported personal
+library write contract. No feed was published or plugin installed.
+
+### Compare saved snapshots for MV-03
+
+Use isolated, offline **copies** of the entire disposable `Filaments` directory
+on Linux. Close HueForge after saving and before each capture. Keep snapshots
+outside the checkout. Make one native change at a time and separately record
+what the UI shows after reopening. Compare baseline to saved and saved to
+reopened snapshots from the repository root.
+
+```bash
+python3 -I scripts/compare-hueforge.py "$baseline" "$saved"
+python3 -I scripts/compare-hueforge.py "$saved" "$reopened"
+```
+
+Each variable names a distinct directory containing the library files.
+The tool reads files and prints aggregate JSON to stdout. It never emits row
+IDs, filenames, tags, personal field values or hashes. It compares file bytes
+by SHA-256, counts UUID additions and removals separately for personal and
+unowned libraries and summarizes fields changed on retained rows. Multiple
+unknown keys on one changed row count once under `other`. A byte change
+without a row change can indicate reordering, formatting or top-level edits.
+A missing library is reported as null, with no inferred row delta. Independently
+check identity, exact expected values, permissions and related settings.
+
+Exit 0 means comparison succeeded, even if unexpected differences occurred.
+Exit 2 indicates unusable inputs. Use ordinary, static, non-overlapping
+copies with no links, at most 10,000 entries, 32 nested directory levels,
+16 MiB per file and 256 MiB total per snapshot. At least one personal or
+unowned library must exist per snapshot. Duplicate JSON keys, non-finite
+numbers and ambiguous UUIDs in either of those libraries prevent comparison.
+The tool does not attest completeness, product identity or writer exclusion.
+
+Synthetic rehearsal in `tests/integration/test_hueforge_comparison.py`
+detected an added personal UUID, a retained row with changed TD, tags and
+extra metadata, removal from the unowned file and a whitespace-only vendor
+edit. Both copies remained byte-identical to their pre-comparison state.
+Native reopen and CephFS evidence remain outstanding.
