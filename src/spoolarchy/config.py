@@ -20,7 +20,7 @@ class Triggers(Frozen):
     startup: StrictBool = False
     on_source_change: StrictBool = False
     periodic: StrictBool = False
-    interval_seconds: Positive = 300
+    interval_seconds: Positive = Field(default=300, ge=30)
 
 
 class Limits(Frozen):

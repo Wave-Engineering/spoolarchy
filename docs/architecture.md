@@ -41,3 +41,19 @@ The coordinator entry point `build_plan` validates each observation against its 
 A product key uses a common comparison namespace. Unmapped, differing namespaces are held conservatively. Physical units require exact shared unit evidence to project to other units. Available spools aggregate to one product when appropriate, without transferring mass. Conflicting facts, unresolved duplicate groups and unknown availability cause holds. A known product without a required property is omitted when neither the authoritative data, retained local value nor attributable reference can supply it. Explicit clears outrank local and reference values.
 
 Actions sort by operation, product, locator and shared unit key. Creates and patches precede removals. A plan binds both observation revisions. It never authorizes a write by itself. IT-06 through IT-08 cover synthetic retirement, isolated local TD and replay to a no-op. Native execution and freshness checks remain separate work.
+
+### Runtime admission
+
+One InventoryService owns the process-local coordinator and Strategy instances.
+Startup connects the configured realms. Each reauthorization revokes admission
+to that realm before contacting its adapter. A failed handshake leaves even a
+previously usable session blocked until a successful reconnect. Reads and
+Sovereign edits share admission with reconciliation. Concurrent triggers fold
+into one pending fresh run while direct operations report busy.
+
+Execution takes one Sovereign observation and visits Vassals in ID order.
+Each target is planned independently. Before dispatch the service checks
+freshness, then verifies each effect against a fresh observation before
+advancing its precondition. A failed target stops locally. Lost source
+freshness prevents subsequent dispatch. Only the active and most recent
+reports live in memory. Shutdown stops admission and drains active work.
