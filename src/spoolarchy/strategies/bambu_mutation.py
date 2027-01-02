@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ..config import Limits
 from ..models import MutationOutcome, NativeRecordIdentity, Scope, WritePrecondition
-from .bambu_cloud import ReadPage, Spool, read_pages
+from .bambu_cloud import PAGE_SIZE, ReadPage, Spool, read_pages
 
 
 class NewSpool(BaseModel):
@@ -63,11 +63,14 @@ class CloudMutations:
         if pre.scope != self.scope:
             return MutationOutcome(status="rejected", reason="stale_snapshot")
         before = await read_pages(self.read_page, self.scope, self.limits)
+        if "authorization_required" in before.issues:
+            return MutationOutcome(status="rejected", reason="authorization_required")
         if before.issues or before.observed != pre:
             return MutationOutcome(status="rejected", reason="stale_snapshot")
         expected = {row.id: row for row in before.rows}
         if isinstance(change, NewSpool):
-            if len(expected) >= self.limits.max_records:
+            capacity = min(self.limits.max_records, PAGE_SIZE * self.limits.max_pages)
+            if len(expected) >= capacity:
                 return MutationOutcome(status="rejected", reason="unsafe_write")
         else:
             old = expected.get(change.id)
