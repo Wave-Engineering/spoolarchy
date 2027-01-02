@@ -18,7 +18,7 @@ uv run --locked spoolarchy --version
 make ci
 ```
 
-The last command runs the same checks as GitHub Actions. It writes test and coverage XML to `reports/`, builds the wheel and source distribution in `dist/`, and verifies the wheel in a disposable environment. No provider account is needed.
+The last command runs the local portion of GitHub Actions. It writes test and coverage XML to `reports/`, builds the wheel and source distribution in `dist/`, and verifies the wheel in a disposable environment. No provider account is needed.
 
 See [prerequisites](docs/prerequisites.md), [architecture](docs/architecture.md) and [provider evidence](docs/provider-evidence.md). Code is licensed under [Apache-2.0](LICENSE).
 
@@ -31,3 +31,17 @@ See [prerequisites](docs/prerequisites.md), [architecture](docs/architecture.md)
 - [Workflow experiment journal](docs/WORKFLOW-EXPERIMENT-JOURNAL.md) — observations from adapting the Wave Engineering SDLC workflow to another agent environment.
 
 *Long live the Spoolarchy.*
+
+## Try the diagnostic build
+
+Run `make check-config` to validate the synthetic example. See the
+[operator guide](docs/operator-guide.md) for token setup, local startup and
+curl examples. The [deployment checks](docs/verification/deployment.md)
+cover the read-only container and single-replica example. Neither requires
+a production account. See [web identity](docs/ui-brand.md) for the pending
+export and its verification requirements.
+
+GitHub CI also runs the browser trial, image smoke and Swarm syntax check.
+The synthetic browser fixture is excluded from the installed package.
+A passing build does not establish that a running native application has
+saved, reloaded or accepted its inventory.

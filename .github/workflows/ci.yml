@@ -30,3 +30,5 @@ jobs:
             reports/coverage.xml
             dist/*.whl
             dist/*.tar.gz
+            reports/browser/*.png
+            reports/SHA256SUMS

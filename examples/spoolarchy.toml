@@ -1,0 +1,27 @@
+# Synthetic diagnostics only. Use a disposable HueForge directory.
+sovereign_id = "cloud"
+
+[server]
+host = "127.0.0.1"
+port = 8080
+
+[triggers]
+startup = false
+on_source_change = false
+periodic = false
+interval_seconds = 300
+
+[references]
+files = ["td-facts.json"]
+
+[[realms]]
+id = "cloud"
+strategy = "bambu_cloud"
+[realms.settings]
+expected_account_id = "example-account"
+
+[[realms]]
+id = "local"
+strategy = "hueforge"
+[realms.settings]
+filaments_dir = "/data/Filaments"
