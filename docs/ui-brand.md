@@ -29,3 +29,14 @@ computed styles, responsive keyboard focus, 4.5:1 body text contrast and
 3:1 large text and relevant UI contrast in each state. Retain sanitized
 screenshots and network traces for the reviewed artifact. A matching digest
 alone does not establish permission or accessibility.
+
+## System preview rehearsal
+
+The [browser trial](../scripts/verify-browser.py) records desktop and narrow
+fixture screenshots. It checks keyboard traversal, row-specific accessible
+names, dialog descriptions, cancellation and focus after the table refreshes.
+It samples rendered text over its ancestor backgrounds in the source,
+dialog, Vassal and expired-access views, plus a visible keyboard outline.
+The calculation assumes solid CSS colors. Gradients, actual font loading,
+assistive technology behavior and the full visual review still need
+independent checks on the approved export.
