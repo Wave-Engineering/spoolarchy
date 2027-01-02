@@ -92,7 +92,7 @@ class _ConnectionChanged(Exception):
 class BambuCloudStrategy:
     """The caller owns the authorized reader. Only counted, attested reads can complete."""
 
-    def __init__(self, scope: Scope, limits: Limits, read_page: ReadPage) -> None:
+    def __init__(self, scope: Scope, limits: Limits, read_page: ReadPage | None = None) -> None:
         self._scope = scope
         self._limits = limits
         self._read: ReadPage | None = read_page

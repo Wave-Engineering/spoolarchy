@@ -9,7 +9,7 @@ Record sanitized findings and explicit limitations here. Only synthetic fixtures
 
 ## Registry gate
 
-Story 2.1 accepts the intended account or library directory for offline validation only. Both native factories remain disabled. A successful configuration check proves neither account binding nor writer exclusion. The in-memory Strategy exists only in the test suite.
+Story 2.1 accepts the intended account or library directory for offline validation only. Offline validation constructs no adapters. The serving registry exposes a disconnected cloud Strategy and diagnostic local reader. Both writers remain disabled. A successful configuration check proves neither account binding nor writer exclusion. The in-memory Strategy exists only in the test suite.
 
 ## Joint adapter trial · IT-15
 

@@ -9,6 +9,7 @@ if (( ${#wheels[@]} != 1 || ${#sdists[@]} != 1 )); then
     exit 1
 fi
 
+smoke="$PWD/scripts/verify-api.py"
 temp=$(mktemp -d)
 trap 'rm -rf -- "$temp"' EXIT
 uv export --locked --no-dev --no-emit-project --output-file "$temp/runtime.txt" >/dev/null
@@ -26,5 +27,6 @@ uv pip check --python "$python"
     # Test-only Strategies must never be installed in the runtime package.
     "$python" -I -c 'from importlib.metadata import files; assert all(p.name != "fake_strategy.py" for p in files("spoolarchy"))'
     [[ "$actual" == "spoolarchy $expected" ]]
+    "$python" -I "$smoke"
     echo "Verified installed wheel: $actual"
 )
