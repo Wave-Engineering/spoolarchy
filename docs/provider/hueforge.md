@@ -40,3 +40,29 @@ Never match by UUID alone across files or assume a global primary key. Require s
 - If testing a host route, confirm the supported API version, authorization, read consistency, mutation preconditions, cancellation and timeout handling. Establish how deletion differs from import or merge. Never bypass consent.
 - For a file fallback, close HueForge and establish enforceable exclusive write access across every client for the entire operation. Demonstrate interference detection and revocation on the intended mount. Validate resolved paths, ownership, permissions, ACLs, fsync, same-filesystem replacement and recovery after failure. Recheck the expected revision under exclusion and verify the actual delta. Reopen in HueForge only after releasing the maintenance window.
 - Repeat on the actual CephFS deployment if proposed. A local rename probe cannot establish multi-host exclusion. Keep the Strategy read-only when safety is unproven and block beta readiness if mandatory capabilities cannot be shown. No native or mounted-library changes were performed here.
+
+## Read-only Strategy trial · Story 2.4
+
+Run `uv run --locked pytest tests/unit/test_hueforge.py tests/unit/test_hueforge_evidence.py`
+on Linux. The tests use temporary copies of synthetic libraries. Production activation
+remains disabled.
+
+- `HueForgeStrategy` accepts a HueForge Realm definition and optional runtime limits.
+  `connect(None)` checks the personal file without credentials. Each observation
+  reopens that file under the resolved directory, refuses redirected paths and
+  non-regular or multiply linked files, and checks for changes during the read.
+  The diagnostic reader limits input to 16 MiB and the configured record count.
+  A timeout stops waiting for the read. A blocked filesystem call may still finish
+  in its worker thread.
+- Owned records expose a Realm-scoped UUID and their native fields. A missing TD
+  is unknown. Explicit null, boolean, text and nonpositive TD values are invalid.
+  Invalid JSON, duplicate object keys or UUIDs, out-of-scope rows and unreadable
+  files fail the observation without publishing partial records. An empty array
+  still yields an incomplete observation.
+- Every result has `complete=false`. Product correspondence remains unresolved
+  and records stay unmanaged pending native verification. SHA-256 covers every
+  byte including tags, unknown fields and formatting. A changed digest means
+  stale. Equal bytes or an unavailable reread leave host freshness unknown.
+- Create, update and delete return `unsupported_operation` before filesystem
+  access, even with a matching revision. No write path is registered. The
+  disposable replacement probes above remain separate from this Strategy.

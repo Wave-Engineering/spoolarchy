@@ -10,3 +10,19 @@ Record sanitized findings and explicit limitations here. Only synthetic fixtures
 ## Registry gate
 
 Story 2.1 accepts the intended account or library directory for offline validation only. Both native factories remain disabled. A successful configuration check proves neither account binding nor writer exclusion. The in-memory Strategy exists only in the test suite.
+
+## Joint adapter trial · IT-15
+
+Run `uv run --locked pytest -q tests/integration/test_provider_contract.py` on
+Linux. The test injects a counted synthetic Bambu reader and opens a disposable
+HueForge personal library. Both use the common Strategy interface in each role.
+It checks scoped native IDs, explicit refusals for all three mutations, unchanged
+fixture bytes and planner holds on incomplete observations. A second cloud
+read exercises loss of completeness after an earlier successful observation.
+
+In a separate offline trial, the diagnostic reader accounted for every row of
+a historical personal library. The historical MakerWorld export lacked scope,
+revision and termination evidence and exceeded the requested page size. The
+planner held in both directions and the disposable file stayed byte-identical.
+No live account, running HueForge instance or shared mount participated in that
+trial. Native write and release criteria remain open in #14 and #16.

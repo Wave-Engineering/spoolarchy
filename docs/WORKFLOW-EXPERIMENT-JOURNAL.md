@@ -159,3 +159,15 @@ At the conclusion of the experiment, review and consolidate findings for handoff
 **Adaptation** Kept the phase gate open, proceeded with the authorized offline work, and added a synthetic regression for the observed response. Left the native Strategy issue open. No private rows were needed to reproduce the discrepancy.
 
 **Follow-up** Track required evidence separately from issue closure. Test that a negative investigation unlocks an explicitly approved independent workstream while the dependent live release remains blocked.
+
+## Entry 016 — Parallel implementation in Wave 4
+
+**Date** 2027-01-01
+
+**Observed** The Bambu and HueForge Stories each had independent work behind the same inventory interface. Both could exercise reads while native write evidence remained open. An independent reviewer reproduced two prior defects while the readers were being built. A create could exceed the configured page budget for its own readback, and a preflight authorization failure appeared as a stale snapshot.
+
+**Adaptation** Each implementer used a separate Git worktree from the same baseline. They agreed on constructor signatures early enough for the integrator to write a joint test during implementation. The reviewer reproduced the defects before fixing them in a third worktree. The integrator reviewed the patches, ran the combined suite and serialized merges against the current main tree. Only synthetic records went into version control.
+
+**Result** The joint test changes the configured Sovereign without changing either Strategy. Both directions hold when HueForge cannot establish completeness. A subsequent unverified empty cloud response also holds, even after a successful counted read. Separate trials with historical exports exercised the same safety boundary. These tests leave native authorization, correspondence, exclusion and write verification open.
+
+**Follow-up** Assign file ownership and a named integrator at dispatch. Track the base tree and each Story’s open evidence alongside CI results. Keep an independent test for the boundary between parallel Stories. A green branch cannot establish that a second adapter will interpret a capability the same way.
