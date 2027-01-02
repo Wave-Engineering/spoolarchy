@@ -5,13 +5,14 @@ cannot on its own establish an owner, a stable revision or a complete inventory.
 """
 
 import asyncio
+import hashlib
 import json
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from typing import Annotated, Literal
 
 import httpx
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator
 
 from ..config import Limits
 from ..models import KnowledgeValue, Scope, WritePrecondition
@@ -32,7 +33,7 @@ type ReadIssue = Literal[
 
 
 class Spool(BaseModel):
-    """Keep only evidence needed for mapping. Never ingest notes or device IDs."""
+    """Keep only evidence needed for mapping. Never retain notes or device IDs."""
 
     model_config = ConfigDict(frozen=True, strict=True, extra="ignore", hide_input_in_errors=True)
     id: int = Field(ge=1, le=2**63 - 1)
@@ -46,6 +47,10 @@ class Spool(BaseModel):
     totalNetWeight: Grams | None
     depleted: bool
     status: int = Field(ge=0, le=1)
+
+    # Compare unmapped fields across observations without exposing them.
+    # Private attributes participate in model equality and survive model_copy.
+    _extra_digest: bytes = PrivateAttr(default=b"")
 
     @field_validator("colors", mode="before")
     @classmethod
@@ -103,7 +108,13 @@ def _decode(response: httpx.Response) -> _Page | ReadIssue:
         return "read_failed"
     try:
         data = json.loads(response.content, object_pairs_hook=_unique_keys)
-        return _Page.model_validate(data)
+        page = _Page.model_validate(data)
+        for row, raw in zip(page.hits, data["hits"], strict=True):
+            extra = {k: v for k, v in raw.items() if k not in Spool.model_fields}
+            if extra:
+                encoded = json.dumps(extra, sort_keys=True, allow_nan=False).encode()
+                row._extra_digest = hashlib.sha256(encoded).digest()
+        return page
     except (ValueError, RecursionError):
         return "invalid_page"
 
