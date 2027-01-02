@@ -73,3 +73,29 @@ Bambu Studio [v02.09.02.65 cloud sync](https://github.com/bambulab/BambuStudio/b
 ## Fixtures
 
 `tests/fixtures/bambu/page.json` models the observed hits-only envelope. The empty page intentionally carries no completeness proof. `faults.json` describes test-harness events, with no claim about native status codes or wire error schema. These fixtures support future IT-04 and IT-15 work. MV-02 still needs controlled live evidence.
+
+## Controlled mutation rehearsal · #16
+
+Run `uv run --locked pytest tests/unit/test_bambu_mutation.py` for a synthetic
+create, weight change and delete. The test keeps a second spool of the same
+product throughout. Each step gets its own scope revision, dispatches once and
+compares a fresh full inventory by native ID. The test provider enforces the
+revision at dispatch. An absent conditional writer disables all three operations.
+A rejected update never falls back to creation. A lost acknowledgment leaves
+the result indeterminate, even when the provider applied the change.
+
+The trial uses a narrow synthetic record shape. Unmapped fields are compared
+using transient digests, including notes and mounting metadata. Any difference
+outside the expected change, including a server-generated timestamp or a new
+field on creation, prevents confirmation. Native defaults and normalization
+still need independent evidence. Digests supply neither identity nor concurrency
+control. The production registry has no writer or authenticated transport.
+
+For MV-02, use a disposable manual spool in an authorized isolated scope.
+Record baseline evidence before the trial. Require a fresh native ID after
+creation, use only that ID to set a different positive weight, and remove only
+the verified trial ID after the edit passes. Reobserve at each step and verify
+the final inventory against the original baseline. Stop on any discrepancy.
+Do not issue cleanup by name or automatically retry a timed-out request.
+Studio edits visible in a browser demonstrate propagation only. They cannot
+establish that the proxy can write.
