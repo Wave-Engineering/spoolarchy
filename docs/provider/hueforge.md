@@ -113,3 +113,22 @@ detected an added personal UUID, a retained row with changed TD, tags and
 extra metadata, removal from the unowned file and a whitespace-only vendor
 edit. Both copies remained byte-identical to their pre-comparison state.
 Native reopen and CephFS evidence remain outstanding.
+
+## Visual file rehearsal · 2027-01-02
+
+The [disposable trial](../../tests/e2e/test_file_trial.py) ran against a
+temporary fixture. A separate rendering of the personal library before and
+after each file replacement showed the following progression.
+
+| Step | Observed entries |
+| --- | --- |
+| Initial | Sample A, TD 2.5, local tag |
+| Create | Sample A plus Reference, TD 3.0 |
+| Update | Pair retained Sample A’s UUID, ownership, local tag and TD 2.5 despite reference TD 9.0 |
+| Retire Pair | Reference remained with its original UUID and TD 3.0 |
+| Retire Reference | Empty list |
+
+The duplicate spool retirement, interrupted read and unverified empty result
+produced no replacements. Neighbor files stayed byte-identical. These observations
+cover the fixture writer and its synthetic identity and exclusion guarantees.
+HueForge 0.9.4.5 did not open or save these files. MV-03 remains open.

@@ -41,4 +41,4 @@ unset operator
 
 Compare fixture contents before and after the trial. Native writes remain disabled. A singleton and stop-first scheduling cannot fence a second writer during a partition. For CephFS, require independent evidence on an isolated path on the intended mount that exclusive access, conflict detection, atomic replacement, durability and recovery work across clients and failures. Keep HueForge closed and exclude all other writers during such tests. Hold writes whenever any guarantee is uncertain.
 
-After the trial, remove only the disposable stack, wait for its tasks to exit, then retire trial-only external resources and fixture copies. Record remaining gates separately, including native CRUD, deployment-specific storage safety and approved branding. Stack parsing alone cannot establish any of those outcomes.
+After the trial, remove only the disposable stack, wait for its tasks to exit, then retire trial-only external resources and fixture copies. Record remaining gates separately, including native CRUD, deployment-specific storage safety and any asset mismatches. Stack parsing alone cannot establish any of those outcomes.

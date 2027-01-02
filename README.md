@@ -6,7 +6,7 @@ Spoolarchy is a stateless, strategy-driven filament inventory proxy. It reads on
 
 The initial use case is Bambu Cloud → HueForge. Neither system has a privileged role in the proposed architecture: Strategies expose a common inventory interface, and configuration assigns authority.
 
-**Development status** — The CLI validates offline configuration and serves the loopback [operator console and API](docs/operator-guide.md). Reconciliation and CRUD run against synthetic Strategies in tests. Native synchronization and branded delivery remain blocked. See [architecture](docs/architecture.md) and [provider evidence](docs/provider-evidence.md).
+**Development status** — The CLI validates offline configuration and serves the loopback [operator console and API](docs/operator-guide.md). Reconciliation and CRUD run against synthetic Strategies in tests. The Oak & Wave console ships with local fonts. Native synchronization remains blocked. See [architecture](docs/architecture.md) and [provider evidence](docs/provider-evidence.md).
 
 ## Build and verify
 
@@ -40,8 +40,8 @@ Run `make check-config` to validate the synthetic example. See the
 [operator guide](docs/operator-guide.md) for token setup, local startup and
 curl examples. The [deployment checks](docs/verification/deployment.md)
 cover the read-only container and single-replica example. Neither requires
-a production account. See [web identity](docs/ui-brand.md) for the pending
-export and its verification requirements.
+a production account. See [web identity](docs/ui-brand.md) for the approved
+export, font licenses and verification procedure.
 
 GitHub CI also runs the browser trial, image smoke and Swarm syntax check.
 The synthetic browser fixture is excluded from the installed package.

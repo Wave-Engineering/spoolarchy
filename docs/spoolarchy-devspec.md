@@ -1100,13 +1100,13 @@ evidence is incomplete. Development tests check trace integrity separately.
 | Req ID | Requirement | Source | Pass | Partial | Blocked |
 | --- | --- | --- | --- | --- | --- |
 | R-01 | Config validation | §3; P-01,P-22; D-08,D-09 | [IT-01], [E2E-01], [2.1 AC-1] | [MV-01] | [4.1 AC-2] |
-| R-02 | Access failure not empty | §3; P-02,P-07,P-09; D-13,D-20 | [IT-02], [IT-04], [1.2 AC-1], [3.1 AC-1] | [E2E-04], [MV-01] | [MV-02], [2.3 AC-1], [4.1 AC-1] |
+| R-02 | Access failure not empty | §3; P-02,P-07,P-09; D-13,D-20 | [IT-02], [IT-04], [1.2 AC-1], [3.1 AC-1], [E2E-04] | [MV-01] | [MV-02], [2.3 AC-1], [4.1 AC-1] |
 | R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | [IT-01], [IT-11], [IT-12], [IT-15], [E2E-01], [E2E-02], [MV-07], [1.2 AC-1], [2.1 AC-1], [2.3 AC-2], [2.4 AC-2], [2.5 AC-2], [3.1 AC-1] | [IT-05] | [MV-02], [MV-05], [2.3 AC-1], [2.4 AC-1], [4.1 AC-1] |
-| R-04 | Source-only authorized CRUD | §3; P-03,P-22; D-04,D-28 | [IT-03], [IT-11], [IT-15], [E2E-01], [2.5 AC-2], [3.1 AC-1], [3.2 AC-1] | [E2E-04] | [MV-02], [MV-05], [2.3 AC-1], [4.1 AC-1] |
+| R-04 | Source-only authorized CRUD | §3; P-03,P-22; D-04,D-28 | [IT-03], [IT-11], [IT-15], [E2E-01], [2.5 AC-2], [3.1 AC-1], [3.2 AC-1], [E2E-04] | — | [MV-02], [MV-05], [2.3 AC-1], [4.1 AC-1] |
 | R-05 | No blind replay | §3; P-04,P-17; D-27 | [IT-10], [IT-11], [IT-15], [E2E-05], [2.5 AC-1], [3.1 AC-1] | [IT-05], [MV-04] | [MV-02], [2.3 AC-1], [2.4 AC-1] |
-| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | [IT-01], [IT-02], [IT-11], [IT-13], [E2E-01], [1.2 AC-2], [2.1 AC-1], [3.1 AC-1], [3.1 AC-2], [3.2 AC-1], [3.3 AC-1] | [E2E-04], [E2E-06], [MV-01], [MV-04], [MV-06], [3.2 AC-2] | [4.1 AC-2] |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | [IT-02], [IT-13], [IT-14], [IT-16], [E2E-05], [MV-07], [1.1 AC-2], [1.2 AC-2], [1.3 AC-2], [2.1 AC-2], [2.3 AC-2], [2.4 AC-2], [2.5 AC-2], [3.1 AC-2], [3.3 AC-1] | [E2E-06], [MV-04], [MV-06], [3.2 AC-2] | [MV-05], [4.1 AC-1], [4.1 AC-2] |
-| R-08 | Establish realm access | §3; P-02,P-22; D-11,D-28 | [IT-02], [IT-15], [1.2 AC-1], [3.1 AC-1], [3.1 AC-2], [3.2 AC-1] | [E2E-04], [MV-01] | [MV-02], [2.3 AC-1] |
+| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | [IT-01], [IT-02], [IT-11], [IT-13], [E2E-01], [1.2 AC-2], [2.1 AC-1], [3.1 AC-1], [3.1 AC-2], [3.2 AC-1], [3.3 AC-1], [E2E-04], [E2E-06], [MV-06] | [MV-01], [MV-04], [3.2 AC-2] | [4.1 AC-2] |
+| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | [IT-02], [IT-13], [IT-14], [IT-16], [E2E-05], [MV-07], [1.1 AC-2], [1.2 AC-2], [1.3 AC-2], [2.1 AC-2], [2.3 AC-2], [2.4 AC-2], [2.5 AC-2], [3.1 AC-2], [3.3 AC-1], [E2E-06], [MV-06] | [MV-04], [3.2 AC-2] | [MV-05], [4.1 AC-1], [4.1 AC-2] |
+| R-08 | Establish realm access | §3; P-02,P-22; D-11,D-28 | [IT-02], [IT-15], [1.2 AC-1], [3.1 AC-1], [3.1 AC-2], [3.2 AC-1], [E2E-04] | [MV-01] | [MV-02], [2.3 AC-1] |
 | R-09 | Configured triggers | §3; P-05; D-25,D-28 | [IT-03], [IT-11], [E2E-01], [2.5 AC-1], [3.1 AC-1] | [MV-04] | — |
 | R-10 | Single admission/coalescing | §3; P-03,P-06; D-25 | [IT-03], [IT-11], [E2E-05], [2.5 AC-1], [3.1 AC-1] | [MV-04] | — |
 | R-11 | Pending work fresh | §3; P-20; D-25,D-27 | [IT-03], [IT-10], [E2E-05], [2.5 AC-1] | [MV-04] | — |
@@ -1123,22 +1123,22 @@ evidence is incomplete. Development tests check trace integrity separately.
 | R-22 | Omit unusable | §3; P-14,P-15; D-02,D-22,D-23 | [IT-07], [IT-08], [E2E-03], [1.3 AC-1], [2.2 AC-1] | — | [MV-03], [MV-05], [4.1 AC-1] |
 | R-23 | No factual trust audit | §3; P-13,P-14; D-31 | [IT-07], [E2E-03], [MV-07], [1.3 AC-2], [2.2 AC-1], [2.4 AC-2] | — | [MV-03], [4.1 AC-2] |
 | R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | [IT-06], [IT-08], [IT-12], [E2E-01], [E2E-03], [2.2 AC-2], [2.5 AC-1], [3.1 AC-1] | [IT-05] | [MV-03], [MV-05], [2.4 AC-1] |
-| R-25 | Freshness/safe preconditions | §3; P-16; D-26 | [IT-09], [IT-15], [E2E-03], [E2E-05], [1.2 AC-1], [1.3 AC-1], [2.5 AC-1], [3.3 AC-2] | [IT-05], [MV-06] | [MV-03], [MV-05], [2.3 AC-1], [2.4 AC-1], [4.1 AC-1] |
+| R-25 | Freshness/safe preconditions | §3; P-16; D-26 | [IT-09], [IT-15], [E2E-03], [E2E-05], [1.2 AC-1], [1.3 AC-1], [2.5 AC-1], [3.3 AC-2], [MV-06] | [IT-05] | [MV-03], [MV-05], [2.3 AC-1], [2.4 AC-1], [4.1 AC-1] |
 | R-26 | Stop invalidated run | §3; P-16,P-19; D-26,D-27 | [IT-09], [E2E-05], [2.5 AC-1] | — | — |
 | R-27 | Finite apply | §3; P-17; D-26,D-27 | [IT-09], [IT-10], [E2E-05], [2.5 AC-1] | [IT-05] | [2.4 AC-1] |
 | R-28 | Verify observed outcome | §3; P-18; D-14,D-27 | [IT-09], [IT-10], [E2E-01], [E2E-03], [E2E-05], [2.5 AC-1], [3.1 AC-1] | [MV-04] | [MV-03], [MV-05], [4.1 AC-1] |
 | R-29 | Idempotence | §3; P-15,P-18; D-14 | [IT-08], [IT-16], [E2E-02], [E2E-03], [E2E-05], [2.2 AC-2], [2.5 AC-1] | [MV-04] | [MV-03], [MV-05], [4.1 AC-1] |
 | R-30 | Isolate target failure | §3; P-19; D-26,D-27 | [IT-09], [IT-10], [E2E-05], [2.5 AC-1] | [MV-04] | — |
-| R-31 | RM-01 settings | §3; P-01,P-02,P-22; D-09,D-10 | [IT-01], [IT-02], [IT-13], [E2E-01], [2.1 AC-1], [3.1 AC-1], [3.2 AC-1], [3.3 AC-2] | [E2E-04], [MV-01], [MV-04] | — |
-| R-32 | RM-02 source | §3; P-03,P-07,P-11,P-12; D-10,D-18 | [IT-04], [IT-11], [IT-13], [E2E-01], [3.1 AC-1], [3.2 AC-1] | [E2E-04], [MV-04] | [MV-02], [2.3 AC-1] |
-| R-33 | RM-03 vassal | §3; P-09,P-10,P-13,P-14,P-15,P-18; D-10,D-29 | [IT-07], [IT-13], [E2E-01], [3.1 AC-1], [3.2 AC-1] | [E2E-04], [MV-04] | [MV-03], [MV-05] |
-| R-34 | RM-04/05 outcomes | §3; P-04,P-20,P-21,P-22; D-10,D-29 | [IT-02], [IT-03], [IT-10], [IT-11], [IT-13], [IT-16], [E2E-01], [E2E-05], [2.5 AC-2], [3.1 AC-1], [3.2 AC-1] | [E2E-04], [MV-01], [MV-04] | [MV-02], [MV-05], [4.1 AC-2] |
-| R-35 | Thin client | §3; P-03,P-21,P-22; D-10,D-28 | [IT-13], [E2E-01], [3.1 AC-1], [3.2 AC-1], [3.3 AC-1], [3.3 AC-2] | [E2E-04], [E2E-06], [MV-04], [3.2 AC-2] | [4.1 AC-2] |
-| R-36 | Local/OCI distribution | §3; P-01,P-22; D-05,D-06 | [IT-14], [1.1 AC-1], [1.1 AC-2], [3.1 AC-2], [3.3 AC-1], [3.3 AC-2] | [E2E-06], [MV-06] | [4.1 AC-1], [4.1 AC-2] |
+| R-31 | RM-01 settings | §3; P-01,P-02,P-22; D-09,D-10 | [IT-01], [IT-02], [IT-13], [E2E-01], [2.1 AC-1], [3.1 AC-1], [3.2 AC-1], [3.3 AC-2], [E2E-04] | [MV-01], [MV-04] | — |
+| R-32 | RM-02 source | §3; P-03,P-07,P-11,P-12; D-10,D-18 | [IT-04], [IT-11], [IT-13], [E2E-01], [3.1 AC-1], [3.2 AC-1], [E2E-04] | [MV-04] | [MV-02], [2.3 AC-1] |
+| R-33 | RM-03 vassal | §3; P-09,P-10,P-13,P-14,P-15,P-18; D-10,D-29 | [IT-07], [IT-13], [E2E-01], [3.1 AC-1], [3.2 AC-1], [E2E-04] | [MV-04] | [MV-03], [MV-05] |
+| R-34 | RM-04/05 outcomes | §3; P-04,P-20,P-21,P-22; D-10,D-29 | [IT-02], [IT-03], [IT-10], [IT-11], [IT-13], [IT-16], [E2E-01], [E2E-05], [2.5 AC-2], [3.1 AC-1], [3.2 AC-1], [E2E-04] | [MV-01], [MV-04] | [MV-02], [MV-05], [4.1 AC-2] |
+| R-35 | Thin client | §3; P-03,P-21,P-22; D-10,D-28 | [IT-13], [E2E-01], [3.1 AC-1], [3.2 AC-1], [3.3 AC-1], [3.3 AC-2], [E2E-04], [E2E-06] | [MV-04], [3.2 AC-2] | [4.1 AC-2] |
+| R-36 | Local/OCI distribution | §3; P-01,P-22; D-05,D-06 | [IT-14], [1.1 AC-1], [1.1 AC-2], [3.1 AC-2], [3.3 AC-1], [3.3 AC-2], [E2E-06], [MV-06] | — | [4.1 AC-1], [4.1 AC-2] |
 | R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | [IT-04], [IT-11], [IT-15], [E2E-03], [1.2 AC-1], [1.2 AC-2], [1.3 AC-1], [1.3 AC-2], [2.1 AC-2], [2.3 AC-2], [3.3 AC-2] | [IT-05] | [MV-02], [MV-03], [MV-05], [2.3 AC-1], [2.4 AC-1], [4.1 AC-1], [4.1 AC-2] |
 | R-38 | Role swap | §3; P-03,P-08,P-11,P-15; D-08,D-17,D-24 | [IT-12], [E2E-01], [E2E-02], [MV-07], [2.1 AC-1], [2.3 AC-2], [2.4 AC-2], [2.5 AC-1], [2.5 AC-2], [3.1 AC-1] | — | [4.1 AC-1], [4.1 AC-2] |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | [IT-01], [IT-02], [IT-04], [IT-09], [IT-15], [E2E-03], [E2E-05], [MV-07], [1.2 AC-1], [1.2 AC-2], [1.3 AC-1], [2.1 AC-1], [2.1 AC-2], [2.5 AC-1], [3.1 AC-1], [3.3 AC-2] | [IT-05], [MV-01], [MV-06] | [MV-02], [MV-03], [MV-05], [2.3 AC-1], [2.4 AC-1], [4.1 AC-1], [4.1 AC-2] |
-| R-40 | Brand web identity and assets | §3; CP-09; Designer UI directive; P-22 | — | [E2E-04], [E2E-06], [MV-04], [MV-06] | [IT-17], [3.2 AC-3], [3.3 AC-3], [4.1 AC-2] |
+| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | [IT-01], [IT-02], [IT-04], [IT-09], [IT-15], [E2E-03], [E2E-05], [MV-07], [1.2 AC-1], [1.2 AC-2], [1.3 AC-1], [2.1 AC-1], [2.1 AC-2], [2.5 AC-1], [3.1 AC-1], [3.3 AC-2], [MV-06] | [IT-05], [MV-01] | [MV-02], [MV-03], [MV-05], [2.3 AC-1], [2.4 AC-1], [4.1 AC-1], [4.1 AC-2] |
+| R-40 | Brand web identity and assets | §3; CP-09; Designer UI directive; P-22 | [E2E-04], [E2E-06], [MV-06], [IT-17], [3.2 AC-3], [3.3 AC-3] | [MV-04] | [4.1 AC-2] |
 
 #### Evidence by verification item
 
@@ -1164,19 +1164,19 @@ apply to every requirement that references the same item.
 | [IT-14] | Pass | Installed wheel and OCI production registry diagnostics |
 | [IT-15] | Pass | Both real Strategy classes refuse unsupported writes |
 | [IT-16] | Pass | Restart from retained synthetic stores |
-| [IT-17] | Blocked | Approved web export and computed brand roles unavailable |
+| [IT-17] | Pass | Pinned export, actual face loads, computed roles, sampled contrast, keyboard and local requests |
 | [E2E-01] | Pass | Headless fixture lifecycle |
 | [E2E-02] | Pass | Configuration-only fixture reversal |
 | [E2E-03] | Pass | Synthetic cloud and disposable file harness |
-| [E2E-04] | Partial | Browser flow passed with system styles. Approved font and token checks remain open |
+| [E2E-04] | Pass | Branded fixture console, REST controls, refusal and uncertainty states in Chromium |
 | [E2E-05] | Pass | Failure and restart fixture |
-| [E2E-06] | Partial | Wheel, container and stack checks passed. Approved asset parity remains open |
+| [E2E-06] | Pass | Isolated wheel and OCI API, restart, manifest and asset parity plus stack parser |
 | [MV-01] | Partial | Operator probes available. Native provider authorization pending |
 | [MV-02] | Blocked | No authorized service session or verified native CRUD |
 | [MV-03] | Blocked | Native reopen and exclusive write access unverified |
-| [MV-04] | Partial | Fixture browser trial only. Manual and brand review incomplete |
+| [MV-04] | Partial | Branded fixture trial passed. Manual review remains open |
 | [MV-05] | Blocked | Requires both live native gates |
-| [MV-06] | Partial | Disposable deployment checks only. Brand verification outstanding |
+| [MV-06] | Pass | Disposable Linux wheel and read-only container only. No CephFS deployment claimed |
 | [MV-07] | Pass | Role inspection and fixture reversal only |
 | [1.1 AC-1] | Pass | Build, test reports and isolated installation |
 | [1.1 AC-2] | Pass | Documentation and packaging foundation |
@@ -1198,10 +1198,10 @@ apply to every requirement that references the same item.
 | [3.1 AC-2] | Pass | Installed diagnostics and synthetic curl mutation lifecycle |
 | [3.2 AC-1] | Pass | Functional browser scope with synthetic stores |
 | [3.2 AC-2] | Partial | Manual keyboard and focus signoff outstanding |
-| [3.2 AC-3] | Blocked | Missing approved assets and rendered evidence |
+| [3.2 AC-3] | Pass | Approved web export, browser checks and sanitized verification screenshots |
 | [3.3 AC-1] | Pass | Wheel and container diagnostics with disposable mounts |
 | [3.3 AC-2] | Pass | Operator procedures and deployment examples |
-| [3.3 AC-3] | Blocked | No approved export in either artifact |
+| [3.3 AC-3] | Pass | Packaged manifest, notice, CSS and fonts verified in both distributions |
 | [4.1 AC-1] | Blocked | Live native outcomes and manual gates remain open |
 | [4.1 AC-2] | Blocked | Incomplete deliverables and unmet checks |
 

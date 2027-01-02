@@ -169,6 +169,31 @@ dialog label { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--
 dialog input, dialog select { min-width: 0; }
 dialog .error:empty { padding: 0; border: 0; }
 dialog fieldset { min-width: 0; border: 1px solid var(--outline); }
+.column-label { display: none; }
+@media (max-width: 48rem) {
+  table, caption, tbody, tbody tr, td { display: block; }
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  tbody tr {
+    border: 1px solid var(--divider);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-3);
+    margin-bottom: var(--spacing-3);
+  }
+  td { min-width: 0; padding: var(--spacing-2) 0; border: 0; }
+  td:empty { padding: 0; }
+  .column-label {
+    display: block;
+    color: var(--muted);
+    font-size: var(--font-size-web-xs);
+    margin-bottom: var(--spacing-1);
+  }
+}
 @media (max-width: 36rem) {
   .panel, dialog { padding: var(--spacing-4); }
   .subtitle { margin-inline-start: 0; }

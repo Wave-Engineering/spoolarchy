@@ -76,9 +76,9 @@ of incomplete evidence.
   Neighboring fixture files stay byte-identical.
 - [E2E-04](../../scripts/verify-browser.py) covers operator entry, source edits,
   read-only views, historical status, expired access and an uncertain result
-  with a single POST. IT-17 remains blocked by the [brand gate](../ui-brand.md).
+  with a single POST. IT-17 covers [web identity](../ui-brand.md).
   IT-14 and E2E-06 exercise the same installed API checks twice in each runtime.
-  Approved fonts and brand artifacts are absent.
+  Both compare installed assets against the reviewed export.
 
 ## Manual and environmental gates
 
@@ -87,9 +87,9 @@ of incomplete evidence.
 | MV-01 | Partial | Loopback curl and isolated wheel checks saw health 200, settings 401 without credentials, settings 200 with credentials, both inventory calls 503 without revision, local connect 200 and run admission 202. Provider session expiry remains synthetic. |
 | MV-02 | Blocked | The curl create, explicit clear and delete sequence confirmed all three fixture outcomes. No approved native session, disposable account binding or Bambu Studio 2.9.2.65 CRUD proof. |
 | MV-03 | Blocked | Disposable files exercised with synthetic guarantees. No HueForge 0.9.4.5 save/reopen, exclusion or shared filesystem verification. |
-| MV-04 | Partial | Chromium exercised fixture operations and status over authenticated REST. Manual keyboard, approved typography and full accessible contrast review remain open. |
+| MV-04 | Partial | Chromium exercised fixture operations and status over authenticated REST. Manual keyboard and full accessible contrast review remain open. |
 | MV-05 | Blocked | Requires both native contracts and a separately authorized controlled trial. No live propagation attempted. |
-| MV-06 | Partial | Installed wheel and non-root read-only container each blocked unverified reads across restart, kept fixture files unchanged and retained no report. Swarm parser passed. Branded parity and real mount checks remain open. |
+| MV-06 | Pass | Installed wheel and non-root read-only container each blocked unverified reads across restart, kept fixture files unchanged and retained no report. Swarm parser passed. The packaged export and served bytes matched. Scope excludes CephFS. |
 | MV-07 | Pass | Inspected port, registry, runtime and core. Reversed only sovereign_id in a disposable example. Both role assignments had disabled native writers and returned 503. Fixture reversal retained native state and produced a no-op after restart. This verifies architecture only. |
 
 ## Deliverable review
@@ -99,7 +99,7 @@ of incomplete evidence.
 | DM-01 | Pass | [README](../../README.md) includes build, diagnostic scope and contribution guidance. |
 | DM-02 | Pass | [Makefile](../../Makefile) and shared CI script exercised. |
 | DM-03 | Pass | [CI](../../.github/workflows/ci.yml) built and retained evidence on the tested head. |
-| DM-04 | Partial | Automated suite runs. Native and approved asset cases remain open. |
+| DM-04 | Partial | Automated suite runs. Native cases remain open. |
 | DM-05 | Pass | JUnit XML in the verification artifact. |
 | DM-06 | Pass | Coverage XML and missed-line report in the CI artifact and log. |
 | DM-07 | Pass | [Changelog](../../CHANGELOG.md) records unreleased behavior. |
@@ -112,12 +112,12 @@ of incomplete evidence.
 | DM-14 | Pass | Wheel installed outside the checkout and source archive built. |
 | DM-15 | Partial | [Provider investigations](../provider-evidence.md) document native blockers. |
 | DM-16 | Pass | Local image built, started twice, checked and removed in CI. |
-| DM-17 | Partial | Protected API and browser preview work. Live operations and brand review remain open. |
+| DM-17 | Partial | Protected API and branded console work. Live operations and manual review remain open. |
 | DM-18 | Pass | [Example configuration](../../examples/spoolarchy.toml), synthetic facts and stack parsed. |
 | DM-19 | Partial | This record identifies unexecuted live cases. |
 | DM-20 | Pass | [Apache-2.0](../../LICENSE) covers application code. |
 | DM-21 | Pass | [Isolated installation](../../scripts/verify-install.sh) and loopback API smoke passed. |
-| DM-22 | Blocked | Approved versioned web export and public redistribution evidence absent. |
+| DM-22 | Pass | [Authorized export](../ui-brand.md), verified hashes, packaged font licenses and rendered roles. |
 
 ## Definition of done
 
@@ -125,8 +125,8 @@ of incomplete evidence.
 | --- | --- | --- |
 | P1 | Blocked | Foundation is tested. Provider investigations have unresolved mandatory findings. |
 | P2 | Partial | Generic runtime and planning exercised. Native adapters lack proven writes. |
-| P3 | Partial | REST, preview and diagnostic artifacts exercised. Branded delivery outstanding. |
-| P4 | Blocked | Native and brand acceptance incomplete. |
+| P3 | Partial | REST, branded UI and diagnostic artifacts exercised. Manual UI review remains open. |
+| P4 | Blocked | Native and manual acceptance incomplete. |
 | Global | Blocked | Keep the beta plan open. No release, publication or deployment. |
 
 ## Field trial follow-up
@@ -136,7 +136,7 @@ verified the preview on desktop and narrow layouts with row-specific
 accessible names, keyboard cancellation and focus restoration. Minimum
 sampled text contrast was 9.17:1 and sampled keyboard focus contrast was
 17.22:1. The expanded set of samples differs from Wave 9. MV-04 remains
-partial pending approved assets and manual inspection.
+partial pending manual inspection. Those ratios describe the earlier system fonts.
 
 The [cloud comparison](../provider/bambu.md) reproduced the expected
 no-change and one-note delta on temporary copies of a historical export.
@@ -145,3 +145,27 @@ trees from an alternate historical personal file and reported unchanged
 neighbors. Neither exercise used the current native applications. The new
 browser baseline and regression trial strengthen refusal evidence without
 changing the release decision.
+
+## Oak & Wave acceptance · 2027-01-02
+
+[Run 53268853860](https://github.com/Wave-Engineering/spoolarchy/actions/runs/53268853860)
+tested `1a4067b94380292cdb1e7c80969257101b3ce5e1` with export
+`2027-01-02.1`. All 139 tests passed with 95% statement coverage. Chromium
+loaded the three local faces and verified computed token roles. Minimum
+sampled ratios were 10.59:1 for text, 5.39:1 for control borders and
+10.35:1 for keyboard focus. The source, Vassal, read-only settings,
+uncertain outcome, expired access and narrow dialog screenshots showed
+a dark surface, restrained gradient rule and explicit text status.
+Review of the narrow source screenshot identified horizontally displaced
+actions. The follow-up stacks cells and checks inventory width and roles.
+
+The wheel and Docker 28.0.4 image matched the pinned manifest, notices,
+stylesheet and fonts. Both served the expected bytes over loopback on
+initial start and restart. Swarm syntax passed. This verifies packaging
+on disposable Linux inputs only. The image was removed after testing.
+
+- Wheel SHA-256 `d5e147724d9a4c990949b2af6d49c7e5426f3f2e07b61a853886e61a613e966e`
+- Local image ID `sha256:8a4f49c19bd06d82a62240ae1f71f0f66ca428342c0452a36d0230740a08e15b`
+
+The [visual file rehearsal](../provider/hueforge.md) did not exercise the
+native editor. Live API mutation and native persistence remain unverified.

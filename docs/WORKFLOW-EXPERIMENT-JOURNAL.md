@@ -200,3 +200,16 @@ contract through a fixture when provider evidence is blocked. Keep live
 acceptance open. A development check can prove that a release validator
 rejects missing evidence even when the strict release command still fails.
 Record both outcomes and the actual artifact revision.
+
+## 2027-01-02 · Separate visual review from automated assertions
+
+The narrow browser trial passed its document-width check while inventory
+actions still required horizontal scrolling inside the table. Inspection of
+the retained screenshot found the gap. The next trial checks the inventory
+container itself and the accessible row and header roles after reflow.
+
+A second distinction mattered in the native trials. An authenticated cloud
+read, a change made in Studio and a simulated REST mutation exercise three
+different actors. Record the actor, interface and persistence boundary for
+each observation. A visual rendering of a disposable library similarly
+cannot establish how the native editor will save it.

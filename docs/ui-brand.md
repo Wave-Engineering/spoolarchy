@@ -1,42 +1,35 @@
-# Web identity verification
+# Oak & Wave web identity
 
-**Blocked for branded delivery (R-40).** The public console identifies its
-current system presentation as pending. It contains no private kit content,
-copied palette, brand marks, custom fonts or remote dependencies. The working
-console can exercise REST operations independently of the visual review.
+Spoolarchy ships export **2027-01-02.1**. The project owner authorized public
+redistribution of the generated stylesheet on January 2, 2027. The three
+unmodified local fonts are separately licensed under SIL OFL 1.1. Their
+copyright statements and license texts travel in the
+[notice](../src/spoolarchy/web/brand/NOTICE). No source kit, logo, private
+build dependency or remote font service is required.
 
-## Export handoff
+The [manifest](../src/spoolarchy/web/brand/manifest.json) identifies the
+generator revision, recipe and SHA-256 digests relative to the web root.
+The service exposes the generated stylesheet and exactly the referenced
+WOFF2 files alongside the shell. The notice and manifest are package
+resources. Inspect them from an installed distribution or the repository.
 
-Obtain permission covering each artifact and the public repository. Have the
-kit owner generate a minimal web export at a reviewed revision. Include
-`web/brand/tokens.css`, a nonempty `web/brand/NOTICE` with all font licenses and
-only approved `web/fonts/` files referenced relative to that stylesheet.
-Never edit generated CSS to resolve a discrepancy.
+## Review an update
 
-Provide a UTF-8 `web/brand/manifest.json` with nonempty strings for
-`version`, `generator_revision`, `recipe` and `redistribution`. Map each exported
-file except the manifest itself to its SHA-256 hex digest in `sha256`, using
-paths relative to `web/`. Review provenance and permission independently,
-then pin the manifest digest in the integrity test. The development test
-asserts absence of unauthorized material. Run the stricter candidate check
-separately with `uv run --locked python -m tests.unit.test_brand_assets`.
-It intentionally fails until a reviewed pin and matching files exist.
-
-In the same change wire allowlisted same-origin routes for CSS and fonts,
-apply the verified token roles, and verify wheel and image contents. Remove
-the pending disclosure only after verifying loaded font faces, actual
-computed styles, responsive keyboard focus, 4.5:1 body text contrast and
-3:1 large text and relevant UI contrast in each state. Retain sanitized
-screenshots and network traces for the reviewed artifact. A matching digest
-alone does not establish permission or accessibility.
-
-## System preview rehearsal
-
-The [browser trial](../scripts/verify-browser.py) records desktop and narrow
-fixture screenshots. It checks keyboard traversal, row-specific accessible
-names, dialog descriptions, cancellation and focus after the table refreshes.
-It samples rendered text over its ancestor backgrounds in the source,
-dialog, Vassal and expired-access views, plus a visible keyboard outline.
-The calculation assumes solid CSS colors. Gradients, actual font loading,
-assistive technology behavior and the full visual review still need
-independent checks on the approved export.
+1. Confirm public redistribution rights for the new export. Regenerate in
+   the authorized source checkout. Keep generated CSS unchanged and compare
+   every font's embedded metadata with its notice. Review the exact file list.
+2. Recompute the manifest and independently review its digest before changing
+   the [approved pin](../tests/unit/test_brand_assets.py). Run
+   `uv run --locked python -m tests.unit.test_brand_assets`. Unlisted assets,
+   missing licenses, changed bytes and mismatched font paths fail verification.
+3. Run `make ci`. The isolated wheel and CI image compare their installed
+   manifests to the checkout and hash each packaged asset. Their HTTP checks
+   compare delivered bytes to the same source files across restart.
+4. Review the [Chromium trial](../scripts/verify-browser.py) and retained
+   screenshots in the verification artifact. It checks actual loaded Outfit
+   headings, Plus Jakarta Sans body text and JetBrains Mono IDs, computed
+   colors, spacing, signature accent, accessible names, keyboard focus and
+   local requests. Text samples require 4.5:1 and controls and focus require
+   3:1. The gradient is a decorative rule with no overlaid text.
+5. Follow [MV-04](verification/manual-procedures.md) for manual review.
+   Sampled contrast and keyboard automation cannot establish full accessibility.
