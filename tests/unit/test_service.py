@@ -55,3 +55,18 @@ async def test_service_freshness_stop_and_outcome() -> None:
     await svc.coordinator.wait_idle()
     assert not source.rows
     await svc.close()
+
+
+@pytest.mark.asyncio
+async def test_native_revision_reuse_does_not_bypass_admission() -> None:
+    svc = runtime()
+    await svc.start()
+    source = svc.strategies["one"]
+    assert isinstance(source, FakeStrategy)
+    first = await svc.observe("one")
+    intent = NativeIntent(key="sku:one")
+    assert (await source.create(intent, first.precondition)).status == "confirmed"
+    source.version = 0
+    outcome = await svc.mutate(intent, first.precondition, expected_snapshot=first)
+    assert outcome.reason == "stale_snapshot" and source.version == 0
+    await svc.close()

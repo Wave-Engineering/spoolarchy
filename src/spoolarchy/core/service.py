@@ -24,6 +24,7 @@ from ..registry import Registry
 from .coordinator import Coordinator
 from .execution import reconcile
 from .identity import validate_observation
+from .revision import revision_token
 
 
 def reject(reason: Reason) -> MutationOutcome:
@@ -117,9 +118,11 @@ class InventoryService:
         change: NativeIntent | FieldPatch | None,
         pre: WritePrecondition,
         locator: NativeRecordIdentity | None = None,
+        *,
+        expected_snapshot: InventorySnapshot | None = None,
     ) -> MutationOutcome:
         async with self.coordinator.exclusive():
-            result = await self._change(change, pre, locator)
+            result = await self._change(change, pre, locator, expected_snapshot)
             await self.coordinator.source_changed(result)
             return result
 
@@ -128,6 +131,7 @@ class InventoryService:
         change: NativeIntent | FieldPatch | None,
         pre: WritePrecondition,
         locator: NativeRecordIdentity | None,
+        expected_snapshot: InventorySnapshot | None,
     ) -> MutationOutcome:
         source = self.config.sovereign_id
         strategy = self.strategies[source]
@@ -148,6 +152,10 @@ class InventoryService:
                 return reject(refusal)
             if not validate_observation(snap, caps):
                 return reject("source_incomplete")
+            if expected_snapshot is not None and revision_token(
+                expected_snapshot
+            ) != revision_token(snap):
+                return reject("stale_snapshot")
             if pre != snap.precondition:
                 return reject("stale_snapshot")
             if locator and not any(r.managed and r.native == locator for r in snap.records):
