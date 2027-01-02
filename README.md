@@ -45,3 +45,11 @@ GitHub CI also runs the browser trial, image smoke and Swarm syntax check.
 The synthetic browser fixture is excluded from the installed package.
 A passing build does not establish that a running native application has
 saved, reloaded or accepted its inventory.
+
+## Contributing
+
+Start with [the contract](docs/spoolarchy-devspec.md) and attach a regression
+test to each behavior change. Use disposable, synthetic records and keep
+credentials and real inventory out of commits and CI. See the
+[verification record](docs/verification/beta-results.md) for the current
+release decision and the separate strict evidence check.
