@@ -128,7 +128,9 @@ th, tbody tr:is(:hover, :focus-within) { background: var(--raised); }
 table button { margin: var(--xs); }
 dialog { width: min(36rem, 92vw); max-height: 90dvh; }
 dialog::backdrop { background: color-mix(in srgb, Canvas 85%, transparent); }
-dialog label { display: grid; gap: var(--xs); }
+dialog label { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--xs); }
+dialog input, dialog select { min-width: 0; }
+dialog .error:empty { padding: 0; border: 0; }
 dialog fieldset { min-width: 0; border: 1px solid var(--outline); }
 @media (max-width: 36rem) {
   .disclosure { flex-basis: 100%; }

@@ -164,6 +164,13 @@ async function copyID(s, node) {
   }
 }
 
+function recordButton(record, label, action, style) {
+  const control = button(label, action, style);
+  const name = record.fields.name?.value || record.product.key || "filament";
+  control.setAttribute("aria-label", label + " · " + name + " · Native ID " + record.native_id);
+  return control;
+}
+
 function renderRows(s) {
   if (!s.inventory) return;
   const query = byId("search").value.trim().toLowerCase();
@@ -187,7 +194,7 @@ function renderRows(s) {
     if (record.fields.name?.value) identity.append(element("p", product, "muted"));
     if (record.unit_key) identity.append(element("p", record.unit_key));
     const id = element("code", record.native_id);
-    row.insertCell().append(id, button("Copy ID", () => copyID(s, id)));
+    row.insertCell().append(id, recordButton(record, "Copy ID", () => copyID(s, id)));
     const availability = row.insertCell();
     availability.append(element("span", record.availability, "badge"),
       element("p", record.managed ? "Managed" : "Unmanaged"));
@@ -196,8 +203,8 @@ function renderRows(s) {
     if (writable) {
       const actions = row.insertCell();
       if (!record.managed) continue;
-      if (can(s, "update")) actions.append(button("Edit", () => edit(s, "update", record)));
-      if (can(s, "delete")) actions.append(button("Delete", () => edit(s, "delete", record), "danger"));
+      if (can(s, "update")) actions.append(recordButton(record, "Edit", () => edit(s, "update", record)));
+      if (can(s, "delete")) actions.append(recordButton(record, "Delete", () => edit(s, "delete", record), "danger"));
     }
   }
   table.createCaption().textContent = rows.rows.length + " of " + s.inventory.records.length + " records";
@@ -347,8 +354,14 @@ function edit(s, operation, record) {
   const form = element("form");
   form.autocomplete = "off";
   form.append(element("h2", title));
-  if (record) form.append(element("p", [record.fields.name?.value, record.product.key,
-    "Native ID " + record.native_id].filter(Boolean).join(" · ")));
+  editor.removeAttribute("aria-describedby");
+  if (record) {
+    const description = element("p", [record.fields.name?.value, record.product.key,
+      "Native ID " + record.native_id].filter(Boolean).join(" · "));
+    description.id = "editing-record";
+    editor.setAttribute("aria-describedby", description.id);
+    form.append(description);
+  }
   if (deleting) form.append(element("p", "Remove this record from the sovereign inventory?", "notice"));
   const readChanges = deleting ? () => undefined : changesForm(form, s.inventory.capabilities, record);
   const warning = element("p", "", "error");
@@ -372,6 +385,9 @@ function edit(s, operation, record) {
       return;
     }
     editor.close();
+    // A successful write replaces the row controls. Keep focus at the results
+    // instead of losing it when a row disappears or the add button is disabled.
+    byId("inventory").focus();
     perform(s, async () => {
       const method = {create: "POST", update: "PATCH", delete: "DELETE"}[operation];
       const path = record ? sourcePath + "/" + encodeURIComponent(record.locator) : sourcePath;

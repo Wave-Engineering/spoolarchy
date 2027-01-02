@@ -1,6 +1,7 @@
 """Run against disposable, loopback-only fixtures. Requires Chromium and Playwright."""
 
 import os
+import re
 import secrets
 import shutil
 import socket
@@ -52,6 +53,77 @@ def fixture(failure):
             server.wait(timeout=10)
 
 
+def check_contrast(page, state, selectors, *, focus=False):
+    """Sample the active system preview, including inherited and transparent surfaces."""
+    ratios = page.evaluate(
+        """({selectors, focus}) => {
+          const ctx = document.createElement('canvas').getContext('2d');
+          function luminance(colors) {
+            ctx.clearRect(0, 0, 1, 1);
+            for (const color of colors) {
+              ctx.fillStyle = color;
+              ctx.fillRect(0, 0, 1, 1);
+            }
+            const pixel = ctx.getImageData(0, 0, 1, 1).data;
+            if (pixel[3] !== 255) throw Error("Missing opaque base");
+            const [r,g,b] = Array.from(pixel, c => {
+              const n = c / 255;
+              return n <= 0.04045 ? n/12.92 : ((n+0.055)/1.055)**2.4;
+            });
+            return 0.2126*r + 0.7152*g + 0.0722*b;
+          }
+          const ratios = {};
+          for (const selector of selectors) {
+            const el = document.querySelector(selector);
+            if (!el || !el.getClientRects().length) throw Error("No visible " + selector);
+            const style = getComputedStyle(el);
+            if (focus && (style.outlineStyle === "none" || parseFloat(style.outlineWidth) < 2))
+              throw Error("Missing keyboard outline");
+            const surface = [];
+            for (let n = focus ? el.parentElement : el; n; n = n.parentElement)
+              surface.unshift(getComputedStyle(n).backgroundColor);
+            const a = luminance([...surface, focus ? style.outlineColor : style.color]);
+            const b = luminance(surface);
+            ratios[selector] = (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
+          }
+          return ratios;
+        }""",
+        {"selectors": selectors, "focus": focus},
+    )
+    minimum = min(ratios.values())
+    assert minimum >= (3 if focus else 4.5), (state, ratios)
+    print("Minimum preview contrast", state, round(minimum, 2))
+
+
+def check_dialog(page):
+    """Exercise the add dialog in the narrow layout using only keyboard navigation."""
+    page.set_viewport_size({"width": 375, "height": 760})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.screenshot(path=REPORTS / "source-narrow.png", full_page=True)
+    page.locator("#search").focus()
+    page.keyboard.press("Tab")
+    expect(page.get_by_role("button", name="Refresh inventory")).to_be_focused()
+    page.keyboard.press("Tab")
+    opener = page.get_by_role("button", name="Add filament")
+    expect(opener).to_be_focused()
+    check_contrast(page, "keyboard focus", [":focus-visible"], focus=True)
+    page.keyboard.press("Enter")
+    modal = page.get_by_role("dialog", name="Add filament")
+    expect(modal).to_be_visible()
+    expect(page.get_by_label("Product key")).to_be_focused()
+    page.keyboard.press("Tab")
+    expect(modal.get_by_role("combobox", name="Availability")).to_be_focused()
+    page.keyboard.press("Shift+Tab")
+    expect(page.get_by_label("Product key")).to_be_focused()
+    assert modal.evaluate("(dialog) => dialog.scrollWidth <= dialog.clientWidth")
+    check_contrast(page, "dialog", ["#editor label", "#editor input", "#editor .muted"])
+    page.screenshot(path=REPORTS / "dialog-narrow.png")
+    page.keyboard.press("Escape")
+    expect(modal).to_be_hidden()
+    expect(opener).to_be_focused()
+    page.set_viewport_size({"width": 1280, "height": 900})
+
+
 def trial(browser, failure):
     with fixture(failure) as (origin, token):
         context = browser.new_context(
@@ -78,7 +150,11 @@ def trial(browser, failure):
         context.route("**/*", inspect)
         page.on("pageerror", lambda exc: errors.append(str(exc)))
         page.goto(origin)
-        page.locator("#token").fill(token)
+        page.keyboard.press("Tab")
+        expect(page.get_by_role("link", name="Skip to console")).to_be_focused()
+        page.keyboard.press("Tab")
+        expect(page.get_by_label("Operator token")).to_be_focused()
+        page.keyboard.insert_text(token)
         page.keyboard.press("Enter")
         expect(page.locator("#inventory")).to_contain_text("90071992547409931234")
         assert not page.locator("#token").input_value()
@@ -93,34 +169,31 @@ def trial(browser, failure):
             page.locator("#search").fill(identity)
             expect(page.locator("#inventory tbody tr")).to_have_count(1)
             expect(page.locator("#inventory code")).to_have_text(identity)
-            page.get_by_role("button", name="Copy ID").focus()
+            copy = page.get_by_role("button", name="Copy ID")
+            expect(copy).to_have_accessible_name(re.compile(re.escape(identity) + "$"))
+            copy.focus()
             page.keyboard.press("Enter")
             page.wait_for_function(
                 "async value => (await navigator.clipboard.readText()) === value", arg=identity
             )
         page.locator("#search").fill("")
         page.screenshot(path=REPORTS / "source.png", full_page=True)
-        # Measure the rendered system preview. This cannot establish brand conformance.
-        contrast = page.evaluate("""() => {
-          const ctx = document.createElement('canvas').getContext('2d');
-          function luminance(color) {
-            ctx.fillStyle = color;
-            ctx.fillRect(0, 0, 1, 1);
-            const rgb = ctx.getImageData(0, 0, 1, 1).data.slice(0, 3);
-            const [r,g,b] = Array.from(rgb, c => {
-              const n = c / 255;
-              return n <= 0.04045 ? n/12.92 : ((n+0.055)/1.055)**2.4;
-            });
-            return 0.2126*r + 0.7152*g + 0.0722*b;
-          }
-          return ['body','.panel','#create','#search','#refresh'].map(selector => {
-            const s = getComputedStyle(document.querySelector(selector));
-            const a = luminance(s.color), b = luminance(s.backgroundColor);
-            return (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
-          });
-        }""")
-        assert min(contrast) >= 4.5, contrast
-        print("Minimum preview text contrast", round(min(contrast), 2))
+        check_contrast(
+            page,
+            "source",
+            [
+                "body",
+                "#console .panel",
+                "#create",
+                "#search",
+                "#refresh",
+                "#inventory .muted",
+                "#inventory .badge",
+                "#inventory .quiet",
+            ],
+        )
+        if not failure:
+            check_dialog(page)
         expect(page.locator("#console")).not_to_have_attribute("aria-busy", "true")
         page.locator("#create").focus()
         page.keyboard.press("Enter")
@@ -139,7 +212,16 @@ def trial(browser, failure):
             page.get_by_label("TD", exact=True).fill("3")
             page.get_by_role("button", name="Save").click()
             expect(row).to_contain_text("TD · 3")
-            row.get_by_text("Delete", exact=True).click()
+            expect(page.locator("#inventory")).to_be_focused()
+            remove = row.get_by_role("button", name=re.compile("Delete .*sku:blue"))
+            remove.focus()
+            page.keyboard.press("Space")
+            modal = page.get_by_role("dialog", name="Delete filament")
+            expect(modal.get_by_role("button", name="Cancel")).to_be_focused()
+            expect(modal).to_have_accessible_description(re.compile("sku:blue.*Native ID"))
+            page.keyboard.press("Enter")
+            expect(remove).to_be_focused()
+            page.keyboard.press("Enter")
             page.get_by_text("Confirm delete", exact=True).click()
             expect(status).to_contain_text("delete · confirmed")
             expect(row).to_have_count(0)
@@ -165,6 +247,7 @@ def trial(browser, failure):
             page.locator("#realms button").filter(has_text="local").click()
             expect(page.locator("#details")).to_contain_text("Comparison · stale")
             expect(page.locator("#create")).to_be_hidden()
+            check_contrast(page, "vassal", ["#details .notice", "#details .muted"])
             page.screenshot(path=REPORTS / "vassal.png", full_page=True)
             page.locator("#details button").click()
             expect(page.locator("#console")).not_to_have_attribute("aria-busy", "true")
@@ -175,6 +258,7 @@ def trial(browser, failure):
             expect(status).to_contain_text("authorization required")
             page.set_viewport_size({"width": 375, "height": 760})
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            check_contrast(page, "expired", ["#status.error", "#settings pre"])
             page.screenshot(path=REPORTS / "expired.png", full_page=True)
             assert ("POST", "/api/v1/realms/local/connect") in trace
         writes = [
@@ -189,6 +273,7 @@ def trial(browser, failure):
         )
         page.locator("#logout").click()
         expect(page.locator("#console")).to_be_hidden()
+        expect(page.get_by_label("Operator token")).to_be_focused()
         assert "90071992547409931234" not in page.content()
         assert (
             not page.evaluate("localStorage.length+sessionStorage.length")
