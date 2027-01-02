@@ -147,6 +147,12 @@ def check_dialog(page):
     """Exercise the add dialog in the narrow layout using only keyboard navigation."""
     page.set_viewport_size({"width": 375, "height": 760})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    inventory = page.locator("#inventory")
+    assert inventory.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+    expect(inventory.get_by_role("columnheader", name="Native ID")).to_have_count(1)
+    expect(inventory.get_by_role("row")).to_have_count(3)
+    expect(inventory.locator(".column-label").first).to_be_visible()
+    check_contrast(page, "mobile labels", ["#inventory .column-label"])
     page.screenshot(path=REPORTS / "source-narrow.png", full_page=True)
     page.locator("#search").focus()
     page.keyboard.press("Tab")

@@ -63,7 +63,9 @@ async function api(s, path, method = "GET", data, revision) {
     if (revision && response.status >= 500 && !body.outcome) {
       throw new Error("Indeterminate response · " + reason, {cause: response.status});
     }
-    throw new Error((body.outcome || "Failed") + " · " + reason, {cause: response.status});
+    const outcome = body.outcome || "Failed";
+    const detail = outcome === reason ? outcome : outcome + " · " + reason;
+    throw new Error(detail, {cause: response.status});
   }
   return {body, revision: response.headers.get("Inventory-Revision")};
 }
@@ -175,13 +177,22 @@ function renderRows(s) {
   if (!s.inventory) return;
   const query = byId("search").value.trim().toLowerCase();
   const table = element("table");
+  // Preserve table semantics when mobile styles stack the cells.
+  table.setAttribute("role", "table");
   const header = table.createTHead().insertRow();
+  table.tHead.setAttribute("role", "rowgroup");
+  header.setAttribute("role", "row");
   for (const title of ["Product", "Native ID", "Availability", "Fields"]) {
     header.append(element("th", title));
   }
   const writable = can(s, "update") || can(s, "delete");
   if (writable) header.append(element("th", "Actions"));
+  for (const th of header.cells) {
+    th.scope = "col";
+    th.setAttribute("role", "columnheader");
+  }
   const rows = table.createTBody();
+  rows.setAttribute("role", "rowgroup");
   for (const record of s.inventory.records) {
     const product = record.product.key || "Unknown · " + record.product.candidates.join(", ");
     const fields = Object.entries(record.fields).map(([name, field]) =>
@@ -189,20 +200,32 @@ function renderRows(s) {
     const terms = [record.native_id, product, record.unit_key, record.availability, ...fields];
     if (query && !terms.join(" ").toLowerCase().includes(query)) continue;
     const row = rows.insertRow();
-    const identity = row.insertCell();
+    row.setAttribute("role", "row");
+    function nextCell() {
+      const cell = row.insertCell();
+      cell.setAttribute("role", "cell");
+      const label = element("span", header.cells[cell.cellIndex].textContent, "column-label");
+      label.setAttribute("aria-hidden", "true");
+      cell.append(label);
+      return cell;
+    }
+    const identity = nextCell();
     identity.append(element("strong", record.fields.name?.value || product));
     if (record.fields.name?.value) identity.append(element("p", product, "muted"));
     if (record.unit_key) identity.append(element("p", record.unit_key));
     const id = element("code", record.native_id);
-    row.insertCell().append(id, recordButton(record, "Copy ID", () => copyID(s, id)));
-    const availability = row.insertCell();
+    nextCell().append(id, recordButton(record, "Copy ID", () => copyID(s, id)));
+    const availability = nextCell();
     availability.append(element("span", record.availability, "badge " + record.availability),
       element("p", record.managed ? "Managed" : "Unmanaged"));
-    const values = row.insertCell();
+    const values = nextCell();
     for (const field of fields) values.append(element("div", field));
     if (writable) {
-      const actions = row.insertCell();
-      if (!record.managed) continue;
+      if (!record.managed) {
+        row.insertCell().setAttribute("role", "cell");
+        continue;
+      }
+      const actions = nextCell();
       if (can(s, "update")) actions.append(recordButton(record, "Edit", () => edit(s, "update", record)));
       if (can(s, "delete")) actions.append(recordButton(record, "Delete", () => edit(s, "delete", record), "danger"));
     }

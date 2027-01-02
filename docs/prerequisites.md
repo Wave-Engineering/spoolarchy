@@ -56,10 +56,9 @@ any mount. No registry push or running Swarm is required to parse the stack.
   file and directory durability. Repeat exclusion, interference and recovery
   checks on the actual mount, including CephFS if used. A local advisory lock
   alone is insufficient. See [HueForge evidence](provider/hueforge.md).
-- **Distribution.** The approved versioned web export, public redistribution
-  permission, manifests, fonts and notices are pending. See [web identity
-  verification](ui-brand.md). A successful system-style trial leaves that
-  requirement open.
+- **Distribution.** The approved stylesheet and OFL fonts are packaged
+  locally. Retain the manifest and notices. See [web identity
+  verification](ui-brand.md) before replacing any assets.
 
 ## Dependencies and licensing
 

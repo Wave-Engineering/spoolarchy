@@ -128,7 +128,7 @@ unset trial_token
    digests, actual loaded faces, computed color pairs and ratios, restrained
    accent, keyboard evidence and sanitized source, Vassal, settings and
    failure screenshots. Require 4.5:1 normal text and 3:1 large text and
-   relevant controls. The current system preview cannot satisfy R-40.
+   relevant controls. Check both narrow and desktop layouts.
 
 ## MV-05 — Live Bambu Cloud to HueForge
 

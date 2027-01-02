@@ -100,8 +100,10 @@ def require_release(statuses: dict[str, str]) -> None:
 
 def test_trace_and_release_blockers() -> None:
     statuses = trace(SPEC.read_text(), REPORT.read_text())
-    for item in ("2.3 AC-1", "2.4 AC-1", "MV-02", "MV-03", "MV-05", "IT-17", "DM-22"):
+    for item in ("2.3 AC-1", "2.4 AC-1", "MV-02", "MV-03", "MV-05"):
         assert statuses[item] == "Blocked"
+    for item in ("IT-17", "DM-22", "E2E-04", "E2E-06", "MV-06"):
+        assert statuses[item] == "Pass"
     with pytest.raises(ValueError, match="unmet beta criteria"):
         require_release(statuses)
 

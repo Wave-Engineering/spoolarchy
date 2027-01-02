@@ -91,7 +91,12 @@ including reopen and no-op runs. Record evidence against the tested commit.
 
 ## 5. Finish the console and distributions · #11 and #18
 
-Start export authorization in parallel with milestone 1. Obtain the
+**2027-01-02.** [PR #39](https://github.com/Wave-Engineering/spoolarchy/pull/39)
+verified authorized export 2027-01-02.1, local font delivery and wheel/image
+parity on disposable Linux inputs. The remaining console work is the manual
+MV-04 review. Repeat these checks for each release candidate.
+
+Confirm the
 [approved web export](ui-brand.md), redistribution permission, digests and
 font notices. Verify loaded faces, keyboard navigation, focus, actual
 contrast, narrow layouts and same-origin requests. Capture sanitized states.
