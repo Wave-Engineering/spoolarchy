@@ -30,7 +30,25 @@ screenshots, checksums, wheel and source archive. The image was runner-local.
 These hashes identify that run only. For each subsequent revision use its
 own verification artifact and CI log. No beta release artifact exists.
 
-The Wave 9 integration checkout passed 121 tests with 95% statement coverage.
+[Wave 9 CI](https://github.com/Wave-Engineering/spoolarchy/actions/runs/53243491302)
+tested `be9afab3dd328991d4046e349a828308e8e95db3` and passed 121 tests with
+95% statement coverage. The browser also rejected a stale edit after a
+second client changed the inventory, then refreshed without replay.
+The lowest measured text contrast across five sampled system-preview
+elements was 14.35:1. This measures neither focus contrast nor brand assets.
+
+| Wave 9 artifact | SHA-256 |
+| --- | --- |
+| Wheel | `a347b4b47917ca174fb2d310360f38611971e298d3c04e8a100339a84c4e4fd5` |
+| Source archive | `5cf42cdb8e01ff6d6a9f3884610fa76e3c4dd9f861111bc5e17e5f6c4c2dfea9` |
+| Image ID | `40cc6da9ee1abefdb90d90346cc6006e8b2ec0b74e9259b7c25a4e4a9e29f7c3` |
+
+The [browser trial](../../scripts/verify-browser.py) also checks the extra
+native ID criterion in #11. It searches ungrouped physical rows and uses
+keyboard activation to copy both a long decimal and a UUID. The
+[HTTP test](../../tests/integration/test_rest_admission.py) checks the same
+UUID in two Realms with different scoped handles for #13.
+
 The validator accounted for 415 requirement-to-check links. It reported
 28 unmet entries across the checks, deliverables and phase decisions. These
 entries overlap. The test count includes the two tests that verify rejection

@@ -33,6 +33,13 @@ class BrowserFixture(FakeStrategy):
                 fields=(KnowledgeValue(name="name", kind="known", value="Green <PLA>"),),
                 availability="available",
             )
+            uuid = "04fdbf8a-25a2-46d0-8400-089d2feef54a"
+            self.rows[uuid] = ProductMembership(
+                native=NativeRecordIdentity(realm_id=definition.id, locator=uuid),
+                product=ProductIdentity(key="sku:amber"),
+                fields=(KnowledgeValue(name="name", kind="known", value="Amber"),),
+                availability="available",
+            )
             if os.environ.get("TRIAL_FAILURE"):
                 self.failure = MutationOutcome(status="indeterminate", reason="indeterminate")
 
