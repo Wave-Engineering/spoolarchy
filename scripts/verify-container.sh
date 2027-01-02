@@ -60,6 +60,9 @@ assert os.statvfs("/").f_flag & os.ST_RDONLY
 assert os.access("/tmp", os.W_OK)'
 [[ $(docker inspect --format '{{range .Mounts}}{{if eq .Type "volume"}}volume{{end}}{{end}}' "$container") == "" ]]
 
+digest=$(sha256sum src/spoolarchy/web/brand/manifest.json | cut -d' ' -f1)
+docker exec -i "$container" python -I - "$digest" < scripts/verify-assets.py
+
 # Restart the same container with the same mounts. Each pass must begin idle
 # with no retained reconciliation report, then block the unverified source.
 for phase in initial restart; do

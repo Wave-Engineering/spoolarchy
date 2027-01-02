@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 WEB = Path(__file__).resolve().parents[2] / "src/spoolarchy/web"
-APPROVED_MANIFEST_SHA256: str | None = None
+APPROVED_MANIFEST_SHA256 = "eb40bcceb1e3c50b762f582148cfb4927627face552d59bbbf47fae1173de550"
 
 
 def digest(path: Path) -> str:
@@ -41,12 +41,9 @@ def verify_export(web: Path, approved: str | None) -> None:
 
 
 def test_brand_export_manifest() -> None:
-    if APPROVED_MANIFEST_SHA256 is None:
-        assert not any((WEB / name).exists() for name in ("brand", "fonts"))
-        with pytest.raises(ValueError, match="unapproved"):
-            verify_export(WEB, None)
-    else:
-        verify_export(WEB, APPROVED_MANIFEST_SHA256)
+    verify_export(WEB, APPROVED_MANIFEST_SHA256)
+    with pytest.raises(ValueError, match="unapproved"):
+        verify_export(WEB, None)
 
 
 if __name__ == "__main__":
@@ -80,3 +77,8 @@ def test_synthetic_export_integrity(tmp_path: Path) -> None:
     (tmp_path / "fonts/demo.woff2").write_text("changed")
     with pytest.raises(ValueError, match="contents"):
         verify_export(tmp_path, approved)
+
+
+def test_style_uses_exported_colors() -> None:
+    css = (WEB / "style.css").read_text()
+    assert not re.search(r"#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|lab)\(", css, re.I)

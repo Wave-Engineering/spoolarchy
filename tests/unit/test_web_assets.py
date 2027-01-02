@@ -25,11 +25,16 @@ CONFIG = RuntimeConfig(
 def test_static_ui_contract() -> None:
     app = create_app(CONFIG, SecretStr(TOKEN), FIXTURES)
     with TestClient(app, base_url=BASE) as client:
-        for path, name, mime in (
-            ("/", "index.html", "text/html"),
-            ("/app.js", "app.js", "text/javascript"),
-            ("/style.css", "style.css", "text/css"),
+        for path, mime in (
+            ("/", "text/html"),
+            ("/app.js", "text/javascript"),
+            ("/style.css", "text/css"),
+            ("/brand/tokens.css", "text/css"),
+            ("/fonts/Outfit-variable.woff2", "font/woff2"),
+            ("/fonts/PlusJakartaSans-variable.woff2", "font/woff2"),
+            ("/fonts/JetBrainsMono-variable.woff2", "font/woff2"),
         ):
+            name = path[1:] or "index.html"
             result = client.get(path)
             assert result.status_code == 200 and result.content
             assert result.content == files("spoolarchy").joinpath("web", name).read_bytes()
@@ -52,9 +57,14 @@ def test_static_ui_contract() -> None:
                 "form-action 'none'",
                 "script-src 'self'",
                 "style-src 'self'",
+                "font-src 'self'",
                 "connect-src 'self'",
             } <= policy
-            assert TOKEN not in result.text and "hidden-scope" not in result.text
+            assert path not in app.openapi()["paths"]
+            assert TOKEN.encode() not in result.content and b"hidden-scope" not in result.content
+            if mime == "font/woff2":
+                assert result.content.startswith(b"wOF2")
+                continue
             assert not re.search(
                 r"\b(?:localStorage|sessionStorage|indexedDB|document\.cookie)\b",
                 result.text,
@@ -63,7 +73,6 @@ def test_static_ui_contract() -> None:
             assert not re.search(
                 r"https?://|(?:href|src)\s*=\s*['\"]//|url\(\s*['\"]?//", result.text, re.I
             )
-            assert path not in app.openapi()["paths"]
         assert client.get("/api/v1/settings").status_code == 401
         assert client.get("/api/v1/openapi.json").status_code == 401
         assert client.get("/", headers={"Origin": "https://foreign.example"}).status_code == 403
@@ -75,7 +84,12 @@ def test_static_ui_contract() -> None:
             "/web/app.js",
             "/app.js.map",
             "/style.css/",
-            "/brand/tokens.css",
+            "/brand/manifest.json",
+            "/brand/NOTICE",
+            "/brand/tokens.css.map",
+            "/fonts/SomethingElse.woff2",
+            "/fonts/Outfit-variable.woff2/",
+            "/fonts/%2e%2e/brand/NOTICE",
             "/%2e%2e/cli.py",
             "/favicon.ico",
             "/missing",

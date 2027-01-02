@@ -18,7 +18,7 @@ token = Path(os.environ["SPOOLARCHY_API_TOKEN_FILE"]).read_text().rstrip("\r\n")
 assert token
 
 
-def check(route, status=200, *, method="GET", auth=True):
+def check(route, status=200, *, method="GET", auth=True, asset=False):
     client = HTTPConnection("127.0.0.1", port, timeout=5)
     try:
         headers = {"Authorization": "Bearer " + token} if auth else {}
@@ -29,11 +29,12 @@ def check(route, status=200, *, method="GET", auth=True):
         assert response.status == status, (route, response.status, status)
         if status != 200:
             assert response.getheader("Inventory-Revision") is None
-        if route in ("/", "/app.js", "/style.css"):
+        if asset:
             name = route[1:] or "index.html"
             web = Path(__file__).resolve().parents[1] / "src/spoolarchy/web"
             assert body == (web / name).read_bytes()
-            assert "default-src 'none'" in response.getheader("Content-Security-Policy", "")
+            policy = response.getheader("Content-Security-Policy", "")
+            assert "default-src 'none'" in policy and "font-src 'self'" in policy
             return
         return json.loads(body)
     finally:
@@ -48,8 +49,19 @@ for _ in range(100):
         time.sleep(0.1)
 else:
     raise AssertionError("loopback server unavailable")
-for asset in ("/", "/style.css", "/app.js"):
-    check(asset, auth=False)
+for route in (
+    "/",
+    "/style.css",
+    "/app.js",
+    "/brand/tokens.css",
+    "/fonts/Outfit-variable.woff2",
+    "/fonts/PlusJakartaSans-variable.woff2",
+    "/fonts/JetBrainsMono-variable.woff2",
+):
+    check(route, auth=False, asset=True)
+for route in ("/brand/NOTICE", "/brand/manifest.json"):
+    check(route, 404, auth=False)
+print("Served shell, token CSS and three fonts match the source bytes")
 check("/api/v1/settings", 401, auth=False)
 settings = check("/api/v1/settings")
 assert settings["sovereign_id"] == "source"

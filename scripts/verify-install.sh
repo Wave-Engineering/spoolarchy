@@ -10,6 +10,9 @@ if (( ${#wheels[@]} != 1 || ${#sdists[@]} != 1 )); then
 fi
 
 smoke="$PWD/scripts/verify-api.py"
+manifest="$PWD/src/spoolarchy/web/brand/manifest.json"
+assets="$PWD/scripts/verify-assets.py"
+digest=$(python3 -I -c 'import hashlib, sys; print(hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest())' "$manifest")
 temp=$(mktemp -d)
 trap 'rm -rf -- "$temp"' EXIT
 uv export --locked --no-dev --no-emit-project --output-file "$temp/runtime.txt" >/dev/null
@@ -25,6 +28,7 @@ uv pip check --python "$python"
     expected=$("$python" -I -c 'from importlib.metadata import version; print(version("spoolarchy"))')
     actual=$(venv/bin/spoolarchy --version)
     "$python" -I -c 'from importlib.resources import files; assert all(files("spoolarchy").joinpath(p).read_bytes() for p in ("api/app.py", "api/routes.py", "web/index.html", "web/style.css", "web/app.js"))'
+    "$python" -I "$assets" "$digest"
     # Test-only Strategies must never be installed in the runtime package.
     "$python" -I -c 'from importlib.metadata import files; assert all(p.name != "fake_strategy.py" for p in files("spoolarchy"))'
     [[ "$actual" == "spoolarchy $expected" ]]

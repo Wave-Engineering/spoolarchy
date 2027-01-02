@@ -122,7 +122,7 @@ async function poll(s) {
     const {body} = await api(s, "/reconciliations/current");
     if (session !== s || cycle !== s.cycle) return;
     active = Boolean(body.current || body.pending);
-    panel.replaceChildren(element("p", body.pending ? "Run pending" : active ? "Active" : "Idle"));
+    panel.replaceChildren(element("p", body.pending ? "Run pending" : active ? "Active" : "Idle", "badge"));
     for (const [title, run] of [["Current", body.current], ["Latest", body.latest]]) {
       if (!run) continue;
       panel.append(element("h3", title + " · " + run.state),
@@ -196,7 +196,7 @@ function renderRows(s) {
     const id = element("code", record.native_id);
     row.insertCell().append(id, recordButton(record, "Copy ID", () => copyID(s, id)));
     const availability = row.insertCell();
-    availability.append(element("span", record.availability, "badge"),
+    availability.append(element("span", record.availability, "badge " + record.availability),
       element("p", record.managed ? "Managed" : "Unmanaged"));
     const values = row.insertCell();
     for (const field of fields) values.append(element("div", field));

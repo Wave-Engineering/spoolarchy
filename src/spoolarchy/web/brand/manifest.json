@@ -1,0 +1,13 @@
+{
+  "version": "2027-01-02.1",
+  "generator_revision": "a0f3cab39cd538368b327184785618eebf13012c",
+  "recipe": "Run python -I build_tokens.py in the Oak & Wave brand kit. Copy build/tokens.css unchanged to brand/ and the three referenced WOFF2 files to fonts/.",
+  "redistribution": "Project owner authorized public redistribution of the generated stylesheet on 2027-01-02. Unmodified fonts distributed under SIL OFL 1.1. See NOTICE.",
+  "sha256": {
+    "brand/NOTICE": "e9ea1745ead0f459e0b42d35b16632ba24d022263950cf1164dff45267ffdf21",
+    "brand/tokens.css": "853f2362707eae83f27b82befe78a71757e6ccf7a30ac6befd022512f34fe7cd",
+    "fonts/JetBrainsMono-variable.woff2": "83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be",
+    "fonts/Outfit-variable.woff2": "6c18d579fd87c3776be068b762cbc83fde3acb543d49eabd3ade842eb987e887",
+    "fonts/PlusJakartaSans-variable.woff2": "153fc85b70298beeb1d61a5f723331649e7f23bb77302a66e61cb3e2fbdb5e79"
+  }
+}
