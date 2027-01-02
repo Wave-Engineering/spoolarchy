@@ -79,3 +79,18 @@ advertised. Missing revision returns 428. On 409 refresh and review. A 401
 means the operator token failed. A 503 can mean provider access or observation
 is incomplete. A 504 or lost response leaves the effect uncertain. Inspect
 native state before deciding what to do. Never retry a mutation automatically.
+
+## Local web client
+
+Open the configured loopback address in your browser (default
+`http://127.0.0.1:8080/`). The page, `/app.js` and `/style.css` are public
+package resources. The browser loads them from the same origin. They contain
+no configuration or session credentials. Enter the operator token in the
+page. Reloading requires entering it again.
+
+The client uses the same authenticated REST operations as the examples above.
+Use the native inventory ID to find a record within its Realm. Only the
+Sovereign offers editing controls when its Strategy supports the operation.
+Settings and Vassals are read-only. A missing or incomplete observation cannot
+establish that a Realm is empty. The current UI uses provisional styling while
+the versioned Oak and Wave export awaits approval.

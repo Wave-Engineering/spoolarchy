@@ -19,3 +19,15 @@ tokens, paths, account identifiers and personal records from evidence.
    RM-05 and fresh native state. Reuse a prior revision and verify conflict
    with no dispatch. Attempt settings and direct Vassal writes and confirm
    refusal. Inspect logs for secret or body leakage. Stop and discard fixtures.
+
+## Browser trial (E2E-04 and part of MV-04)
+
+From a checkout after `make setup`, use a Python environment with Playwright
+and Chromium on PATH to run `python scripts/verify-browser.py`. Only synthetic
+stores are attached to this ephemeral server. Inspect the captures under
+`reports/browser/` locally. Repeat with keyboard alone at desktop and narrow
+widths. Check accessible names, focus visibility and return from dialogs,
+status announcements, reduced motion, long ID fidelity, stale conflict
+handling and that sign-out clears inventory. Verify authorized requests stay
+on origin. Repeat read-only checks on installed artifacts. Complete the
+[brand review](../ui-brand.md) separately before accepting R-40.

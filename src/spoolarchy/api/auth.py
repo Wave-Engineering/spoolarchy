@@ -163,7 +163,7 @@ class OperatorBoundary:
             delivered = True
             return {"type": "http.request", "body": bytes(data), "more_body": False}
 
-        # This version serves only non-streaming JSON. Do not send headers until
+        # JSON and static assets use one body. Send headers only after
         # the response fits and the handler has returned successfully.
         response: list[Message] = []
 
