@@ -99,3 +99,39 @@ the final inventory against the original baseline. Stop on any discrepancy.
 Do not issue cleanup by name or automatically retry a timed-out request.
 Studio edits visible in a browser demonstrate propagation only. They cannot
 establish that the proxy can write.
+
+## Inventory port with an injected reader · #16
+
+`BambuCloudStrategy(scope, limits, read_page)` in `strategies/bambu_strategy.py`
+accepts an already authorized reader owned by the caller. `connect(None)`
+enables that reader locally. The adapter has no sign-in mechanism and rejects
+supplied credentials. A 401 or 403 stops reads until a new connection attempt.
+Reconnecting or closing discards in-flight results and prevents further page reads
+from that request. Closing drops the reader reference. No production factory or native writer is
+enabled.
+
+Only a counted, fully accounted list with independent scope and revision
+evidence on every page can produce a complete snapshot. Tests supply that
+evidence synthetically. A hits-only browser response stays diagnostic and
+exposes no unverified rows through the inventory port. Incomplete snapshots
+use an internal `unverified` placeholder that must never be issued as an API
+revision. Freshness requires a new verified observation. The snapshot revision
+binds the attested scope and provider revision to rows sorted by native ID,
+including the preset and transient digests of unmapped fields. Reordering
+alone has no effect. If a provider reuses its revision after an edit, the
+changed evidence still makes the snapshot stale. The digest cannot establish
+authority or substitute for a conditional provider write.
+
+Each physical unit carries its decimal inventory ID as an exact string within
+its Realm. No preset, name, color or spool ID establishes cross-Realm product
+identity. The planner holds these records pending correspondence evidence.
+Within the synthetic trials a depleted zero-weight unit is unavailable. A
+positive weight within any known capacity, active status and a negative
+depletion flag indicate availability. Missing or contradictory evidence leaves
+availability unknown. Opaque RGB and RGBA forms normalize to six-digit RGB.
+Palettes, partial opacity and conflicting colors cannot supply a scalar color.
+
+Run `uv run --locked pytest tests/unit/test_bambu_strategy.py` for the
+read-only port, malformed or incomplete observations, freshness and rejection
+of all three mutation methods. The separate synthetic mutation rehearsal above
+remains isolated from this adapter.
