@@ -21,7 +21,7 @@ from .routes import router
 _UI_HEADERS = {
     "Content-Security-Policy": (
         "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; "
-        "script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'"
+        "script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'"
     ),
     "Cross-Origin-Opener-Policy": "same-origin",
     "Cross-Origin-Resource-Policy": "same-origin",
@@ -86,6 +86,22 @@ def create_app(
     @app.get("/style.css", include_in_schema=False)
     def stylesheet() -> Response:
         return _asset("style.css", "text/css")
+
+    @app.get("/brand/tokens.css", include_in_schema=False)
+    def tokens() -> Response:
+        return _asset("brand/tokens.css", "text/css")
+
+    @app.get("/fonts/Outfit-variable.woff2", include_in_schema=False)
+    def outfit() -> Response:
+        return _asset("fonts/Outfit-variable.woff2", "font/woff2")
+
+    @app.get("/fonts/PlusJakartaSans-variable.woff2", include_in_schema=False)
+    def plus_jakarta_sans() -> Response:
+        return _asset("fonts/PlusJakartaSans-variable.woff2", "font/woff2")
+
+    @app.get("/fonts/JetBrainsMono-variable.woff2", include_in_schema=False)
+    def jetbrains_mono() -> Response:
+        return _asset("fonts/JetBrainsMono-variable.woff2", "font/woff2")
 
     @app.get("/healthz", include_in_schema=False)
     async def health() -> dict[str, str]:

@@ -53,10 +53,56 @@ def fixture(failure):
             server.wait(timeout=10)
 
 
-def check_contrast(page, state, selectors, *, focus=False):
-    """Sample the active system preview, including inherited and transparent surfaces."""
+def check_brand(page):
+    """Resolve tokens in Chromium and verify the actual font faces used by each role."""
+    page.evaluate(
+        """async () => {
+          const root = getComputedStyle(document.documentElement);
+          const probe = document.createElement("span");
+          document.body.append(probe);
+          function role(selector, prop, name, pseudo = null) {
+            const token = "--" + name;
+            if (!root.getPropertyValue(token).trim()) throw Error("Missing " + token);
+            probe.style[prop] = "var(" + token + ")";
+            const expected = getComputedStyle(probe)[prop];
+            const actual = getComputedStyle(document.querySelector(selector), pseudo)[prop];
+            if (!expected || actual !== expected)
+              throw Error(selector + " " + prop + ": " + actual + " != " + expected);
+          }
+          role("body", "backgroundColor", "color-surface-900");
+          role("body", "color", "color-text-100");
+          role("#console .panel", "backgroundColor", "color-surface-800");
+          role("#console .panel", "paddingTop", "spacing-6");
+          role("#create", "backgroundColor", "color-brand-cyan");
+          role("#create", "color", "color-text-inverse");
+          role(".masthead", "backgroundImage", "gradient-signature", "::after");
+          role("#inventory .badge.available", "color", "color-semantic-success");
+          await document.fonts.ready;
+          for (const [selector, font, size, name] of [
+            ["h1", "display", "xl", "Outfit"],
+            ["body", "body", "base", "Plus Jakarta Sans"],
+            ["#inventory code", "mono", "sm", "JetBrains Mono"]
+          ]) {
+            role(selector, "fontFamily", "font-" + font);
+            role(selector, "fontSize", "font-size-web-" + size);
+            const style = getComputedStyle(document.querySelector(selector));
+            const spec = style.fontWeight + " " + style.fontSize + ' "' + name + '"';
+            if (!document.fonts.check(spec)) throw Error("Font unavailable " + spec);
+            const faces = await document.fonts.load(spec, "Spoolarchy 123");
+            if (!faces.length || !faces.every(face => face.status === "loaded"))
+              throw Error("Unloaded face " + spec);
+          }
+          probe.remove();
+        }"""
+    )
+    print("Verified brand colors, spacing, gradient and loaded display, body and code faces")
+
+
+def check_contrast(page, state, selectors, *, indicator="color"):
+    """Sample rendered controls and text, including inherited and transparent surfaces."""
     ratios = page.evaluate(
-        """({selectors, focus}) => {
+        """({selectors, indicator}) => {
+          const focus = indicator === "outlineColor";
           const ctx = document.createElement('canvas').getContext('2d');
           function luminance(colors) {
             ctx.clearRect(0, 0, 1, 1);
@@ -79,20 +125,22 @@ def check_contrast(page, state, selectors, *, focus=False):
             const style = getComputedStyle(el);
             if (focus && (style.outlineStyle === "none" || parseFloat(style.outlineWidth) < 2))
               throw Error("Missing keyboard outline");
+            if (indicator === "borderTopColor" && parseFloat(style.borderTopWidth) < 1)
+              throw Error("Missing control border");
             const surface = [];
-            for (let n = focus ? el.parentElement : el; n; n = n.parentElement)
+            for (let n = indicator === "color" ? el : el.parentElement; n; n = n.parentElement)
               surface.unshift(getComputedStyle(n).backgroundColor);
-            const a = luminance([...surface, focus ? style.outlineColor : style.color]);
+            const a = luminance([...surface, style[indicator]]);
             const b = luminance(surface);
             ratios[selector] = (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
           }
           return ratios;
         }""",
-        {"selectors": selectors, "focus": focus},
+        {"selectors": selectors, "indicator": indicator},
     )
     minimum = min(ratios.values())
-    assert minimum >= (3 if focus else 4.5), (state, ratios)
-    print("Minimum preview contrast", state, round(minimum, 2))
+    assert minimum >= (4.5 if indicator == "color" else 3), (state, ratios)
+    print("Minimum contrast", state, round(minimum, 2))
 
 
 def check_dialog(page):
@@ -106,7 +154,7 @@ def check_dialog(page):
     page.keyboard.press("Tab")
     opener = page.get_by_role("button", name="Add filament")
     expect(opener).to_be_focused()
-    check_contrast(page, "keyboard focus", [":focus-visible"], focus=True)
+    check_contrast(page, "keyboard focus", [":focus-visible"], indicator="outlineColor")
     page.keyboard.press("Enter")
     modal = page.get_by_role("dialog", name="Add filament")
     expect(modal).to_be_visible()
@@ -133,6 +181,7 @@ def trial(browser, failure):
         page.set_default_timeout(4000)
         errors = []
         trace = []
+        assets = set()
 
         def inspect(route):
             req = route.request
@@ -141,6 +190,8 @@ def trial(browser, failure):
                 route.abort()
                 return
             path = req.url[len(origin) :]
+            if req.resource_type in ("stylesheet", "font"):
+                assets.add(path)
             if path.startswith("/api/"):
                 if req.headers.get("authorization") != "Bearer " + token:
                     errors.append("missing operator authorization")
@@ -150,6 +201,8 @@ def trial(browser, failure):
         context.route("**/*", inspect)
         page.on("pageerror", lambda exc: errors.append(str(exc)))
         page.goto(origin)
+        check_contrast(page, "login", ["h1", "#login-form .muted", "#login-form button"])
+        page.screenshot(path=REPORTS / "login.png", full_page=True)
         page.keyboard.press("Tab")
         expect(page.get_by_role("link", name="Skip to console")).to_be_focused()
         page.keyboard.press("Tab")
@@ -157,6 +210,17 @@ def trial(browser, failure):
         page.keyboard.insert_text(token)
         page.keyboard.press("Enter")
         expect(page.locator("#inventory")).to_contain_text("90071992547409931234")
+        expect(page.locator("#console")).not_to_have_attribute("aria-busy", "true")
+        expect(page.locator("#inventory .badge").first).to_have_text("available")
+        check_brand(page)
+        assert assets == {
+            "/brand/tokens.css",
+            "/style.css",
+            "/fonts/Outfit-variable.woff2",
+            "/fonts/JetBrainsMono-variable.woff2",
+            "/fonts/PlusJakartaSans-variable.woff2",
+        }, assets
+        print("Verified same-origin assets", sorted(assets))
         assert not page.locator("#token").input_value()
         assert token not in page.content()
         assert (
@@ -192,6 +256,9 @@ def trial(browser, failure):
                 "#inventory .quiet",
             ],
         )
+        check_contrast(
+            page, "control borders", ["#search", "#refresh", "#create"], indicator="borderTopColor"
+        )
         if not failure:
             check_dialog(page)
         expect(page.locator("#console")).not_to_have_attribute("aria-busy", "true")
@@ -204,6 +271,7 @@ def trial(browser, failure):
         if failure:
             expect(status).to_contain_text("indeterminate")
             expect(page.locator("#inventory")).not_to_contain_text("sku:blue")
+            check_contrast(page, "uncertain", ["#status"])
             page.screenshot(path=REPORTS / "uncertain.png", full_page=True)
         else:
             row = page.locator("#inventory tbody tr").filter(has_text="sku:blue")
