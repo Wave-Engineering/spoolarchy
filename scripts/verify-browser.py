@@ -88,8 +88,16 @@ def trial(browser, failure):
             and not context.cookies()
         )
         assert not page.locator("#inventory pla").count()
-        page.locator("#search").fill("90071992547409931234")
-        expect(page.locator("#inventory tbody tr")).to_have_count(1)
+        context.grant_permissions(["clipboard-read", "clipboard-write"], origin=origin)
+        for identity in ("90071992547409931234", "04fdbf8a-25a2-46d0-8400-089d2feef54a"):
+            page.locator("#search").fill(identity)
+            expect(page.locator("#inventory tbody tr")).to_have_count(1)
+            expect(page.locator("#inventory code")).to_have_text(identity)
+            page.get_by_role("button", name="Copy ID").focus()
+            page.keyboard.press("Enter")
+            page.wait_for_function(
+                "async value => (await navigator.clipboard.readText()) === value", arg=identity
+            )
         page.locator("#search").fill("")
         page.screenshot(path=REPORTS / "source.png", full_page=True)
         # Measure the rendered system preview. This cannot establish brand conformance.
