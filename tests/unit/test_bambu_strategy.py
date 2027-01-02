@@ -149,3 +149,41 @@ async def test_freshness_and_disabled_mutations() -> None:
     assert await client.connect(None) == "unavailable"
     assert not (await client.observe(SCOPE)).complete
     assert len(script.calls) == 4
+
+
+@pytest.mark.asyncio
+async def test_reused_revision_preserves_native_evidence() -> None:
+    first = spool(1) | {"note": "private-note", "filamentId": "other-preset"}
+    script = Script(
+        observed(first, spool(2)),
+        observed(spool(2), first),
+        observed(first | {"filamentId": "replacement"}, spool(2)),
+        observed(first | {"note": "changed"}, spool(2)),
+    )
+    client = BambuCloudStrategy(SCOPE, Limits(), script.read)
+    await client.connect(None)
+    snapshot = await client.observe(SCOPE)
+    for private in ("private-note", "other-preset", BOUND.revision):
+        assert private not in snapshot.model_dump_json()
+    assert await client.check_freshness(snapshot) == "current"
+    assert await client.check_freshness(snapshot) == "stale"
+    assert await client.check_freshness(snapshot) == "stale"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("reconnect", [False, True])
+async def test_connection_change_aborts_pending_pages(reconnect: bool) -> None:
+    async def interrupted(offset: int, limit: int) -> PageReceipt:
+        assert offset == 0
+        if reconnect:
+            await client.connect(None)
+        else:
+            await client.close()
+        return page(1, total=2)
+
+    client = BambuCloudStrategy(SCOPE, Limits(), interrupted)
+    await client.connect(None)
+    result = await client.observe(SCOPE)
+    assert not result.complete and not result.records
+    assert result.diagnostics == ("rejected",)
+    assert (await client.capabilities()).completeness == "unknown"

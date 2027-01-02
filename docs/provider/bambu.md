@@ -106,7 +106,8 @@ establish that the proxy can write.
 accepts an already authorized reader owned by the caller. `connect(None)`
 enables that reader locally. The adapter has no sign-in mechanism and rejects
 supplied credentials. A 401 or 403 stops reads until a new connection attempt.
-Closing drops the reader reference. No production factory or native writer is
+Reconnecting or closing discards in-flight results and prevents further page reads
+from that request. Closing drops the reader reference. No production factory or native writer is
 enabled.
 
 Only a counted, fully accounted list with independent scope and revision
@@ -114,8 +115,12 @@ evidence on every page can produce a complete snapshot. Tests supply that
 evidence synthetically. A hits-only browser response stays diagnostic and
 exposes no unverified rows through the inventory port. Incomplete snapshots
 use an internal `unverified` placeholder that must never be issued as an API
-revision. Freshness requires a new verified observation of the same revision
-and mapped records. Reordering alone has no effect.
+revision. Freshness requires a new verified observation. The snapshot revision
+binds the attested scope and provider revision to rows sorted by native ID,
+including the preset and transient digests of unmapped fields. Reordering
+alone has no effect. If a provider reuses its revision after an edit, the
+changed evidence still makes the snapshot stale. The digest cannot establish
+authority or substitute for a conditional provider write.
 
 Each physical unit carries its decimal inventory ID as an exact string within
 its Realm. No preset, name, color or spool ID establishes cross-Realm product

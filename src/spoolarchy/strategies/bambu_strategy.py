@@ -1,5 +1,7 @@
 """Read-only inventory port over injected Bambu page receipts. No native login."""
 
+import hashlib
+import json
 import re
 from datetime import UTC, datetime
 from typing import Literal
@@ -23,7 +25,7 @@ from ..models import (
     Scope,
     WritePrecondition,
 )
-from .bambu_cloud import ReadPage, Spool, read_pages
+from .bambu_cloud import PageReceipt, ReadPage, Spool, read_pages
 
 
 def _text(name: Literal["manufacturer", "name", "material"], value: str) -> KnowledgeValue:
@@ -72,6 +74,21 @@ def _unit(scope: Scope, row: Spool) -> PhysicalInventoryUnit:
     )
 
 
+def _revision(observed: WritePrecondition, rows: list[Spool]) -> str:
+    # Bind the attested revision to all evidence, including unmapped fields.
+    # JSON escapes embedded newlines so each sorted row has a distinct boundary.
+    digest = hashlib.sha256(json.dumps(observed.model_dump(), sort_keys=True).encode())
+    for row in rows:
+        evidence = [row.model_dump(), row._extra_digest.hex()]
+        digest.update(b"\n")
+        digest.update(json.dumps(evidence, sort_keys=True, separators=(",", ":")).encode())
+    return digest.hexdigest()
+
+
+class _ConnectionChanged(Exception):
+    pass
+
+
 class BambuCloudStrategy:
     """The caller owns the authorized reader. Only counted, attested reads can complete."""
 
@@ -80,9 +97,11 @@ class BambuCloudStrategy:
         self._limits = limits
         self._read: ReadPage | None = read_page
         self._access: AccessState = "unavailable"
+        self._generation = 0
         self._verified = False
 
     async def connect(self, credential: SecretStr | None) -> AccessState:
+        self._generation += 1
         self._verified = False
         if self._read is None:
             self._access = "unavailable"
@@ -124,8 +143,19 @@ class BambuCloudStrategy:
         if self._access != "ready" or self._read is None:
             return self._failure("unsupported_operation")
 
-        result = await read_pages(self._read, scope, self._limits)
-        if self._access != "ready":
+        generation, read = self._generation, self._read
+
+        async def read_current(offset: int, limit: int) -> PageReceipt:
+            receipt = await read(offset, limit)
+            if generation != self._generation or self._access != "ready":
+                raise _ConnectionChanged
+            return receipt
+
+        try:
+            result = await read_pages(read_current, scope, self._limits)
+        except _ConnectionChanged:
+            return self._failure("rejected")
+        if generation != self._generation or self._access != "ready":
             return self._failure("rejected")
         if "authorization_required" in result.issues:
             self._access = "authorization_required"
@@ -134,11 +164,12 @@ class BambuCloudStrategy:
             # Never return another account's unverified rows through the inventory port.
             return self._failure("verification_mismatch")
 
+        rows = sorted(result.rows, key=lambda r: r.id)
         snapshot = InventorySnapshot(
             scope=scope,
             observed_at=datetime.now(UTC),
-            revision=result.observed.revision,
-            records=tuple(_unit(scope, r) for r in sorted(result.rows, key=lambda r: r.id)),
+            revision=_revision(result.observed, rows),
+            records=tuple(_unit(scope, r) for r in rows),
             complete=True,
         )
         self._verified = True
@@ -170,6 +201,7 @@ class BambuCloudStrategy:
         return MutationOutcome(status="rejected", reason="unsupported_operation")
 
     async def close(self) -> None:
+        self._generation += 1
         self._read = None
         self._access = "unavailable"
         self._verified = False
