@@ -1078,422 +1078,186 @@ Canonical domain source [Domain Model Appendix A](DOMAIN-MODEL.md#appendix-a-eve
 
 ### Appendix V: Verification Requirements Traceability Matrix (VRTM)
 
-Planned verification. Evidence/status remains Pending until each candidate test/AC is executed and recorded. Each item maps to §6 or §8; source policies and decisions trace §3. During implementation record evidence URL/path, tested commit and outcome per row. Final verification closes only when mandatory rows pass.
+**Beta blocked.** The matrix groups each requirement's original verification
+links by outcome. IT, E2E and MV refer to §6. Numbered AC entries refer to
+the corresponding §8 story and criterion. Read across a row to see what
+remains open. A requirement passes only when every mapped item passes.
 
-| Req ID | Requirement (short) | Source | Verification Item | Verification Method | Status |
+[Wave 8 artifact CI](https://github.com/Wave-Engineering/spoolarchy/actions/runs/53243014766)
+tested `9a34ff95defe6bf2990e71bbd252f7f1d009219b`.
+[Updated CI](https://github.com/Wave-Engineering/spoolarchy/actions/runs/53243111443)
+tested `823f411f323e4f00bbe6f33830b2f60c84ed85f6`. These runs cover
+the automated baseline, including the browser, wheel, OCI and stack checks.
+See [candidate results](verification/beta-results.md) for Wave 9 journeys,
+manual observations, candidate revisions, deliverables and phase decisions.
+The [manual procedures](verification/manual-procedures.md) define the required
+observations. A passed fixture or investigation covers only its stated scope.
+
+Run `uv run --locked python -m tests.unit.test_verification_evidence` to
+check release eligibility. This check intentionally fails while mandatory
+evidence is incomplete. Development tests check trace integrity separately.
+
+| Req ID | Requirement | Source | Pass | Partial | Blocked |
 | --- | --- | --- | --- | --- | --- |
-| R-01 | Config validation | §3; P-01,P-22; D-08,D-09 | §6 IT-01 | Integration | Pending |
-| R-01 | Config validation | §3; P-01,P-22; D-08,D-09 | §6 E2E-01 | E2E | Pending |
-| R-01 | Config validation | §3; P-01,P-22; D-08,D-09 | §6 MV-01 | Manual | Pending |
-| R-01 | Config validation | §3; P-01,P-22; D-08,D-09 | §8 Story 2.1 AC-1 | Test / inspection per AC | Pending |
-| R-01 | Config validation | §3; P-01,P-22; D-08,D-09 | §8 Story 4.1 AC-2 | Test / inspection per AC | Pending |
-| R-02 | Access failure not empty | §3; P-02,P-07,P-09; D-13,D-20 | §6 IT-02 | Integration | Pending |
-| R-02 | Access failure not empty | §3; P-02,P-07,P-09; D-13,D-20 | §6 IT-04 | Integration | Pending |
-| R-02 | Access failure not empty | §3; P-02,P-07,P-09; D-13,D-20 | §6 E2E-04 | E2E | Pending |
-| R-02 | Access failure not empty | §3; P-02,P-07,P-09; D-13,D-20 | §6 MV-01 | Manual | Pending |
-| R-02 | Access failure not empty | §3; P-02,P-07,P-09; D-13,D-20 | §6 MV-02 | Manual | Pending |
-| R-02 | Access failure not empty | §3; P-02,P-07,P-09; D-13,D-20 | §8 Story 1.2 AC-1 | Test / inspection per AC | Pending |
-| R-02 | Access failure not empty | §3; P-02,P-07,P-09; D-13,D-20 | §8 Story 2.3 AC-1 | Test / inspection per AC | Pending |
-| R-02 | Access failure not empty | §3; P-02,P-07,P-09; D-13,D-20 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-02 | Access failure not empty | §3; P-02,P-07,P-09; D-13,D-20 | §8 Story 4.1 AC-1 | Test / inspection per AC | Pending |
-| R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | §6 IT-01 | Integration | Pending |
-| R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | §6 IT-05 | Integration | Pending |
-| R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | §6 IT-11 | Integration | Pending |
-| R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | §6 IT-12 | Integration | Pending |
-| R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | §6 IT-15 | Integration | Pending |
-| R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | §6 E2E-01 | E2E | Pending |
-| R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | §6 E2E-02 | E2E | Pending |
-| R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | §6 MV-02 | Manual | Pending |
-| R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | §6 MV-05 | Manual | Pending |
-| R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | §6 MV-07 | Manual | Pending |
-| R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | §8 Story 1.2 AC-1 | Test / inspection per AC | Pending |
-| R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | §8 Story 2.1 AC-1 | Test / inspection per AC | Pending |
-| R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | §8 Story 2.3 AC-1 | Test / inspection per AC | Pending |
-| R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | §8 Story 2.3 AC-2 | Test / inspection per AC | Pending |
-| R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | §8 Story 2.4 AC-1 | Test / inspection per AC | Pending |
-| R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | §8 Story 2.4 AC-2 | Test / inspection per AC | Pending |
-| R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | §8 Story 2.5 AC-2 | Test / inspection per AC | Pending |
-| R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | §8 Story 4.1 AC-1 | Test / inspection per AC | Pending |
-| R-04 | Source-only authorized CRUD | §3; P-03,P-22; D-04,D-28 | §6 IT-03 | Integration | Pending |
-| R-04 | Source-only authorized CRUD | §3; P-03,P-22; D-04,D-28 | §6 IT-11 | Integration | Pending |
-| R-04 | Source-only authorized CRUD | §3; P-03,P-22; D-04,D-28 | §6 IT-15 | Integration | Pending |
-| R-04 | Source-only authorized CRUD | §3; P-03,P-22; D-04,D-28 | §6 E2E-01 | E2E | Pending |
-| R-04 | Source-only authorized CRUD | §3; P-03,P-22; D-04,D-28 | §6 E2E-04 | E2E | Pending |
-| R-04 | Source-only authorized CRUD | §3; P-03,P-22; D-04,D-28 | §6 MV-02 | Manual | Pending |
-| R-04 | Source-only authorized CRUD | §3; P-03,P-22; D-04,D-28 | §6 MV-05 | Manual | Pending |
-| R-04 | Source-only authorized CRUD | §3; P-03,P-22; D-04,D-28 | §8 Story 2.3 AC-1 | Test / inspection per AC | Pending |
-| R-04 | Source-only authorized CRUD | §3; P-03,P-22; D-04,D-28 | §8 Story 2.5 AC-2 | Test / inspection per AC | Pending |
-| R-04 | Source-only authorized CRUD | §3; P-03,P-22; D-04,D-28 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-04 | Source-only authorized CRUD | §3; P-03,P-22; D-04,D-28 | §8 Story 3.2 AC-1 | Test / inspection per AC | Pending |
-| R-04 | Source-only authorized CRUD | §3; P-03,P-22; D-04,D-28 | §8 Story 4.1 AC-1 | Test / inspection per AC | Pending |
-| R-05 | No blind replay | §3; P-04,P-17; D-27 | §6 IT-05 | Integration | Pending |
-| R-05 | No blind replay | §3; P-04,P-17; D-27 | §6 IT-10 | Integration | Pending |
-| R-05 | No blind replay | §3; P-04,P-17; D-27 | §6 IT-11 | Integration | Pending |
-| R-05 | No blind replay | §3; P-04,P-17; D-27 | §6 IT-15 | Integration | Pending |
-| R-05 | No blind replay | §3; P-04,P-17; D-27 | §6 E2E-05 | E2E | Pending |
-| R-05 | No blind replay | §3; P-04,P-17; D-27 | §6 MV-02 | Manual | Pending |
-| R-05 | No blind replay | §3; P-04,P-17; D-27 | §6 MV-04 | Manual | Pending |
-| R-05 | No blind replay | §3; P-04,P-17; D-27 | §8 Story 2.3 AC-1 | Test / inspection per AC | Pending |
-| R-05 | No blind replay | §3; P-04,P-17; D-27 | §8 Story 2.4 AC-1 | Test / inspection per AC | Pending |
-| R-05 | No blind replay | §3; P-04,P-17; D-27 | §8 Story 2.5 AC-1 | Test / inspection per AC | Pending |
-| R-05 | No blind replay | §3; P-04,P-17; D-27 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | §6 IT-01 | Integration | Pending |
-| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | §6 IT-02 | Integration | Pending |
-| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | §6 IT-11 | Integration | Pending |
-| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | §6 IT-13 | Integration | Pending |
-| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | §6 E2E-01 | E2E | Pending |
-| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | §6 E2E-04 | E2E | Pending |
-| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | §6 E2E-06 | E2E | Pending |
-| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | §6 MV-01 | Manual | Pending |
-| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | §6 MV-04 | Manual | Pending |
-| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | §6 MV-06 | Manual | Pending |
-| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | §8 Story 1.2 AC-2 | Test / inspection per AC | Pending |
-| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | §8 Story 2.1 AC-1 | Test / inspection per AC | Pending |
-| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | §8 Story 3.1 AC-2 | Test / inspection per AC | Pending |
-| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | §8 Story 3.2 AC-1 | Test / inspection per AC | Pending |
-| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | §8 Story 3.2 AC-2 | Test / inspection per AC | Pending |
-| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | §8 Story 3.3 AC-1 | Test / inspection per AC | Pending |
-| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | §8 Story 4.1 AC-2 | Test / inspection per AC | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §6 IT-02 | Integration | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §6 IT-13 | Integration | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §6 IT-14 | Integration | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §6 IT-16 | Integration | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §6 E2E-05 | E2E | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §6 E2E-06 | E2E | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §6 MV-04 | Manual | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §6 MV-05 | Manual | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §6 MV-06 | Manual | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §6 MV-07 | Manual | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §8 Story 1.1 AC-2 | Test / inspection per AC | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §8 Story 1.2 AC-2 | Test / inspection per AC | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §8 Story 1.3 AC-2 | Test / inspection per AC | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §8 Story 2.1 AC-2 | Test / inspection per AC | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §8 Story 2.3 AC-2 | Test / inspection per AC | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §8 Story 2.4 AC-2 | Test / inspection per AC | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §8 Story 2.5 AC-2 | Test / inspection per AC | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §8 Story 3.1 AC-2 | Test / inspection per AC | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §8 Story 3.2 AC-2 | Test / inspection per AC | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §8 Story 3.3 AC-1 | Test / inspection per AC | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §8 Story 4.1 AC-1 | Test / inspection per AC | Pending |
-| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | §8 Story 4.1 AC-2 | Test / inspection per AC | Pending |
-| R-08 | Establish realm access | §3; P-02,P-22; D-11,D-28 | §6 IT-02 | Integration | Pending |
-| R-08 | Establish realm access | §3; P-02,P-22; D-11,D-28 | §6 IT-15 | Integration | Pending |
-| R-08 | Establish realm access | §3; P-02,P-22; D-11,D-28 | §6 E2E-04 | E2E | Pending |
-| R-08 | Establish realm access | §3; P-02,P-22; D-11,D-28 | §6 MV-01 | Manual | Pending |
-| R-08 | Establish realm access | §3; P-02,P-22; D-11,D-28 | §6 MV-02 | Manual | Pending |
-| R-08 | Establish realm access | §3; P-02,P-22; D-11,D-28 | §8 Story 1.2 AC-1 | Test / inspection per AC | Pending |
-| R-08 | Establish realm access | §3; P-02,P-22; D-11,D-28 | §8 Story 2.3 AC-1 | Test / inspection per AC | Pending |
-| R-08 | Establish realm access | §3; P-02,P-22; D-11,D-28 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-08 | Establish realm access | §3; P-02,P-22; D-11,D-28 | §8 Story 3.1 AC-2 | Test / inspection per AC | Pending |
-| R-08 | Establish realm access | §3; P-02,P-22; D-11,D-28 | §8 Story 3.2 AC-1 | Test / inspection per AC | Pending |
-| R-09 | Configured triggers | §3; P-05; D-25,D-28 | §6 IT-03 | Integration | Pending |
-| R-09 | Configured triggers | §3; P-05; D-25,D-28 | §6 IT-11 | Integration | Pending |
-| R-09 | Configured triggers | §3; P-05; D-25,D-28 | §6 E2E-01 | E2E | Pending |
-| R-09 | Configured triggers | §3; P-05; D-25,D-28 | §6 MV-04 | Manual | Pending |
-| R-09 | Configured triggers | §3; P-05; D-25,D-28 | §8 Story 2.5 AC-1 | Test / inspection per AC | Pending |
-| R-09 | Configured triggers | §3; P-05; D-25,D-28 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-10 | Single admission/coalescing | §3; P-03,P-06; D-25 | §6 IT-03 | Integration | Pending |
-| R-10 | Single admission/coalescing | §3; P-03,P-06; D-25 | §6 IT-11 | Integration | Pending |
-| R-10 | Single admission/coalescing | §3; P-03,P-06; D-25 | §6 E2E-05 | E2E | Pending |
-| R-10 | Single admission/coalescing | §3; P-03,P-06; D-25 | §6 MV-04 | Manual | Pending |
-| R-10 | Single admission/coalescing | §3; P-03,P-06; D-25 | §8 Story 2.5 AC-1 | Test / inspection per AC | Pending |
-| R-10 | Single admission/coalescing | §3; P-03,P-06; D-25 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-11 | Pending work fresh | §3; P-20; D-25,D-27 | §6 IT-03 | Integration | Pending |
-| R-11 | Pending work fresh | §3; P-20; D-25,D-27 | §6 IT-10 | Integration | Pending |
-| R-11 | Pending work fresh | §3; P-20; D-25,D-27 | §6 E2E-05 | E2E | Pending |
-| R-11 | Pending work fresh | §3; P-20; D-25,D-27 | §6 MV-04 | Manual | Pending |
-| R-11 | Pending work fresh | §3; P-20; D-25,D-27 | §8 Story 2.5 AC-1 | Test / inspection per AC | Pending |
-| R-12 | Complete source snapshot | §3; P-07; D-13,D-20 | §6 IT-04 | Integration | Pending |
-| R-12 | Complete source snapshot | §3; P-07; D-13,D-20 | §6 IT-08 | Integration | Pending |
-| R-12 | Complete source snapshot | §3; P-07; D-13,D-20 | §6 E2E-01 | E2E | Pending |
-| R-12 | Complete source snapshot | §3; P-07; D-13,D-20 | §6 E2E-03 | E2E | Pending |
-| R-12 | Complete source snapshot | §3; P-07; D-13,D-20 | §6 E2E-05 | E2E | Pending |
-| R-12 | Complete source snapshot | §3; P-07; D-13,D-20 | §6 MV-02 | Manual | Pending |
-| R-12 | Complete source snapshot | §3; P-07; D-13,D-20 | §6 MV-05 | Manual | Pending |
-| R-12 | Complete source snapshot | §3; P-07; D-13,D-20 | §8 Story 1.2 AC-1 | Test / inspection per AC | Pending |
-| R-12 | Complete source snapshot | §3; P-07; D-13,D-20 | §8 Story 2.2 AC-2 | Test / inspection per AC | Pending |
-| R-12 | Complete source snapshot | §3; P-07; D-13,D-20 | §8 Story 2.3 AC-1 | Test / inspection per AC | Pending |
-| R-12 | Complete source snapshot | §3; P-07; D-13,D-20 | §8 Story 2.5 AC-1 | Test / inspection per AC | Pending |
-| R-12 | Complete source snapshot | §3; P-07; D-13,D-20 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-12 | Complete source snapshot | §3; P-07; D-13,D-20 | §8 Story 4.1 AC-1 | Test / inspection per AC | Pending |
-| R-13 | Block incomplete source | §3; P-07,P-14; D-20,D-22 | §6 IT-04 | Integration | Pending |
-| R-13 | Block incomplete source | §3; P-07,P-14; D-20,D-22 | §6 E2E-03 | E2E | Pending |
-| R-13 | Block incomplete source | §3; P-07,P-14; D-20,D-22 | §6 E2E-05 | E2E | Pending |
-| R-13 | Block incomplete source | §3; P-07,P-14; D-20,D-22 | §8 Story 1.2 AC-1 | Test / inspection per AC | Pending |
-| R-13 | Block incomplete source | §3; P-07,P-14; D-20,D-22 | §8 Story 2.3 AC-1 | Test / inspection per AC | Pending |
-| R-13 | Block incomplete source | §3; P-07,P-14; D-20,D-22 | §8 Story 2.5 AC-1 | Test / inspection per AC | Pending |
-| R-14 | Generic target execution | §3; P-08; D-08,D-24 | §6 IT-12 | Integration | Pending |
-| R-14 | Generic target execution | §3; P-08; D-08,D-24 | §6 E2E-01 | E2E | Pending |
-| R-14 | Generic target execution | §3; P-08; D-08,D-24 | §6 E2E-02 | E2E | Pending |
-| R-14 | Generic target execution | §3; P-08; D-08,D-24 | §6 MV-05 | Manual | Pending |
-| R-14 | Generic target execution | §3; P-08; D-08,D-24 | §6 MV-07 | Manual | Pending |
-| R-14 | Generic target execution | §3; P-08; D-08,D-24 | §8 Story 2.5 AC-1 | Test / inspection per AC | Pending |
-| R-14 | Generic target execution | §3; P-08; D-08,D-24 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-14 | Generic target execution | §3; P-08; D-08,D-24 | §8 Story 4.1 AC-1 | Test / inspection per AC | Pending |
-| R-15 | Scoped target observation | §3; P-09; D-20,D-23 | §6 IT-05 | Integration | Pending |
-| R-15 | Scoped target observation | §3; P-09; D-20,D-23 | §6 IT-08 | Integration | Pending |
-| R-15 | Scoped target observation | §3; P-09; D-20,D-23 | §6 IT-10 | Integration | Pending |
-| R-15 | Scoped target observation | §3; P-09; D-20,D-23 | §6 IT-15 | Integration | Pending |
-| R-15 | Scoped target observation | §3; P-09; D-20,D-23 | §6 E2E-03 | E2E | Pending |
-| R-15 | Scoped target observation | §3; P-09; D-20,D-23 | §6 E2E-05 | E2E | Pending |
-| R-15 | Scoped target observation | §3; P-09; D-20,D-23 | §6 MV-03 | Manual | Pending |
-| R-15 | Scoped target observation | §3; P-09; D-20,D-23 | §6 MV-05 | Manual | Pending |
-| R-15 | Scoped target observation | §3; P-09; D-20,D-23 | §8 Story 1.3 AC-1 | Test / inspection per AC | Pending |
-| R-15 | Scoped target observation | §3; P-09; D-20,D-23 | §8 Story 2.2 AC-2 | Test / inspection per AC | Pending |
-| R-15 | Scoped target observation | §3; P-09; D-20,D-23 | §8 Story 2.4 AC-1 | Test / inspection per AC | Pending |
-| R-15 | Scoped target observation | §3; P-09; D-20,D-23 | §8 Story 2.5 AC-1 | Test / inspection per AC | Pending |
-| R-15 | Scoped target observation | §3; P-09; D-20,D-23 | §8 Story 4.1 AC-1 | Test / inspection per AC | Pending |
-| R-16 | Deterministic identity | §3; P-10; D-19 | §6 IT-06 | Integration | Pending |
-| R-16 | Deterministic identity | §3; P-10; D-19 | §6 E2E-03 | E2E | Pending |
-| R-16 | Deterministic identity | §3; P-10; D-19 | §6 MV-03 | Manual | Pending |
-| R-16 | Deterministic identity | §3; P-10; D-19 | §6 MV-05 | Manual | Pending |
-| R-16 | Deterministic identity | §3; P-10; D-19 | §8 Story 2.2 AC-1 | Test / inspection per AC | Pending |
-| R-17 | Ambiguity holds | §3; P-10,P-15; D-19,D-23 | §6 IT-06 | Integration | Pending |
-| R-17 | Ambiguity holds | §3; P-10,P-15; D-19,D-23 | §6 IT-08 | Integration | Pending |
-| R-17 | Ambiguity holds | §3; P-10,P-15; D-19,D-23 | §6 E2E-03 | E2E | Pending |
-| R-17 | Ambiguity holds | §3; P-10,P-15; D-19,D-23 | §6 MV-03 | Manual | Pending |
-| R-17 | Ambiguity holds | §3; P-10,P-15; D-19,D-23 | §8 Story 2.2 AC-1 | Test / inspection per AC | Pending |
-| R-18 | Native granularity | §3; P-11; D-18,D-24 | §6 IT-06 | Integration | Pending |
-| R-18 | Native granularity | §3; P-11; D-18,D-24 | §6 IT-12 | Integration | Pending |
-| R-18 | Native granularity | §3; P-11; D-18,D-24 | §6 E2E-02 | E2E | Pending |
-| R-18 | Native granularity | §3; P-11; D-18,D-24 | §6 E2E-03 | E2E | Pending |
-| R-18 | Native granularity | §3; P-11; D-18,D-24 | §6 MV-05 | Manual | Pending |
-| R-18 | Native granularity | §3; P-11; D-18,D-24 | §6 MV-07 | Manual | Pending |
-| R-18 | Native granularity | §3; P-11; D-18,D-24 | §8 Story 2.1 AC-2 | Test / inspection per AC | Pending |
-| R-18 | Native granularity | §3; P-11; D-18,D-24 | §8 Story 2.2 AC-1 | Test / inspection per AC | Pending |
-| R-19 | Authoritative knowledge | §3; P-12; D-21,D-22 | §6 IT-07 | Integration | Pending |
-| R-19 | Authoritative knowledge | §3; P-12; D-21,D-22 | §6 IT-11 | Integration | Pending |
-| R-19 | Authoritative knowledge | §3; P-12; D-21,D-22 | §6 E2E-03 | E2E | Pending |
-| R-19 | Authoritative knowledge | §3; P-12; D-21,D-22 | §6 MV-02 | Manual | Pending |
-| R-19 | Authoritative knowledge | §3; P-12; D-21,D-22 | §6 MV-03 | Manual | Pending |
-| R-19 | Authoritative knowledge | §3; P-12; D-21,D-22 | §6 MV-05 | Manual | Pending |
-| R-19 | Authoritative knowledge | §3; P-12; D-21,D-22 | §8 Story 2.1 AC-2 | Test / inspection per AC | Pending |
-| R-19 | Authoritative knowledge | §3; P-12; D-21,D-22 | §8 Story 2.2 AC-1 | Test / inspection per AC | Pending |
-| R-19 | Authoritative knowledge | §3; P-12; D-21,D-22 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31,D-33 | §6 IT-07 | Integration | Pending |
-| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31,D-33 | §6 E2E-02 | E2E | Pending |
-| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31,D-33 | §6 E2E-03 | E2E | Pending |
-| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31,D-33 | §6 MV-03 | Manual | Pending |
-| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31,D-33 | §6 MV-05 | Manual | Pending |
-| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31,D-33 | §8 Story 2.2 AC-1 | Test / inspection per AC | Pending |
-| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31,D-33 | §8 Story 2.4 AC-2 | Test / inspection per AC | Pending |
-| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31,D-33 | §8 Story 4.1 AC-1 | Test / inspection per AC | Pending |
-| R-21 | Attributable reference gaps | §3; P-14; D-02,D-22,D-31 | §6 IT-07 | Integration | Pending |
-| R-21 | Attributable reference gaps | §3; P-14; D-02,D-22,D-31 | §6 E2E-03 | E2E | Pending |
-| R-21 | Attributable reference gaps | §3; P-14; D-02,D-22,D-31 | §6 MV-03 | Manual | Pending |
-| R-21 | Attributable reference gaps | §3; P-14; D-02,D-22,D-31 | §6 MV-05 | Manual | Pending |
-| R-21 | Attributable reference gaps | §3; P-14; D-02,D-22,D-31 | §8 Story 2.2 AC-1 | Test / inspection per AC | Pending |
-| R-22 | Omit unusable | §3; P-14,P-15; D-02,D-22,D-23 | §6 IT-07 | Integration | Pending |
-| R-22 | Omit unusable | §3; P-14,P-15; D-02,D-22,D-23 | §6 IT-08 | Integration | Pending |
-| R-22 | Omit unusable | §3; P-14,P-15; D-02,D-22,D-23 | §6 E2E-03 | E2E | Pending |
-| R-22 | Omit unusable | §3; P-14,P-15; D-02,D-22,D-23 | §6 MV-03 | Manual | Pending |
-| R-22 | Omit unusable | §3; P-14,P-15; D-02,D-22,D-23 | §6 MV-05 | Manual | Pending |
-| R-22 | Omit unusable | §3; P-14,P-15; D-02,D-22,D-23 | §8 Story 1.3 AC-1 | Test / inspection per AC | Pending |
-| R-22 | Omit unusable | §3; P-14,P-15; D-02,D-22,D-23 | §8 Story 2.2 AC-1 | Test / inspection per AC | Pending |
-| R-22 | Omit unusable | §3; P-14,P-15; D-02,D-22,D-23 | §8 Story 4.1 AC-1 | Test / inspection per AC | Pending |
-| R-23 | No factual trust audit | §3; P-13,P-14; D-31 | §6 IT-07 | Integration | Pending |
-| R-23 | No factual trust audit | §3; P-13,P-14; D-31 | §6 E2E-03 | E2E | Pending |
-| R-23 | No factual trust audit | §3; P-13,P-14; D-31 | §6 MV-03 | Manual | Pending |
-| R-23 | No factual trust audit | §3; P-13,P-14; D-31 | §6 MV-07 | Manual | Pending |
-| R-23 | No factual trust audit | §3; P-13,P-14; D-31 | §8 Story 1.3 AC-2 | Test / inspection per AC | Pending |
-| R-23 | No factual trust audit | §3; P-13,P-14; D-31 | §8 Story 2.2 AC-1 | Test / inspection per AC | Pending |
-| R-23 | No factual trust audit | §3; P-13,P-14; D-31 | §8 Story 2.4 AC-2 | Test / inspection per AC | Pending |
-| R-23 | No factual trust audit | §3; P-13,P-14; D-31 | §8 Story 4.1 AC-2 | Test / inspection per AC | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §6 IT-05 | Integration | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §6 IT-06 | Integration | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §6 IT-08 | Integration | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §6 IT-12 | Integration | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §6 E2E-01 | E2E | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §6 E2E-03 | E2E | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §6 MV-03 | Manual | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §6 MV-05 | Manual | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §8 Story 2.2 AC-2 | Test / inspection per AC | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §8 Story 2.4 AC-1 | Test / inspection per AC | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §8 Story 2.5 AC-1 | Test / inspection per AC | Pending |
-| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-25 | Freshness/safe preconditions | §3; P-16; D-26 | §6 IT-05 | Integration | Pending |
-| R-25 | Freshness/safe preconditions | §3; P-16; D-26 | §6 IT-09 | Integration | Pending |
-| R-25 | Freshness/safe preconditions | §3; P-16; D-26 | §6 IT-15 | Integration | Pending |
-| R-25 | Freshness/safe preconditions | §3; P-16; D-26 | §6 E2E-03 | E2E | Pending |
-| R-25 | Freshness/safe preconditions | §3; P-16; D-26 | §6 E2E-05 | E2E | Pending |
-| R-25 | Freshness/safe preconditions | §3; P-16; D-26 | §6 MV-03 | Manual | Pending |
-| R-25 | Freshness/safe preconditions | §3; P-16; D-26 | §6 MV-05 | Manual | Pending |
-| R-25 | Freshness/safe preconditions | §3; P-16; D-26 | §6 MV-06 | Manual | Pending |
-| R-25 | Freshness/safe preconditions | §3; P-16; D-26 | §8 Story 1.2 AC-1 | Test / inspection per AC | Pending |
-| R-25 | Freshness/safe preconditions | §3; P-16; D-26 | §8 Story 1.3 AC-1 | Test / inspection per AC | Pending |
-| R-25 | Freshness/safe preconditions | §3; P-16; D-26 | §8 Story 2.3 AC-1 | Test / inspection per AC | Pending |
-| R-25 | Freshness/safe preconditions | §3; P-16; D-26 | §8 Story 2.4 AC-1 | Test / inspection per AC | Pending |
-| R-25 | Freshness/safe preconditions | §3; P-16; D-26 | §8 Story 2.5 AC-1 | Test / inspection per AC | Pending |
-| R-25 | Freshness/safe preconditions | §3; P-16; D-26 | §8 Story 3.3 AC-2 | Test / inspection per AC | Pending |
-| R-25 | Freshness/safe preconditions | §3; P-16; D-26 | §8 Story 4.1 AC-1 | Test / inspection per AC | Pending |
-| R-26 | Stop invalidated run | §3; P-16,P-19; D-26,D-27 | §6 IT-09 | Integration | Pending |
-| R-26 | Stop invalidated run | §3; P-16,P-19; D-26,D-27 | §6 E2E-05 | E2E | Pending |
-| R-26 | Stop invalidated run | §3; P-16,P-19; D-26,D-27 | §8 Story 2.5 AC-1 | Test / inspection per AC | Pending |
-| R-27 | Finite apply | §3; P-17; D-26,D-27 | §6 IT-05 | Integration | Pending |
-| R-27 | Finite apply | §3; P-17; D-26,D-27 | §6 IT-09 | Integration | Pending |
-| R-27 | Finite apply | §3; P-17; D-26,D-27 | §6 IT-10 | Integration | Pending |
-| R-27 | Finite apply | §3; P-17; D-26,D-27 | §6 E2E-05 | E2E | Pending |
-| R-27 | Finite apply | §3; P-17; D-26,D-27 | §8 Story 2.4 AC-1 | Test / inspection per AC | Pending |
-| R-27 | Finite apply | §3; P-17; D-26,D-27 | §8 Story 2.5 AC-1 | Test / inspection per AC | Pending |
-| R-28 | Verify observed outcome | §3; P-18; D-14,D-27 | §6 IT-09 | Integration | Pending |
-| R-28 | Verify observed outcome | §3; P-18; D-14,D-27 | §6 IT-10 | Integration | Pending |
-| R-28 | Verify observed outcome | §3; P-18; D-14,D-27 | §6 E2E-01 | E2E | Pending |
-| R-28 | Verify observed outcome | §3; P-18; D-14,D-27 | §6 E2E-03 | E2E | Pending |
-| R-28 | Verify observed outcome | §3; P-18; D-14,D-27 | §6 E2E-05 | E2E | Pending |
-| R-28 | Verify observed outcome | §3; P-18; D-14,D-27 | §6 MV-03 | Manual | Pending |
-| R-28 | Verify observed outcome | §3; P-18; D-14,D-27 | §6 MV-04 | Manual | Pending |
-| R-28 | Verify observed outcome | §3; P-18; D-14,D-27 | §6 MV-05 | Manual | Pending |
-| R-28 | Verify observed outcome | §3; P-18; D-14,D-27 | §8 Story 2.5 AC-1 | Test / inspection per AC | Pending |
-| R-28 | Verify observed outcome | §3; P-18; D-14,D-27 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-28 | Verify observed outcome | §3; P-18; D-14,D-27 | §8 Story 4.1 AC-1 | Test / inspection per AC | Pending |
-| R-29 | Idempotence | §3; P-15,P-18; D-14 | §6 IT-08 | Integration | Pending |
-| R-29 | Idempotence | §3; P-15,P-18; D-14 | §6 IT-16 | Integration | Pending |
-| R-29 | Idempotence | §3; P-15,P-18; D-14 | §6 E2E-02 | E2E | Pending |
-| R-29 | Idempotence | §3; P-15,P-18; D-14 | §6 E2E-03 | E2E | Pending |
-| R-29 | Idempotence | §3; P-15,P-18; D-14 | §6 E2E-05 | E2E | Pending |
-| R-29 | Idempotence | §3; P-15,P-18; D-14 | §6 MV-03 | Manual | Pending |
-| R-29 | Idempotence | §3; P-15,P-18; D-14 | §6 MV-04 | Manual | Pending |
-| R-29 | Idempotence | §3; P-15,P-18; D-14 | §6 MV-05 | Manual | Pending |
-| R-29 | Idempotence | §3; P-15,P-18; D-14 | §8 Story 2.2 AC-2 | Test / inspection per AC | Pending |
-| R-29 | Idempotence | §3; P-15,P-18; D-14 | §8 Story 2.5 AC-1 | Test / inspection per AC | Pending |
-| R-29 | Idempotence | §3; P-15,P-18; D-14 | §8 Story 4.1 AC-1 | Test / inspection per AC | Pending |
-| R-30 | Isolate target failure | §3; P-19; D-26,D-27 | §6 IT-09 | Integration | Pending |
-| R-30 | Isolate target failure | §3; P-19; D-26,D-27 | §6 IT-10 | Integration | Pending |
-| R-30 | Isolate target failure | §3; P-19; D-26,D-27 | §6 E2E-05 | E2E | Pending |
-| R-30 | Isolate target failure | §3; P-19; D-26,D-27 | §6 MV-04 | Manual | Pending |
-| R-30 | Isolate target failure | §3; P-19; D-26,D-27 | §8 Story 2.5 AC-1 | Test / inspection per AC | Pending |
-| R-31 | RM-01 settings | §3; P-01,P-02,P-22; D-09,D-10 | §6 IT-01 | Integration | Pending |
-| R-31 | RM-01 settings | §3; P-01,P-02,P-22; D-09,D-10 | §6 IT-02 | Integration | Pending |
-| R-31 | RM-01 settings | §3; P-01,P-02,P-22; D-09,D-10 | §6 IT-13 | Integration | Pending |
-| R-31 | RM-01 settings | §3; P-01,P-02,P-22; D-09,D-10 | §6 E2E-01 | E2E | Pending |
-| R-31 | RM-01 settings | §3; P-01,P-02,P-22; D-09,D-10 | §6 E2E-04 | E2E | Pending |
-| R-31 | RM-01 settings | §3; P-01,P-02,P-22; D-09,D-10 | §6 MV-01 | Manual | Pending |
-| R-31 | RM-01 settings | §3; P-01,P-02,P-22; D-09,D-10 | §6 MV-04 | Manual | Pending |
-| R-31 | RM-01 settings | §3; P-01,P-02,P-22; D-09,D-10 | §8 Story 2.1 AC-1 | Test / inspection per AC | Pending |
-| R-31 | RM-01 settings | §3; P-01,P-02,P-22; D-09,D-10 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-31 | RM-01 settings | §3; P-01,P-02,P-22; D-09,D-10 | §8 Story 3.2 AC-1 | Test / inspection per AC | Pending |
-| R-31 | RM-01 settings | §3; P-01,P-02,P-22; D-09,D-10 | §8 Story 3.3 AC-2 | Test / inspection per AC | Pending |
-| R-32 | RM-02 source | §3; P-03,P-07,P-11,P-12; D-10,D-18 | §6 IT-04 | Integration | Pending |
-| R-32 | RM-02 source | §3; P-03,P-07,P-11,P-12; D-10,D-18 | §6 IT-11 | Integration | Pending |
-| R-32 | RM-02 source | §3; P-03,P-07,P-11,P-12; D-10,D-18 | §6 IT-13 | Integration | Pending |
-| R-32 | RM-02 source | §3; P-03,P-07,P-11,P-12; D-10,D-18 | §6 E2E-01 | E2E | Pending |
-| R-32 | RM-02 source | §3; P-03,P-07,P-11,P-12; D-10,D-18 | §6 E2E-04 | E2E | Pending |
-| R-32 | RM-02 source | §3; P-03,P-07,P-11,P-12; D-10,D-18 | §6 MV-02 | Manual | Pending |
-| R-32 | RM-02 source | §3; P-03,P-07,P-11,P-12; D-10,D-18 | §6 MV-04 | Manual | Pending |
-| R-32 | RM-02 source | §3; P-03,P-07,P-11,P-12; D-10,D-18 | §8 Story 2.3 AC-1 | Test / inspection per AC | Pending |
-| R-32 | RM-02 source | §3; P-03,P-07,P-11,P-12; D-10,D-18 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-32 | RM-02 source | §3; P-03,P-07,P-11,P-12; D-10,D-18 | §8 Story 3.2 AC-1 | Test / inspection per AC | Pending |
-| R-33 | RM-03 vassal | §3; P-09,P-10,P-13,P-14,P-15,P-18; D-10,D-29 | §6 IT-07 | Integration | Pending |
-| R-33 | RM-03 vassal | §3; P-09,P-10,P-13,P-14,P-15,P-18; D-10,D-29 | §6 IT-13 | Integration | Pending |
-| R-33 | RM-03 vassal | §3; P-09,P-10,P-13,P-14,P-15,P-18; D-10,D-29 | §6 E2E-01 | E2E | Pending |
-| R-33 | RM-03 vassal | §3; P-09,P-10,P-13,P-14,P-15,P-18; D-10,D-29 | §6 E2E-04 | E2E | Pending |
-| R-33 | RM-03 vassal | §3; P-09,P-10,P-13,P-14,P-15,P-18; D-10,D-29 | §6 MV-03 | Manual | Pending |
-| R-33 | RM-03 vassal | §3; P-09,P-10,P-13,P-14,P-15,P-18; D-10,D-29 | §6 MV-04 | Manual | Pending |
-| R-33 | RM-03 vassal | §3; P-09,P-10,P-13,P-14,P-15,P-18; D-10,D-29 | §6 MV-05 | Manual | Pending |
-| R-33 | RM-03 vassal | §3; P-09,P-10,P-13,P-14,P-15,P-18; D-10,D-29 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-33 | RM-03 vassal | §3; P-09,P-10,P-13,P-14,P-15,P-18; D-10,D-29 | §8 Story 3.2 AC-1 | Test / inspection per AC | Pending |
-| R-34 | RM-04/05 outcomes | §3; P-04,P-20,P-21,P-22; D-10,D-29 | §6 IT-02 | Integration | Pending |
-| R-34 | RM-04/05 outcomes | §3; P-04,P-20,P-21,P-22; D-10,D-29 | §6 IT-03 | Integration | Pending |
-| R-34 | RM-04/05 outcomes | §3; P-04,P-20,P-21,P-22; D-10,D-29 | §6 IT-10 | Integration | Pending |
-| R-34 | RM-04/05 outcomes | §3; P-04,P-20,P-21,P-22; D-10,D-29 | §6 IT-11 | Integration | Pending |
-| R-34 | RM-04/05 outcomes | §3; P-04,P-20,P-21,P-22; D-10,D-29 | §6 IT-13 | Integration | Pending |
-| R-34 | RM-04/05 outcomes | §3; P-04,P-20,P-21,P-22; D-10,D-29 | §6 IT-16 | Integration | Pending |
-| R-34 | RM-04/05 outcomes | §3; P-04,P-20,P-21,P-22; D-10,D-29 | §6 E2E-01 | E2E | Pending |
-| R-34 | RM-04/05 outcomes | §3; P-04,P-20,P-21,P-22; D-10,D-29 | §6 E2E-04 | E2E | Pending |
-| R-34 | RM-04/05 outcomes | §3; P-04,P-20,P-21,P-22; D-10,D-29 | §6 E2E-05 | E2E | Pending |
-| R-34 | RM-04/05 outcomes | §3; P-04,P-20,P-21,P-22; D-10,D-29 | §6 MV-01 | Manual | Pending |
-| R-34 | RM-04/05 outcomes | §3; P-04,P-20,P-21,P-22; D-10,D-29 | §6 MV-02 | Manual | Pending |
-| R-34 | RM-04/05 outcomes | §3; P-04,P-20,P-21,P-22; D-10,D-29 | §6 MV-04 | Manual | Pending |
-| R-34 | RM-04/05 outcomes | §3; P-04,P-20,P-21,P-22; D-10,D-29 | §6 MV-05 | Manual | Pending |
-| R-34 | RM-04/05 outcomes | §3; P-04,P-20,P-21,P-22; D-10,D-29 | §8 Story 2.5 AC-2 | Test / inspection per AC | Pending |
-| R-34 | RM-04/05 outcomes | §3; P-04,P-20,P-21,P-22; D-10,D-29 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-34 | RM-04/05 outcomes | §3; P-04,P-20,P-21,P-22; D-10,D-29 | §8 Story 3.2 AC-1 | Test / inspection per AC | Pending |
-| R-34 | RM-04/05 outcomes | §3; P-04,P-20,P-21,P-22; D-10,D-29 | §8 Story 4.1 AC-2 | Test / inspection per AC | Pending |
-| R-35 | Thin client | §3; P-03,P-21,P-22; D-10,D-28 | §6 IT-13 | Integration | Pending |
-| R-35 | Thin client | §3; P-03,P-21,P-22; D-10,D-28 | §6 E2E-01 | E2E | Pending |
-| R-35 | Thin client | §3; P-03,P-21,P-22; D-10,D-28 | §6 E2E-04 | E2E | Pending |
-| R-35 | Thin client | §3; P-03,P-21,P-22; D-10,D-28 | §6 E2E-06 | E2E | Pending |
-| R-35 | Thin client | §3; P-03,P-21,P-22; D-10,D-28 | §6 MV-04 | Manual | Pending |
-| R-35 | Thin client | §3; P-03,P-21,P-22; D-10,D-28 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-35 | Thin client | §3; P-03,P-21,P-22; D-10,D-28 | §8 Story 3.2 AC-1 | Test / inspection per AC | Pending |
-| R-35 | Thin client | §3; P-03,P-21,P-22; D-10,D-28 | §8 Story 3.2 AC-2 | Test / inspection per AC | Pending |
-| R-35 | Thin client | §3; P-03,P-21,P-22; D-10,D-28 | §8 Story 3.3 AC-1 | Test / inspection per AC | Pending |
-| R-35 | Thin client | §3; P-03,P-21,P-22; D-10,D-28 | §8 Story 3.3 AC-2 | Test / inspection per AC | Pending |
-| R-35 | Thin client | §3; P-03,P-21,P-22; D-10,D-28 | §8 Story 4.1 AC-2 | Test / inspection per AC | Pending |
-| R-36 | Local/OCI distribution | §3; P-01,P-22; D-05,D-06 | §6 IT-14 | Integration | Pending |
-| R-36 | Local/OCI distribution | §3; P-01,P-22; D-05,D-06 | §6 E2E-06 | E2E | Pending |
-| R-36 | Local/OCI distribution | §3; P-01,P-22; D-05,D-06 | §6 MV-06 | Manual | Pending |
-| R-36 | Local/OCI distribution | §3; P-01,P-22; D-05,D-06 | §8 Story 1.1 AC-1 | Test / inspection per AC | Pending |
-| R-36 | Local/OCI distribution | §3; P-01,P-22; D-05,D-06 | §8 Story 1.1 AC-2 | Test / inspection per AC | Pending |
-| R-36 | Local/OCI distribution | §3; P-01,P-22; D-05,D-06 | §8 Story 3.1 AC-2 | Test / inspection per AC | Pending |
-| R-36 | Local/OCI distribution | §3; P-01,P-22; D-05,D-06 | §8 Story 3.3 AC-1 | Test / inspection per AC | Pending |
-| R-36 | Local/OCI distribution | §3; P-01,P-22; D-05,D-06 | §8 Story 3.3 AC-2 | Test / inspection per AC | Pending |
-| R-36 | Local/OCI distribution | §3; P-01,P-22; D-05,D-06 | §8 Story 4.1 AC-1 | Test / inspection per AC | Pending |
-| R-36 | Local/OCI distribution | §3; P-01,P-22; D-05,D-06 | §8 Story 4.1 AC-2 | Test / inspection per AC | Pending |
-| R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | §6 IT-04 | Integration | Pending |
-| R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | §6 IT-05 | Integration | Pending |
-| R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | §6 IT-11 | Integration | Pending |
-| R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | §6 IT-15 | Integration | Pending |
-| R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | §6 E2E-03 | E2E | Pending |
-| R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | §6 MV-02 | Manual | Pending |
-| R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | §6 MV-03 | Manual | Pending |
-| R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | §6 MV-05 | Manual | Pending |
-| R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | §8 Story 1.2 AC-1 | Test / inspection per AC | Pending |
-| R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | §8 Story 1.2 AC-2 | Test / inspection per AC | Pending |
-| R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | §8 Story 1.3 AC-1 | Test / inspection per AC | Pending |
-| R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | §8 Story 1.3 AC-2 | Test / inspection per AC | Pending |
-| R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | §8 Story 2.1 AC-2 | Test / inspection per AC | Pending |
-| R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | §8 Story 2.3 AC-1 | Test / inspection per AC | Pending |
-| R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | §8 Story 2.3 AC-2 | Test / inspection per AC | Pending |
-| R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | §8 Story 2.4 AC-1 | Test / inspection per AC | Pending |
-| R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | §8 Story 3.3 AC-2 | Test / inspection per AC | Pending |
-| R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | §8 Story 4.1 AC-1 | Test / inspection per AC | Pending |
-| R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | §8 Story 4.1 AC-2 | Test / inspection per AC | Pending |
-| R-38 | Role swap | §3; P-03,P-08,P-11,P-15; D-08,D-17,D-24 | §6 IT-12 | Integration | Pending |
-| R-38 | Role swap | §3; P-03,P-08,P-11,P-15; D-08,D-17,D-24 | §6 E2E-01 | E2E | Pending |
-| R-38 | Role swap | §3; P-03,P-08,P-11,P-15; D-08,D-17,D-24 | §6 E2E-02 | E2E | Pending |
-| R-38 | Role swap | §3; P-03,P-08,P-11,P-15; D-08,D-17,D-24 | §6 MV-07 | Manual | Pending |
-| R-38 | Role swap | §3; P-03,P-08,P-11,P-15; D-08,D-17,D-24 | §8 Story 2.1 AC-1 | Test / inspection per AC | Pending |
-| R-38 | Role swap | §3; P-03,P-08,P-11,P-15; D-08,D-17,D-24 | §8 Story 2.3 AC-2 | Test / inspection per AC | Pending |
-| R-38 | Role swap | §3; P-03,P-08,P-11,P-15; D-08,D-17,D-24 | §8 Story 2.4 AC-2 | Test / inspection per AC | Pending |
-| R-38 | Role swap | §3; P-03,P-08,P-11,P-15; D-08,D-17,D-24 | §8 Story 2.5 AC-1 | Test / inspection per AC | Pending |
-| R-38 | Role swap | §3; P-03,P-08,P-11,P-15; D-08,D-17,D-24 | §8 Story 2.5 AC-2 | Test / inspection per AC | Pending |
-| R-38 | Role swap | §3; P-03,P-08,P-11,P-15; D-08,D-17,D-24 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-38 | Role swap | §3; P-03,P-08,P-11,P-15; D-08,D-17,D-24 | §8 Story 4.1 AC-1 | Test / inspection per AC | Pending |
-| R-38 | Role swap | §3; P-03,P-08,P-11,P-15; D-08,D-17,D-24 | §8 Story 4.1 AC-2 | Test / inspection per AC | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §6 IT-01 | Integration | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §6 IT-02 | Integration | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §6 IT-04 | Integration | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §6 IT-05 | Integration | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §6 IT-09 | Integration | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §6 IT-15 | Integration | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §6 E2E-03 | E2E | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §6 E2E-05 | E2E | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §6 MV-01 | Manual | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §6 MV-02 | Manual | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §6 MV-03 | Manual | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §6 MV-05 | Manual | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §6 MV-06 | Manual | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §6 MV-07 | Manual | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §8 Story 1.2 AC-1 | Test / inspection per AC | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §8 Story 1.2 AC-2 | Test / inspection per AC | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §8 Story 1.3 AC-1 | Test / inspection per AC | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §8 Story 2.1 AC-1 | Test / inspection per AC | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §8 Story 2.1 AC-2 | Test / inspection per AC | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §8 Story 2.3 AC-1 | Test / inspection per AC | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §8 Story 2.4 AC-1 | Test / inspection per AC | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §8 Story 2.5 AC-1 | Test / inspection per AC | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §8 Story 3.1 AC-1 | Test / inspection per AC | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §8 Story 3.3 AC-2 | Test / inspection per AC | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §8 Story 4.1 AC-1 | Test / inspection per AC | Pending |
-| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | §8 Story 4.1 AC-2 | Test / inspection per AC | Pending |
-| R-40 | Brand web identity and assets | §3; CP-09; Designer UI directive; P-22 | §6 IT-17 | Integration | Pending |
-| R-40 | Brand web identity and assets | §3; CP-09; Designer UI directive; P-22 | §6 E2E-04 | E2E | Pending |
-| R-40 | Brand web identity and assets | §3; CP-09; Designer UI directive; P-22 | §6 E2E-06 | E2E | Pending |
-| R-40 | Brand web identity and assets | §3; CP-09; Designer UI directive; P-22 | §6 MV-04 | Manual | Pending |
-| R-40 | Brand web identity and assets | §3; CP-09; Designer UI directive; P-22 | §6 MV-06 | Manual | Pending |
-| R-40 | Brand web identity and assets | §3; CP-09; Designer UI directive; P-22 | §8 Story 3.2 AC-3 | Test / inspection per AC | Pending |
-| R-40 | Brand web identity and assets | §3; CP-09; Designer UI directive; P-22 | §8 Story 3.3 AC-3 | Test / inspection per AC | Pending |
-| R-40 | Brand web identity and assets | §3; CP-09; Designer UI directive; P-22 | §8 Story 4.1 AC-2 | Test / inspection per AC | Pending |
+| R-01 | Config validation | §3; P-01,P-22; D-08,D-09 | [IT-01], [E2E-01], [2.1 AC-1] | [MV-01] | [4.1 AC-2] |
+| R-02 | Access failure not empty | §3; P-02,P-07,P-09; D-13,D-20 | [IT-02], [IT-04], [1.2 AC-1], [3.1 AC-1] | [E2E-04], [MV-01] | [MV-02], [2.3 AC-1], [4.1 AC-1] |
+| R-03 | Common strategy contract | §3; P-03,P-08,P-11; D-08,D-24 | [IT-01], [IT-11], [IT-12], [IT-15], [E2E-01], [E2E-02], [MV-07], [1.2 AC-1], [2.1 AC-1], [2.3 AC-2], [2.4 AC-2], [2.5 AC-2], [3.1 AC-1] | [IT-05] | [MV-02], [MV-05], [2.3 AC-1], [2.4 AC-1], [4.1 AC-1] |
+| R-04 | Source-only authorized CRUD | §3; P-03,P-22; D-04,D-28 | [IT-03], [IT-11], [IT-15], [E2E-01], [2.5 AC-2], [3.1 AC-1], [3.2 AC-1] | [E2E-04] | [MV-02], [MV-05], [2.3 AC-1], [4.1 AC-1] |
+| R-05 | No blind replay | §3; P-04,P-17; D-27 | [IT-10], [IT-11], [IT-15], [E2E-05], [2.5 AC-1], [3.1 AC-1] | [IT-05], [MV-04] | [MV-02], [2.3 AC-1], [2.4 AC-1] |
+| R-06 | REST auth/redaction | §3; P-22; D-09,D-10,D-11,D-28 | [IT-01], [IT-02], [IT-11], [IT-13], [E2E-01], [1.2 AC-2], [2.1 AC-1], [3.1 AC-1], [3.1 AC-2], [3.2 AC-1], [3.3 AC-1] | [E2E-04], [E2E-06], [MV-01], [MV-04], [MV-06], [3.2 AC-2] | [4.1 AC-2] |
+| R-07 | No owned persistence | §3; P-21,P-22; D-05,D-11,D-14,D-29 | [IT-02], [IT-13], [IT-14], [IT-16], [E2E-05], [MV-07], [1.1 AC-2], [1.2 AC-2], [1.3 AC-2], [2.1 AC-2], [2.3 AC-2], [2.4 AC-2], [2.5 AC-2], [3.1 AC-2], [3.3 AC-1] | [E2E-06], [MV-04], [MV-06], [3.2 AC-2] | [MV-05], [4.1 AC-1], [4.1 AC-2] |
+| R-08 | Establish realm access | §3; P-02,P-22; D-11,D-28 | [IT-02], [IT-15], [1.2 AC-1], [3.1 AC-1], [3.1 AC-2], [3.2 AC-1] | [E2E-04], [MV-01] | [MV-02], [2.3 AC-1] |
+| R-09 | Configured triggers | §3; P-05; D-25,D-28 | [IT-03], [IT-11], [E2E-01], [2.5 AC-1], [3.1 AC-1] | [MV-04] | — |
+| R-10 | Single admission/coalescing | §3; P-03,P-06; D-25 | [IT-03], [IT-11], [E2E-05], [2.5 AC-1], [3.1 AC-1] | [MV-04] | — |
+| R-11 | Pending work fresh | §3; P-20; D-25,D-27 | [IT-03], [IT-10], [E2E-05], [2.5 AC-1] | [MV-04] | — |
+| R-12 | Complete source snapshot | §3; P-07; D-13,D-20 | [IT-04], [IT-08], [E2E-01], [E2E-03], [E2E-05], [1.2 AC-1], [2.2 AC-2], [2.5 AC-1], [3.1 AC-1] | — | [MV-02], [MV-05], [2.3 AC-1], [4.1 AC-1] |
+| R-13 | Block incomplete source | §3; P-07,P-14; D-20,D-22 | [IT-04], [E2E-03], [E2E-05], [1.2 AC-1], [2.5 AC-1] | — | [2.3 AC-1] |
+| R-14 | Generic target execution | §3; P-08; D-08,D-24 | [IT-12], [E2E-01], [E2E-02], [MV-07], [2.5 AC-1], [3.1 AC-1] | — | [MV-05], [4.1 AC-1] |
+| R-15 | Scoped target observation | §3; P-09; D-20,D-23 | [IT-08], [IT-10], [IT-15], [E2E-03], [E2E-05], [1.3 AC-1], [2.2 AC-2], [2.5 AC-1] | [IT-05] | [MV-03], [MV-05], [2.4 AC-1], [4.1 AC-1] |
+| R-16 | Deterministic identity | §3; P-10; D-19 | [IT-06], [E2E-03], [2.2 AC-1] | — | [MV-03], [MV-05] |
+| R-17 | Ambiguity holds | §3; P-10,P-15; D-19,D-23 | [IT-06], [IT-08], [E2E-03], [2.2 AC-1] | — | [MV-03] |
+| R-18 | Native granularity | §3; P-11; D-18,D-24 | [IT-06], [IT-12], [E2E-02], [E2E-03], [MV-07], [2.1 AC-2], [2.2 AC-1] | — | [MV-05] |
+| R-19 | Authoritative knowledge | §3; P-12; D-21,D-22 | [IT-07], [IT-11], [E2E-03], [2.1 AC-2], [2.2 AC-1], [3.1 AC-1] | — | [MV-02], [MV-03], [MV-05] |
+| R-20 | Preserve local fields | §3; P-13; D-12,D-22,D-31,D-33 | [IT-07], [E2E-02], [E2E-03], [2.2 AC-1], [2.4 AC-2] | — | [MV-03], [MV-05], [4.1 AC-1] |
+| R-21 | Attributable reference gaps | §3; P-14; D-02,D-22,D-31 | [IT-07], [E2E-03], [2.2 AC-1] | — | [MV-03], [MV-05] |
+| R-22 | Omit unusable | §3; P-14,P-15; D-02,D-22,D-23 | [IT-07], [IT-08], [E2E-03], [1.3 AC-1], [2.2 AC-1] | — | [MV-03], [MV-05], [4.1 AC-1] |
+| R-23 | No factual trust audit | §3; P-13,P-14; D-31 | [IT-07], [E2E-03], [MV-07], [1.3 AC-2], [2.2 AC-1], [2.4 AC-2] | — | [MV-03], [4.1 AC-2] |
+| R-24 | Deterministic scoped plan | §3; P-15; D-23,D-24,D-27,D-33 | [IT-06], [IT-08], [IT-12], [E2E-01], [E2E-03], [2.2 AC-2], [2.5 AC-1], [3.1 AC-1] | [IT-05] | [MV-03], [MV-05], [2.4 AC-1] |
+| R-25 | Freshness/safe preconditions | §3; P-16; D-26 | [IT-09], [IT-15], [E2E-03], [E2E-05], [1.2 AC-1], [1.3 AC-1], [2.5 AC-1], [3.3 AC-2] | [IT-05], [MV-06] | [MV-03], [MV-05], [2.3 AC-1], [2.4 AC-1], [4.1 AC-1] |
+| R-26 | Stop invalidated run | §3; P-16,P-19; D-26,D-27 | [IT-09], [E2E-05], [2.5 AC-1] | — | — |
+| R-27 | Finite apply | §3; P-17; D-26,D-27 | [IT-09], [IT-10], [E2E-05], [2.5 AC-1] | [IT-05] | [2.4 AC-1] |
+| R-28 | Verify observed outcome | §3; P-18; D-14,D-27 | [IT-09], [IT-10], [E2E-01], [E2E-03], [E2E-05], [2.5 AC-1], [3.1 AC-1] | [MV-04] | [MV-03], [MV-05], [4.1 AC-1] |
+| R-29 | Idempotence | §3; P-15,P-18; D-14 | [IT-08], [IT-16], [E2E-02], [E2E-03], [E2E-05], [2.2 AC-2], [2.5 AC-1] | [MV-04] | [MV-03], [MV-05], [4.1 AC-1] |
+| R-30 | Isolate target failure | §3; P-19; D-26,D-27 | [IT-09], [IT-10], [E2E-05], [2.5 AC-1] | [MV-04] | — |
+| R-31 | RM-01 settings | §3; P-01,P-02,P-22; D-09,D-10 | [IT-01], [IT-02], [IT-13], [E2E-01], [2.1 AC-1], [3.1 AC-1], [3.2 AC-1], [3.3 AC-2] | [E2E-04], [MV-01], [MV-04] | — |
+| R-32 | RM-02 source | §3; P-03,P-07,P-11,P-12; D-10,D-18 | [IT-04], [IT-11], [IT-13], [E2E-01], [3.1 AC-1], [3.2 AC-1] | [E2E-04], [MV-04] | [MV-02], [2.3 AC-1] |
+| R-33 | RM-03 vassal | §3; P-09,P-10,P-13,P-14,P-15,P-18; D-10,D-29 | [IT-07], [IT-13], [E2E-01], [3.1 AC-1], [3.2 AC-1] | [E2E-04], [MV-04] | [MV-03], [MV-05] |
+| R-34 | RM-04/05 outcomes | §3; P-04,P-20,P-21,P-22; D-10,D-29 | [IT-02], [IT-03], [IT-10], [IT-11], [IT-13], [IT-16], [E2E-01], [E2E-05], [2.5 AC-2], [3.1 AC-1], [3.2 AC-1] | [E2E-04], [MV-01], [MV-04] | [MV-02], [MV-05], [4.1 AC-2] |
+| R-35 | Thin client | §3; P-03,P-21,P-22; D-10,D-28 | [IT-13], [E2E-01], [3.1 AC-1], [3.2 AC-1], [3.3 AC-1], [3.3 AC-2] | [E2E-04], [E2E-06], [MV-04], [3.2 AC-2] | [4.1 AC-2] |
+| R-36 | Local/OCI distribution | §3; P-01,P-22; D-05,D-06 | [IT-14], [1.1 AC-1], [1.1 AC-2], [3.1 AC-2], [3.3 AC-1], [3.3 AC-2] | [E2E-06], [MV-06] | [4.1 AC-1], [4.1 AC-2] |
+| R-37 | Native beta strategies | §3; P-03,P-08,P-09,P-11,P-16; D-08,D-17,D-24 | [IT-04], [IT-11], [IT-15], [E2E-03], [1.2 AC-1], [1.2 AC-2], [1.3 AC-1], [1.3 AC-2], [2.1 AC-2], [2.3 AC-2], [3.3 AC-2] | [IT-05] | [MV-02], [MV-03], [MV-05], [2.3 AC-1], [2.4 AC-1], [4.1 AC-1], [4.1 AC-2] |
+| R-38 | Role swap | §3; P-03,P-08,P-11,P-15; D-08,D-17,D-24 | [IT-12], [E2E-01], [E2E-02], [MV-07], [2.1 AC-1], [2.3 AC-2], [2.4 AC-2], [2.5 AC-1], [2.5 AC-2], [3.1 AC-1] | — | [4.1 AC-1], [4.1 AC-2] |
+| R-39 | Capability gate | §3; P-02,P-07,P-09,P-10,P-16; D-17,D-19,D-26 | [IT-01], [IT-02], [IT-04], [IT-09], [IT-15], [E2E-03], [E2E-05], [MV-07], [1.2 AC-1], [1.2 AC-2], [1.3 AC-1], [2.1 AC-1], [2.1 AC-2], [2.5 AC-1], [3.1 AC-1], [3.3 AC-2] | [IT-05], [MV-01], [MV-06] | [MV-02], [MV-03], [MV-05], [2.3 AC-1], [2.4 AC-1], [4.1 AC-1], [4.1 AC-2] |
+| R-40 | Brand web identity and assets | §3; CP-09; Designer UI directive; P-22 | — | [E2E-04], [E2E-06], [MV-04], [MV-06] | [IT-17], [3.2 AC-3], [3.3 AC-3], [4.1 AC-2] |
+
+#### Evidence by verification item
+
+Each link opens the test, procedure or investigation behind that status.
+The CI runs and candidate results above record execution. Scope limitations
+apply to every requirement that references the same item.
+
+| Item | Status | Evidence and limits |
+| --- | --- | --- |
+| [IT-01] | Pass | Registry activation and configuration refusal |
+| [IT-02] | Pass | Operator boundary, provider denial and redaction |
+| [IT-03] | Pass | Trigger timing, coalescing and shutdown |
+| [IT-04] | Pass | Synthetic page receipts, scope drift and expiry |
+| [IT-05] | Partial | File probes only. Production mutation and exclusion remain unverified |
+| [IT-06] | Pass | Unit retirement and product aggregation |
+| [IT-07] | Pass | Property precedence, invalid knowledge and omissions |
+| [IT-08] | Pass | Ordering, surplus, incomplete source and no-op |
+| [IT-09] | Pass | Revision advance, external drift and verification |
+| [IT-10] | Pass | Lost acknowledgement, isolation and recovery |
+| [IT-11] | Pass | Conditional source edits and refusal |
+| [IT-12] | Pass | Reversed roles, unsupported granularity and zero Vassals |
+| [IT-13] | Pass | Read models, error states and scoped revisions |
+| [IT-14] | Pass | Installed wheel and OCI production registry diagnostics |
+| [IT-15] | Pass | Both real Strategy classes refuse unsupported writes |
+| [IT-16] | Pass | Restart from retained synthetic stores |
+| [IT-17] | Blocked | Approved web export and computed brand roles unavailable |
+| [E2E-01] | Pass | Headless fixture lifecycle |
+| [E2E-02] | Pass | Configuration-only fixture reversal |
+| [E2E-03] | Pass | Synthetic cloud and disposable file harness |
+| [E2E-04] | Partial | Browser flow passed with system styles. Approved font and token checks remain open |
+| [E2E-05] | Pass | Failure and restart fixture |
+| [E2E-06] | Partial | Wheel, container and stack checks passed. Approved asset parity remains open |
+| [MV-01] | Partial | Operator probes available. Native provider authorization pending |
+| [MV-02] | Blocked | No authorized service session or verified native CRUD |
+| [MV-03] | Blocked | Native reopen and exclusive write access unverified |
+| [MV-04] | Partial | Fixture browser trial only. Manual and brand review incomplete |
+| [MV-05] | Blocked | Requires both live native gates |
+| [MV-06] | Partial | Disposable deployment checks only. Brand verification outstanding |
+| [MV-07] | Pass | Role inspection and fixture reversal only |
+| [1.1 AC-1] | Pass | Build, test reports and isolated installation |
+| [1.1 AC-2] | Pass | Documentation and packaging foundation |
+| [1.2 AC-1] | Pass | Investigation explicitly permits a documented block |
+| [1.2 AC-2] | Pass | Synthetic Bambu evidence |
+| [1.3 AC-1] | Pass | Investigation explicitly permits a documented block |
+| [1.3 AC-2] | Pass | Synthetic HueForge evidence |
+| [2.1 AC-1] | Pass | Immutable configuration and selection |
+| [2.1 AC-2] | Pass | Knowledge and identity validation |
+| [2.2 AC-1] | Pass | Identity holds and projection rules |
+| [2.2 AC-2] | Pass | Deterministic plan and repeat |
+| [2.3 AC-1] | Blocked | Live account binding and CRUD missing |
+| [2.3 AC-2] | Pass | Common interface with explicit unsupported operations |
+| [2.4 AC-1] | Blocked | Production Strategy cannot perform verified writes |
+| [2.4 AC-2] | Pass | Common interface with explicit unsupported operations |
+| [2.5 AC-1] | Pass | Admission, isolation and recovery |
+| [2.5 AC-2] | Pass | Common mutation and transient state |
+| [3.1 AC-1] | Pass | API boundary, admission and fixture journeys |
+| [3.1 AC-2] | Pass | Installed diagnostics and synthetic curl mutation lifecycle |
+| [3.2 AC-1] | Pass | Functional browser scope with synthetic stores |
+| [3.2 AC-2] | Partial | Manual keyboard and focus signoff outstanding |
+| [3.2 AC-3] | Blocked | Missing approved assets and rendered evidence |
+| [3.3 AC-1] | Pass | Wheel and container diagnostics with disposable mounts |
+| [3.3 AC-2] | Pass | Operator procedures and deployment examples |
+| [3.3 AC-3] | Blocked | No approved export in either artifact |
+| [4.1 AC-1] | Blocked | Live native outcomes and manual gates remain open |
+| [4.1 AC-2] | Blocked | Incomplete deliverables and unmet checks |
+
+[IT-01]: ../tests/integration/test_activation.py
+[IT-02]: ../tests/unit/test_api_auth.py
+[IT-03]: ../tests/unit/test_coordinator.py
+[IT-04]: ../tests/unit/test_bambu_cloud.py
+[IT-05]: ../tests/unit/test_hueforge_evidence.py
+[IT-06]: ../tests/integration/test_planner.py
+[IT-07]: ../tests/unit/test_projection.py
+[IT-08]: ../tests/unit/test_plan.py
+[IT-09]: ../tests/unit/test_execution.py
+[IT-10]: ../tests/integration/test_wave5.py
+[IT-11]: ../tests/unit/test_api_routes.py
+[IT-12]: ../tests/integration/test_wave5.py
+[IT-13]: ../tests/unit/test_api_routes.py
+[IT-14]: ../scripts/verify-container.sh
+[IT-15]: ../tests/integration/test_provider_contract.py
+[IT-16]: ../tests/integration/test_wave5.py
+[IT-17]: ui-brand.md
+[E2E-01]: ../tests/e2e/test_journeys.py
+[E2E-02]: ../tests/e2e/test_journeys.py
+[E2E-03]: ../tests/e2e/test_file_trial.py
+[E2E-04]: ../scripts/verify-browser.py
+[E2E-05]: ../tests/e2e/test_journeys.py
+[E2E-06]: verification/deployment.md
+[MV-01]: verification/beta-results.md
+[MV-02]: provider/bambu.md
+[MV-03]: provider/hueforge.md
+[MV-04]: verification/beta-results.md
+[MV-05]: verification/beta-results.md
+[MV-06]: verification/beta-results.md
+[MV-07]: verification/beta-results.md
+[1.1 AC-1]: ../scripts/ci.sh
+[1.1 AC-2]: ../README.md
+[1.2 AC-1]: provider/bambu.md
+[1.2 AC-2]: ../tests/unit/test_bambu_evidence.py
+[1.3 AC-1]: provider/hueforge.md
+[1.3 AC-2]: ../tests/unit/test_hueforge_evidence.py
+[2.1 AC-1]: ../tests/unit/test_config.py
+[2.1 AC-2]: ../tests/unit/test_models.py
+[2.2 AC-1]: ../tests/unit/test_identity.py
+[2.2 AC-2]: ../tests/integration/test_planner.py
+[2.3 AC-1]: provider/bambu.md
+[2.3 AC-2]: ../src/spoolarchy/strategies/bambu_strategy.py
+[2.4 AC-1]: provider/hueforge.md
+[2.4 AC-2]: ../src/spoolarchy/strategies/hueforge.py
+[2.5 AC-1]: ../tests/integration/test_wave5.py
+[2.5 AC-2]: ../tests/unit/test_service.py
+[3.1 AC-1]: ../tests/integration/test_rest_admission.py
+[3.1 AC-2]: verification/beta-results.md
+[3.2 AC-1]: ../scripts/verify-browser.py
+[3.2 AC-2]: verification/manual-procedures.md
+[3.2 AC-3]: ui-brand.md
+[3.3 AC-1]: ../scripts/verify-api.py
+[3.3 AC-2]: verification/deployment.md
+[3.3 AC-3]: ui-brand.md
+[4.1 AC-1]: verification/beta-results.md
+[4.1 AC-2]: verification/beta-results.md

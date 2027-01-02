@@ -171,3 +171,32 @@ At the conclusion of the experiment, review and consolidate findings for handoff
 **Result** The joint test changes the configured Sovereign without changing either Strategy. Both directions hold when HueForge cannot establish completeness. A subsequent unverified empty cloud response also holds, even after a successful counted read. Separate trials with historical exports exercised the same safety boundary. These tests leave native authorization, correspondence, exclusion and write verification open.
 
 **Follow-up** Assign file ownership and a named integrator at dispatch. Track the base tree and each Story’s open evidence alongside CI results. Keep an independent test for the boundary between parallel Stories. A green branch cannot establish that a second adapter will interpret a capability the same way.
+
+## Waves 5–9 · Parallel implementation and independent proof
+
+**Observation.** A successful connection followed by failed reauthorization
+left the old adapter usable in an early integration build. A second test
+showed the engine visited Vassals in configuration order. Both components
+had passed their individual tests. The tests that caught these defects used
+different assumptions from the implementers about session lifetime and order.
+
+**What changed.** Revoke admission before each connection attempt. Exercise
+direct reads, edits and scheduled work after failure, then prove recovery.
+Deliberately shuffle the Realm definitions. Check record content under
+admission even when a provider reuses a revision. Keep those regressions at
+the service and HTTP boundaries.
+
+**Tooling.** Separate worktrees permitted independent changes to the API,
+client and packaging. Interface agreements made before editing saved time.
+The integration checkout needed the definitive commits after early copies.
+Comparing the local Git tree with the uploaded tree and checking the tested
+head and base before merge made that handoff auditable. A browser launcher
+was present without its executable and the workspace lacked Docker. Running
+the actual browser and image checks in CI produced repeatable evidence.
+
+**Recommendation for workflow maintainers.** Track implementation, fixture
+proof and native acceptance separately. Let a dependent Story exercise a
+contract through a fixture when provider evidence is blocked. Keep live
+acceptance open. A development check can prove that a release validator
+rejects missing evidence even when the strict release command still fails.
+Record both outcomes and the actual artifact revision.

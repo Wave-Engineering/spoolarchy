@@ -88,7 +88,31 @@ def trial(browser, failure):
             and not context.cookies()
         )
         assert not page.locator("#inventory pla").count()
+        page.locator("#search").fill("90071992547409931234")
+        expect(page.locator("#inventory tbody tr")).to_have_count(1)
+        page.locator("#search").fill("")
         page.screenshot(path=REPORTS / "source.png", full_page=True)
+        # Measure the rendered system preview. This cannot establish brand conformance.
+        contrast = page.evaluate("""() => {
+          const ctx = document.createElement('canvas').getContext('2d');
+          function luminance(color) {
+            ctx.fillStyle = color;
+            ctx.fillRect(0, 0, 1, 1);
+            const rgb = ctx.getImageData(0, 0, 1, 1).data.slice(0, 3);
+            const [r,g,b] = Array.from(rgb, c => {
+              const n = c / 255;
+              return n <= 0.04045 ? n/12.92 : ((n+0.055)/1.055)**2.4;
+            });
+            return 0.2126*r + 0.7152*g + 0.0722*b;
+          }
+          return ['body','.panel','#create','#search','#refresh'].map(selector => {
+            const s = getComputedStyle(document.querySelector(selector));
+            const a = luminance(s.color), b = luminance(s.backgroundColor);
+            return (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
+          });
+        }""")
+        assert min(contrast) >= 4.5, contrast
+        print("Minimum preview text contrast", round(min(contrast), 2))
         expect(page.locator("#console")).not_to_have_attribute("aria-busy", "true")
         page.locator("#create").focus()
         page.keyboard.press("Enter")
@@ -111,6 +135,23 @@ def trial(browser, failure):
             page.get_by_text("Confirm delete", exact=True).click()
             expect(status).to_contain_text("delete · confirmed")
             expect(row).to_have_count(0)
+            # A second operator changes the scope after this page opens the dialog.
+            page.locator("#create").click()
+            page.get_by_label("Product key").fill("sku:stale")
+            source = origin + "/api/v1/sovereign/inventory"
+            headers = {"Authorization": "Bearer " + token}
+            live = context.request.get(source, headers=headers)
+            headers["If-Inventory-Revision"] = live.headers["inventory-revision"]
+            assert (
+                context.request.post(
+                    source, headers=headers, data={"key": "sku:concurrent"}
+                ).status
+                == 201
+            )
+            page.get_by_role("button", name="Save").click()
+            expect(status).to_contain_text("stale snapshot")
+            expect(page.locator("#inventory")).to_contain_text("sku:concurrent")
+            expect(page.locator("#inventory")).not_to_contain_text("sku:stale")
             page.locator("#run").click()
             expect(page.locator("#run-status")).to_contain_text("missing_required_property")
             page.locator("#realms button").filter(has_text="local").click()
@@ -131,7 +172,7 @@ def trial(browser, failure):
         writes = [
             m for m, p in trace if m != "GET" and p.startswith("/api/v1/sovereign/inventory")
         ]
-        assert writes == (["POST"] if failure else ["POST", "PATCH", "DELETE"]), writes
+        assert writes == (["POST"] if failure else ["POST", "PATCH", "DELETE", "POST"]), writes
         assert not any(
             m != "GET"
             and not p.endswith("/connect")
