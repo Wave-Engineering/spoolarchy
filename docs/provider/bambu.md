@@ -135,3 +135,88 @@ Run `uv run --locked pytest tests/unit/test_bambu_strategy.py` for the
 read-only port, malformed or incomplete observations, freshness and rejection
 of all three mutation methods. The separate synthetic mutation rehearsal above
 remains isolated from this adapter.
+
+## Milestones 1–2 · Public authorization and inventory contract review
+
+[Bambu Lab's security white paper, §4.2.1](https://cdn1.bambulab.com/trust-center/file/bambulab-security-whitepaper-en.pdf#page=27)
+describes Google as a login provider for overseas Bambu accounts. OAuth in this
+direction lets a person sign in to Bambu. It establishes no delegated authority
+for Spoolarchy. Studio's [MakerWorld web view](https://github.com/bambulab/BambuStudio/blob/37b8262fb69d520d4350a247476e72b22ea8a3bf/src/slic3r/GUI/WebViewDialog.cpp#L1383-L1410)
+uses a first-party SSO handoff. Bambu's [third-party integration guide](https://blog.bambulab.com/updates-and-third-party-integration-with-bambu-connect/)
+addresses printer workflows through Bambu Connect. None of those sources
+establishes a public client registration process, consent scopes or token
+lifecycle for Filament Manager.
+
+Rechecking [Studio's client](https://github.com/bambulab/BambuStudio/blob/37b8262fb69d520d4350a247476e72b22ea8a3bf/src/slic3r/GUI/fila_manager/wgtFilaManagerCloudClient.cpp#L107-L233)
+at 37b8262 confirms the NetworkAgent boundary. The
+[header](https://github.com/bambulab/BambuStudio/blob/37b8262fb69d520d4350a247476e72b22ea8a3bf/src/slic3r/GUI/fila_manager/wgtFilaManagerCloudClient.h#L20-L30)
+and implementation still disagree about the update path. Ask Bambu for an
+authorized inventory client contract covering owner lookup, complete reads,
+revision checks, single-record writes and postconditions. Keep production
+transport disabled pending evidence. No account, live request or credentials
+were used for this review.
+
+## Offline one-variable trials
+
+Use two distinct private copies of the response body from the same authorized
+account and view. Keep them outside the repository. Never collect cookies,
+headers or a browser session export. Record the operator's intended change
+and native ID independently. For a baseline, capture twice without edits.
+For controlled trials, compare immediately before and after each separately
+authorized Studio action, including restoration. Stop on unexpected drift.
+
+From a prepared checkout, run these commands locally with your own paths and
+synthetic example ID replaced. The script uses the already installed package.
+
+```bash
+uv run --offline --no-sync python scripts/compare-bambu.py before.json after.json
+uv run --offline --no-sync python scripts/compare-bambu.py before.json after.json --id 123 --expect-field note
+uv run --offline --no-sync python scripts/compare-bambu.py before.json after.json --expect-added 123
+uv run --offline --no-sync python scripts/compare-bambu.py before.json after.json --expect-removed 123
+```
+
+- Exit 0 means the observed delta matches the requested shape. The default
+  expects no change. A field trial requires that field on both sides, a changed
+  value, the exact ID and no other change. A membership trial requires exactly
+  the one specified addition or disappearance. Confirm field values and the
+  intended native result privately in Studio. A matching delta cannot prove
+  ownership, completeness, persistence, deletion or safe access.
+- Exit 1 means unexpected drift, including changes to server timestamps. No
+  fields are silently ignored. The comparison uses numeric inventory IDs and
+  ignores row and JSON object ordering. Array order, missing vs null, nested
+  changes and boolean vs numeric values matter.
+- Exit 2 indicates invalid arguments or uncomparable files. Each must be a
+  regular UTF-8 JSON file of at most 16 MiB with only a `hits` array, at most
+  10,000 rows, unique positive int64 IDs and the current Strategy's required
+  spool fields including `status`. Reject incompatible captures. Never fill
+  missing fields by guessing.
+- Reports contain counts, per-comparison row labels and changed field names
+  from a fixed allowlist. Unknown field names are counted. Added and removed
+  rows list fields present. Use `--show-ids` only for local investigation.
+  It reveals exact IDs as decimal strings. Neither mode prints field values.
+  Treat reports as private and retain only reviewed, sanitized findings.
+
+Rehearse with `uv run --locked pytest tests/unit/test_bambu_exports.py`.
+All fixtures are synthetic. No comparison feeds the reconciler.
+
+## Secondary-account baseline
+
+A direct Bambu Lab sign-in with email verification returned to a different
+MakerWorld profile from the primary. Its inventory view returned
+`{"hits":[]}` on the initial read and again on refresh. This confirms the
+browser observation only. The page supplies no total, owner or revision.
+No sign-in secret, account ID or raw personal record belongs in this report.
+
+The [file trial](../../tests/e2e/test_file_trial.py) now replays that shape
+against a populated disposable Vassal after a successful reconciliation.
+A counted response scoped to a different owner and an expired session also
+block without issuing an inventory revision or changing the file. Restoring
+the transport alone leaves the session unauthorized. After reconnecting,
+only a fresh, independently attested synthetic empty inventory retires the
+last entry. Repeating the reconciliation writes nothing.
+
+The next native observation requires a separate Studio profile signed in to
+the disposable account. Verify the empty list with grouping and filtering
+off. Capture the before and after response bodies for one manually added
+PLA Basic Green spool, then repeat after a note-only edit. Keep all captures
+outside version control. No production writer is enabled by this procedure.

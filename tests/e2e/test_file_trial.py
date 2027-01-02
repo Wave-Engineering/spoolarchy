@@ -157,10 +157,13 @@ async def test_disposable_file_trial(tmp_path: Path) -> None:
         "4": ProductIdentity(key="trial:missing"),
         "5": ProductIdentity(candidates=frozenset({"trial:red", "trial:rose"})),
     }
+    trial_receipt: PageReceipt | None = None
     fail_second = False
     failed_offsets: list[int] = []
 
     async def page(offset: int, limit: int) -> PageReceipt:
+        if trial_receipt is not None:
+            return trial_receipt
         if offset and fail_second:
             failed_offsets.append(offset)
             return PageReceipt(httpx.Response(503))
@@ -254,3 +257,33 @@ async def test_disposable_file_trial(tmp_path: Path) -> None:
         (again,) = (await reconcile())["work"]
         assert again["verification"] == "verified" and again["planned"] == {"noop": 1}
         assert not writes and personal.read_bytes() == final
+
+        # Rehearse the observed empty envelope after a successful run. Even a
+        # writable Vassal must stay untouched until scope and completeness hold.
+        empty = httpx.Response(200, json={"hits": [], "total": 0})
+        other = Scope(realm_id=cloud.id, token="different-owner")
+        for receipt in (
+            PageReceipt(httpx.Response(200, json={"hits": []})),
+            PageReceipt(empty, WritePrecondition(scope=other, revision="elsewhere")),
+            PageReceipt(httpx.Response(401)),
+        ):
+            trial_receipt = receipt
+            response = await client.get("sovereign/inventory")
+            assert response.status_code == 503 and "inventory-revision" not in response.headers
+            report = await reconcile()
+            assert report["state"] == "blocked" and not report["source_validated"]
+            assert not writes and personal.read_bytes() == final
+
+        # A new session with fresh synthetic evidence can safely retire the
+        # last entry. Repeating the run must not write the empty file again.
+        trial_receipt = None
+        hits.clear()
+        assert (await client.get("sovereign/inventory")).status_code == 503
+        assert (await client.post("realms/cloud/connect")).status_code == 200
+        assert (await reconcile())["state"] == "complete"
+        assert writes == ["delete"]
+        retired = personal.read_bytes()
+        assert json.loads(retired)["Filaments"] == []
+        writes.clear()
+        assert (await reconcile())["state"] == "complete"
+        assert not writes and personal.read_bytes() == retired
