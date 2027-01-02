@@ -20,7 +20,7 @@ strategy = "bambu_cloud"
 expected_account_id = "example-account"
 ```
 
-The schema defaults to version 1. It rejects unknown settings, repeated IDs, ambiguous scopes and invalid trigger intervals. The optional server, trigger and limit tables follow [§5.6](spoolarchy-devspec.md#56-configuration-and-packaging-choices). IDs are case sensitive. Account IDs and resolved absolute paths stay out of the effective settings view. Never supply credentials in TOML. The current registry validates both native schemas and refuses activation pending [provider evidence](provider-evidence.md). Tests inject a separate registry that is absent from the wheel.
+The schema defaults to version 1. It rejects unknown settings, repeated IDs, ambiguous scopes and invalid trigger intervals. The optional server, trigger and limit tables follow [§5.6](spoolarchy-devspec.md#56-configuration-and-packaging-choices). IDs are case sensitive. Account IDs and resolved absolute paths stay out of the effective settings view. Never supply credentials in TOML. The serving registry creates a disconnected Bambu Strategy and a diagnostic HueForge reader pending [provider evidence](provider-evidence.md). Tests inject a separate registry that is absent from the wheel.
 
 ## Authority and knowledge
 
@@ -32,7 +32,7 @@ Product evidence uses a documented namespace and exact code, for example `maker:
 [{"key":"maker:123","catalog":"sample-v1","fact":{"name":"td","kind":"known","value":2.0}}]
 ```
 
-Native data owners retain their inventory. A known zero mass, missing mass, invalid measurement and explicit clear have different meanings. Local properties can survive on retained entries without becoming authority elsewhere. The planned coordinator must verify complete observations and current write preconditions before applying any change. See [the design contract](spoolarchy-devspec.md).
+Native data owners retain their inventory. A known zero mass, missing mass, invalid measurement and explicit clear have different meanings. Local properties can survive on retained entries without becoming authority elsewhere. The coordinator verifies complete observations and current write preconditions before applying any change. See [the design contract](spoolarchy-devspec.md).
 
 ## Offline planner
 
@@ -40,7 +40,7 @@ The coordinator entry point `build_plan` validates each observation against its 
 
 A product key uses a common comparison namespace. Unmapped, differing namespaces are held conservatively. Physical units require exact shared unit evidence to project to other units. Available spools aggregate to one product when appropriate, without transferring mass. Conflicting facts, unresolved duplicate groups and unknown availability cause holds. A known product without a required property is omitted when neither the authoritative data, retained local value nor attributable reference can supply it. Explicit clears outrank local and reference values.
 
-Actions sort by operation, product, locator and shared unit key. Creates and patches precede removals. A plan binds both observation revisions. It never authorizes a write by itself. IT-06 through IT-08 cover synthetic retirement, isolated local TD and replay to a no-op. Native execution and freshness checks remain separate work.
+Actions sort by operation, product, locator and shared unit key. Creates and patches precede removals. A plan binds both observation revisions. It never authorizes a write by itself. IT-06 through IT-08 cover synthetic retirement, isolated local TD and replay to a no-op. Execution independently checks freshness before dispatch.
 
 ### Runtime admission
 
@@ -57,3 +57,19 @@ freshness, then verifies each effect against a fresh observation before
 advancing its precondition. A failed target stops locally. Lost source
 freshness prevents subsequent dispatch. Only the active and most recent
 reports live in memory. Shutdown stops admission and drains active work.
+
+## Delivery and trust boundary
+
+The packaged web shell is public on the loopback listener. It uses the same
+authenticated REST operations as a script. The operator token is supplied
+outside the configuration and the server compares a digest. No provider
+login is derived from operator authentication. URL-safe locators are public
+handles bound to a scope. Revision tokens include normalized observed
+records and native revision. The service checks the complete observation
+again under admission before calling the Strategy. A lost response requires
+reobservation even when the caller supplied a valid revision.
+
+One process owns the coordinator. The [deployment profile](verification/deployment.md)
+uses one replica and stop-first replacement. A second independent instance
+or another native writer can still race it. An orchestration setting cannot
+prove exclusion on local storage or CephFS. See the [evidence gates](provider-evidence.md).

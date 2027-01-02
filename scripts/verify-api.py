@@ -93,3 +93,44 @@ filaments_dir = {json.dumps(str(target))}
             assert token.encode() not in output
     assert original == (target / "personal_library.json").read_bytes()
     print("Installed API smoke passed")
+
+    source = shutil.copytree(fixtures, root / "Source")
+    config.write_text(f"""
+sovereign_id = "source"
+[server]
+port = {port}
+[[realms]]
+id = "source"
+strategy = "hueforge"
+[realms.settings]
+filaments_dir = {json.dumps(str(source))}
+[[realms]]
+id = "target"
+strategy = "hueforge"
+[realms.settings]
+filaments_dir = {json.dumps(str(target))}
+""")
+    secret = root / "operator"
+    secret.write_text(token)
+    env = dict(os.environ, SPOOLARCHY_API_TOKEN_FILE=str(secret))
+    env.pop("SPOOLARCHY_API_TOKEN", None)
+    for _ in range(2):
+        with subprocess.Popen(
+            [str(Path(sys.executable).with_name("spoolarchy")), "serve", "--config", str(config)],
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+        ) as server:
+            try:
+                subprocess.run(
+                    [sys.executable, "-I", str(Path(__file__).with_name("verify-hf.py")), url],
+                    env=env,
+                    check=True,
+                    timeout=25,
+                )
+            finally:
+                server.terminate()
+                logs, _ = server.communicate(timeout=10)
+                assert token.encode() not in logs
+    for library in (source, target):
+        assert original == (library / "personal_library.json").read_bytes()

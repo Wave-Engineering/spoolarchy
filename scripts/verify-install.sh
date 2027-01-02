@@ -24,6 +24,7 @@ uv pip check --python "$python"
     "$python" -I -c 'import spoolarchy, fastapi, httpx, pydantic, uvicorn'
     expected=$("$python" -I -c 'from importlib.metadata import version; print(version("spoolarchy"))')
     actual=$(venv/bin/spoolarchy --version)
+    "$python" -I -c 'from importlib.resources import files; assert all(files("spoolarchy").joinpath(p).read_bytes() for p in ("api/app.py", "api/routes.py", "web/index.html", "web/style.css", "web/app.js"))'
     # Test-only Strategies must never be installed in the runtime package.
     "$python" -I -c 'from importlib.metadata import files; assert all(p.name != "fake_strategy.py" for p in files("spoolarchy"))'
     [[ "$actual" == "spoolarchy $expected" ]]

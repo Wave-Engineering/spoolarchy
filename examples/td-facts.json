@@ -1,0 +1,7 @@
+[
+  {
+    "key": "example:synthetic-pla",
+    "catalog": "synthetic-example-v1",
+    "fact": {"name": "td", "kind": "known", "origin": "reference", "value": 2.5}
+  }
+]
