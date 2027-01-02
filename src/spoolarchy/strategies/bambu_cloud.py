@@ -17,6 +17,8 @@ from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator
 from ..config import Limits
 from ..models import KnowledgeValue, Scope, WritePrecondition
 
+PAGE_SIZE = 20
+
 type Grams = Annotated[int, Field(ge=0, le=2**63 - 1)]
 type ReadIssue = Literal[
     "authorization_required",
@@ -133,7 +135,7 @@ async def _collect(read_page: ReadPage, scope: Scope, limits: Limits) -> ListObs
     baseline: WritePrecondition | None = None
     total: int | None = None
     for _ in range(limits.max_pages):
-        size = min(20, limits.max_records - len(rows))
+        size = min(PAGE_SIZE, limits.max_records - len(rows))
         async with asyncio.timeout(limits.operation_timeout_seconds):
             receipt = await read_page(len(rows), size)
         page = _decode(receipt.response)

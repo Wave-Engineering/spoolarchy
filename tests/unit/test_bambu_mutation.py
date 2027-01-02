@@ -176,3 +176,35 @@ async def test_reject_invalid_weight_or_missing_name() -> None:
         trial.rows[KEY] = row(KEY) | overrides
         assert (await trial.service.apply(EDIT, trial.pre)).reason == "unsupported_projection"
     assert not trial.calls
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("status", [401, 403])
+async def test_expired_preflight_requires_authorization(status: int) -> None:
+    trial = Trial()
+
+    async def expired(offset: int, limit: int) -> PageReceipt:
+        return PageReceipt(httpx.Response(status))
+
+    service = CloudMutations(SCOPE, Limits(), expired, trial.write)
+    for change in (NEW, EDIT, REMOVE):
+        outcome = await service.apply(change, trial.pre)
+        assert outcome.status == "rejected" and outcome.reason == "authorization_required"
+    assert not trial.calls
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "limits,capacity", [(Limits(max_pages=1), 20), (Limits(max_records=7), 7)]
+)
+async def test_create_requires_room_for_readback(limits: Limits, capacity: int) -> None:
+    trial = Trial()
+    trial.rows = {i: row(i) for i in range(1, capacity + 1)}
+    service = CloudMutations(SCOPE, limits, trial.read, trial.write)
+    result = await service.apply(NEW, trial.pre)
+    assert result.status == "rejected" and result.reason == "unsafe_write"
+    assert not trial.calls
+    del trial.rows[capacity]
+    trial.version += 1
+    assert (await service.apply(NEW, trial.pre)).status == "confirmed"
+    assert trial.calls == [NEW]
